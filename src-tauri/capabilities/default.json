@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Local main-window infrastructure only.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "log:allow-log",
+    "allow-app-info",
+    "allow-get-stored-variable",
+    "allow-set-stored-variable",
+    "allow-delete-stored-variable"
+  ]
+}
