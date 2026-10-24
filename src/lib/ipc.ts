@@ -86,3 +86,16 @@ export type TrackingSnapshot = z.infer<typeof trackingSnapshotSchema>;
 export async function getTrackingSnapshot(): Promise<TrackingSnapshot> {
   return trackingSnapshotSchema.parse(await invoke<unknown>("tracking_snapshot"));
 }
+
+export const discoverySchema = z.strictObject({
+  status: z.enum(["ready", "unsupported", "missing", "permission_denied", "unavailable"]),
+  candidates: z.array(saveSelectionSchema).max(1024),
+});
+export type SaveDiscovery = z.infer<typeof discoverySchema>;
+export async function discoverSaves(): Promise<SaveDiscovery> {
+  return discoverySchema.parse(await invoke<unknown>("discover_saves"));
+}
+export async function selectSave(selection: SaveSelection | null): Promise<TrackingSnapshot> {
+  const validated = saveSelectionSchema.nullable().parse(selection);
+  return trackingSnapshotSchema.parse(await invoke<unknown>("select_save", { selection: validated }));
+}

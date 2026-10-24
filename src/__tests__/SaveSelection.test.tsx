@@ -1,0 +1,21 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { beforeEach, expect, it, vi } from "vitest";
+import { SaveSelection } from "../components/SaveSelection";
+import { discoverSaves, selectSave } from "../lib/ipc";
+import empty from "./fixtures/tracking-empty.json";
+vi.mock("../lib/ipc", () => ({ discoverSaves: vi.fn(), selectSave: vi.fn() }));
+vi.mock("../lib/trackingStore", () => ({ trackingStore: { accept: vi.fn() } }));
+vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: empty, unavailable: false }) }));
+beforeEach(() => { vi.clearAllMocks(); });
+it("requires an explicit account/slot choice and does not select newest or first", async () => {
+  vi.mocked(discoverSaves).mockResolvedValue({ status: "ready", candidates: [{ account: "456", slot: 2 }, { account: "123", slot: 2 }] });
+  render(<SaveSelection />);
+  await screen.findByRole("option", { name: "Steam 123 — slot 2" });
+  expect(selectSave).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "Track this save" })).toBeDisabled();
+  fireEvent.change(screen.getByLabelText("Account and slot"), { target: { value: "123:2" } });
+  vi.mocked(selectSave).mockRejectedValue("preferences_error");
+  fireEvent.click(screen.getByRole("button", { name: "Track this save" }));
+  await waitFor(() => { expect(selectSave).toHaveBeenCalledWith({ account: "123", slot: 2 }); });
+  expect(await screen.findByRole("alert")).toHaveTextContent("previous choice has been retained");
+});

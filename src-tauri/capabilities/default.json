@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Local main-window infrastructure only.",
+  "description": "Local main-window infrastructure and read-only save tracking.",
   "windows": [
     "main"
   ],
@@ -9,6 +9,8 @@
     "log:allow-log",
     "allow-app-info",
     "allow-tracking-snapshot",
+    "allow-discover-saves",
+    "allow-select-save",
     "allow-get-stored-variable",
     "allow-set-stored-variable",
     "allow-delete-stored-variable"

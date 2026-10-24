@@ -2,9 +2,10 @@ mod commands;
 mod stored_variables;
 mod tracking;
 
+use tauri::Manager;
+
 pub fn run() -> Result<(), tauri::Error> {
     tauri::Builder::default()
-        .manage(tracking::TrackingState::default())
         .plugin(
             tauri_plugin_log::Builder::new()
                 .level(log::LevelFilter::Info)
@@ -17,13 +18,19 @@ pub fn run() -> Result<(), tauri::Error> {
                 .max_file_size(1_000_000)
                 .build(),
         )
-        .setup(|_| {
+        .setup(|app| {
+            app.manage(tracking::TrackingState::new(
+                app.path().app_local_data_dir()?,
+                tracking::discovery::platform_root(),
+            ));
             log::info!(target: "lifecycle", "{{\"event\":\"backend_initialized\"}}");
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             commands::app_info,
             tracking::tracking_snapshot,
+            tracking::discover_saves,
+            tracking::select_save,
             stored_variables::get_stored_variable,
             stored_variables::set_stored_variable,
             stored_variables::delete_stored_variable,

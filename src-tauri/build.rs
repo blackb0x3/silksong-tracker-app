@@ -3,6 +3,8 @@ fn main() {
         tauri_build::Attributes::new().app_manifest(tauri_build::AppManifest::new().commands(&[
             "app_info",
             "tracking_snapshot",
+            "discover_saves",
+            "select_save",
             "get_stored_variable",
             "set_stored_variable",
             "delete_stored_variable",

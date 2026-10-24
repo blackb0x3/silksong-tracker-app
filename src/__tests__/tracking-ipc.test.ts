@@ -17,3 +17,17 @@ describe("tracking IPC", () => {
     expect(trackingSnapshotSchema.safeParse(input).success).toBe(false);
   });
 });
+
+import { discoverySchema, saveSelectionSchema, savedProgressSchema } from "../lib/ipc";
+it("validates bounded discovery and selection identities", () => {
+  expect(discoverySchema.parse({ status: "ready", candidates: [{ account: "123", slot: 2 }] }).candidates).toHaveLength(1);
+  expect(discoverySchema.safeParse({ status: "active", candidates: [] }).success).toBe(false);
+  expect(discoverySchema.safeParse({ status: "ready", candidates: [{ path: "/tmp/file" }] }).success).toBe(false);
+  expect(saveSelectionSchema.safeParse({ account: "123", slot: 2, path: "ignored" }).success).toBe(false);
+});
+it("keeps absent fields unknown and quantities separate from acquisition", () => {
+  const progress = { gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: 0, rosaries: 0, shellShards: null, permadeathMode: 1 }, items: [{ id: "item.test", acquired: "unknown", quantity: 0 }], rooms: [{ id: "room.test", visited: "yes", mapOwned: "unknown", revealed: "unknown" }] };
+  expect(savedProgressSchema.parse(progress).items[0]?.acquired).toBe("unknown");
+  expect(savedProgressSchema.safeParse({ ...progress, gameVersion: "future" }).success).toBe(false);
+  expect(savedProgressSchema.safeParse({ ...progress, items: [{ id: "item.test", acquired: false, quantity: -1 }] }).success).toBe(false);
+});
