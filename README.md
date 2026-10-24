@@ -51,7 +51,7 @@ src-tauri/
     commands.rs               App metadata IPC
     stored_variables.rs       OS keychain IPC and validation tests
   capabilities/               Local main-window permissions
-  icons/                      Tauri template icons pending project artwork
+  icons/                      Local Tabler-based source and generated app icons
   Cargo.toml                  Backend dependencies and lint policy
   clippy.toml                 Strict lint configuration
   tauri.conf.json             Desktop and bundle configuration
@@ -93,6 +93,52 @@ audits run weekly. Lockfiles are tracked for reproducible installs.
 
 Release preparation is manual and only produces workflow artifacts. Nothing
 bumps versions, tags, or publishes automatically. Read RELEASING.md first.
+
+Native package and desktop E2E testing are deferred to
+[GitHub issue #6](https://github.com/blackb0x3/silksong-tracker-app/issues/6).
+No native test framework is installed, and these tests are not a current
+development/release gate. Existing unit tests and package builds remain required.
+Distribution is intentionally unsigned; paid signing and notarization are out
+of scope.
+
+## License and app icon
+
+Project-owned code is licensed under the [MIT License](LICENSE). Third-party
+dependencies and artwork retain their own licenses and notices.
+
+The app icon is based on
+[Tabler's needle-thread](https://github.com/tabler/tabler-icons/blob/a4ce1404bc6d24d3c365afe7b258d6bf6f48d62d/icons/outline/needle-thread.svg),
+with ivory strokes, a dark rounded background, and padding. The original path
+geometry is preserved. The upstream MIT notice, pinned revision, and adaptation
+details are retained in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+Both license files are included in desktop bundles.
+
+The editable source is `src-tauri/icons/app-icon.svg`, also used as the browser
+favicon. Regenerate the desktop PNG/ICO/ICNS assets with:
+
+```sh
+npm run icons
+```
+
+The script uses the installed Tauri CLI and local SVG, retains only desktop
+outputs, and requires no icon-library dependency or runtime asset download.
+Check the generated icon at small sizes when editing the source.
+
+## Offline runtime and content size
+
+The app must load game content and track items/progress without Internet access.
+All required maps, item icons, descriptions, and other game content must ship
+locally; no CDN, remote API, or first-run content download may be needed for these
+workflows. Game data and tracking logic are not implemented in this scaffold yet.
+
+Keep the eventual content bundle as small as practical: include only needed
+assets, remove duplicate content, use suitable compressed image/data formats,
+and measure download size, installed size, load time, and memory usage. Choose
+the content pipeline once permitted source data is known.
+
+Installation does not need to work entirely offline. Installers may download
+prerequisites such as WebView2, and development/build tools may fetch dependencies.
+No offline WebView2 installer or fixed runtime is added for this requirement.
 
 ## Future product direction
 

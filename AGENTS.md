@@ -5,6 +5,12 @@ This repository currently contains infrastructure only. Do not implement game lo
 unless asked. Do not version-bump, tag, publish, or create commits without explicit
 instruction. Read RELEASING.md before release work.
 
+Project-owned code is MIT licensed; retain third-party asset/dependency notices.
+Paid code signing and notarization are out of scope unless explicitly requested.
+Unsigned distribution is intentional; do not add registration or signing gates.
+Native package/E2E testing is deferred to GitHub issue #6. Do not add a native
+test framework or make those tests a current gate unless explicitly requested.
+
 ## Product direction
 
 Unify progress tracking and an interactive Pharloom map in a single source of truth.
@@ -12,7 +18,21 @@ Eventually detect the save actually loaded from the Silksong in-game menu, witho
 asking the user to select a file. Detection is not implemented or proven yet:
 file modification time alone must not be treated as evidence of the loaded slot.
 Do not add game hooks, save parsing, watchers, map assets, or imported datasets as
-part of scaffold maintenance. Keep runtime offline; bundle permitted data locally.
+part of scaffold maintenance.
+
+Offline means runtime: loading game content, maps, item icons/descriptions, item
+tracking, and progress tracking must not depend on an Internet connection, a CDN,
+or a first-run content download. Bundle all required permitted content locally.
+Keep bundles compact: include only used assets, deduplicate data, choose suitable
+compressed formats, and measure package size alongside load time and memory use.
+Do not implement a content pipeline before the data and requirements are known.
+Development, builds, and installation may download dependencies/prerequisites;
+fully offline installation is not required. Do not embed an offline WebView2
+installer solely to meet the runtime-offline requirement.
+
+The app icon uses Tabler's needle-thread. Keep its attribution in
+THIRD_PARTY_NOTICES.txt and regenerate desktop assets with `npm run icons` from
+the local `src-tauri/icons/app-icon.svg` source; never fetch icon assets at runtime.
 
 ## Layout
 

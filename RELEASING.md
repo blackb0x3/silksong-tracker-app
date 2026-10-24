@@ -8,16 +8,31 @@ starts at 0.1.0; this does not represent a published release.
 1. Review the requested release scope and working tree. Run the complete gate in
    AGENTS.md (`npm run check`), `npm audit --audit-level=high`, and
    `npx tauri build` on the target OS.
-2. Smoke-test the desktop bundle offline. Check startup, logs, IPC permissions, and
-   graceful behavior when the OS keychain is unavailable. Use disposable test
-   credentials only. The scaffold has no tracker or game integration.
-3. Test each supported distribution target on native Windows, macOS, and Linux.
-   CI builds the runner's native architecture; it does not establish compatibility
-   with every OS version or CPU architecture.
-4. Replace the Tauri template icons with approved project artwork before a public
-   release. Confirm rights and attribution for any future map/game datasets.
-5. Set up platform code signing and macOS notarization before public distribution.
-   No signing credentials or updater are configured in this scaffold.
+2. Native package smoke tests and desktop E2E testing are deferred to
+   [GitHub issue #6](https://github.com/blackb0x3/silksong-tracker-app/issues/6).
+   They are not a current gate. Do not claim installer/runtime compatibility from
+   a successful build alone. CI builds the runner's native architecture, not every
+   OS version or CPU architecture.
+3. Keep generated icons in sync with `src-tauri/icons/app-icon.svg` using
+   `npm run icons`. Preserve the Tabler notice in THIRD_PARTY_NOTICES.txt.
+   Confirm rights and attribution before importing any future map/game datasets.
+4. Distribution is intentionally unsigned: paid code signing and notarization are
+   out of scope. No signing credentials or updater are configured. OS trust
+   prompts are an expected limitation, not a signing registration gate.
+5. Include the project MIT LICENSE and THIRD_PARTY_NOTICES.txt (both bundled as
+   resources), and retain notices required by any additional dependencies/assets.
+
+## Offline requirement
+
+Runtime game content, maps, item icons/descriptions, item tracking, and progress
+tracking must work without Internet access. Bundle all required permitted content;
+do not rely on CDNs, remote APIs, or first-run content downloads. Keep packages
+compact by selecting appropriate formats, deduplicating assets/data, and measuring
+download and installed size alongside runtime performance.
+
+Fully offline installation is not required. Installers may download WebView2 or
+other prerequisites. Do not embed an offline runtime installer solely to meet the
+offline-operation requirement. Game content and tracking remain future work.
 
 ## Version changes (only when explicitly requested)
 
@@ -32,15 +47,16 @@ Do not run broad dependency upgrades as part of a version change.
 The manually dispatched **Release preparation** workflow runs CI, audits npm
 dependencies, builds native bundles, and uploads workflow artifacts. It does not
 bump versions, create tags, create GitHub releases, or publish anything.
-Artifacts are unsigned test packages until signing is configured.
+Artifacts are unsigned packages. Successful packaging alone does not establish
+installation, launch, or uninstall compatibility.
 
 Local output is under `src-tauri/target/release/bundle/`. Keep generated bundles,
-signing keys, and credentials out of Git. Record checksums and test results for
-the exact artifacts selected for release.
+signing keys, and credentials out of Git. Record checksums and validation results
+for the exact artifacts selected for release, including any deferred checks.
 
 ## Tag and publish (separate explicit instruction required)
 
-After approval of the version, release notes, tested artifacts, and destination,
-create the requested tag and release and attach the verified artifacts. There is
-no automatic publishing workflow. Never infer approval from a successful build,
-a merged PR, or a release-preparation workflow dispatch.
+After approval of the version, release notes, artifacts, validation scope, and
+destination, create the requested tag and release and attach the verified
+artifacts. There is no automatic publishing workflow. Never infer approval from a
+successful build, a merged PR, or a release-preparation workflow dispatch.
