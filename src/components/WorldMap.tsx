@@ -51,7 +51,9 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
   const detailsEntry = catalog.entries.find(entry => entry.id === detailsId);
   const activeMarker = markers.find(({ marker }) => marker.id === selectedMarker)?.marker;
   const imageAvailable = worldAtlasImageUrl !== null && !imageFailed;
-  const pieces = (unlockedPieces ?? worldAtlas.pieces).filter(piece => piece.ownerSceneId !== null ? allowed.has(piece.ownerSceneId) : filters.spoilers && rooms.length === roomAtlas.rooms.length);
+  // Whole coverage is independent of collectible spoilers and saved visit records.
+  const wholeAtlas = !unlockedPieces && rooms.length === roomAtlas.rooms.length;
+  const pieces = (unlockedPieces ?? worldAtlas.pieces).filter(piece => wholeAtlas || (piece.ownerSceneId !== null && allowed.has(piece.ownerSceneId)));
   return <div className="room-canvas-panel world-map-panel">
     <h3>Pharloom atlas</h3>
     <p>{worldRooms.length} geographically placed scenes · {markers.length} visible item markers</p>

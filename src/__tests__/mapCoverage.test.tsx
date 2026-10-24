@@ -1,15 +1,22 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
+import { roomAtlas } from "../lib/roomAtlas";
+import { worldAtlas } from "../lib/worldAtlas";
+import type * as WorldAtlasModule from "../lib/worldAtlas";
 import { RoomMap } from "../components/RoomMap";
 import { savedProgressSchema, uiPreferencesSchema, type UiPreferences } from "../lib/ipc";
 const defaults = uiPreferencesSchema.parse({ version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: true, mapViewport: null, mapVisitedOnly: false, mapCategories: [] });
 const preferenceContext = createContext({ value: defaults, update: (value: Partial<UiPreferences>) => { void value; }, loaded: false, error: false });
 const progress = savedProgressSchema.parse({ gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: null }, items: [], rooms: [], visitedScenesKnown: true, visitedSceneIds: ["Tut_02"], mapReveal: { mappedSceneIds: ["Tut_02"], hasQuill: true, allRooms: false, values: { HasMossGrottoMap: false } } });
+vi.mock("../lib/worldAtlas", async importOriginal => {
+  const actual = await importOriginal<typeof WorldAtlasModule>();
+  return { ...actual, worldAtlasImageUrl: "/synthetic-map-sheet.webp" };
+});
 vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => useContext(preferenceContext) }));
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { progress }, unavailable: false }) }));
-function Preferences({ children, changed }: { children: ReactNode; changed: (value: UiPreferences) => void }) {
-  const [value, setValue] = useState(defaults);
+function Preferences({ children, changed, initial = defaults }: { children: ReactNode; changed: (value: UiPreferences) => void; initial?: UiPreferences }) {
+  const [value, setValue] = useState(initial);
   return <preferenceContext.Provider value={{ value, loaded: false, error: false, update: change => setValue(previous => {
     const next = { ...previous, ...change }; changed(next); return next;
   }) }}>{children}</preferenceContext.Provider>;
@@ -34,4 +41,23 @@ it("toggles whole versus saved unlocked map without leaking visited-but-unowned 
   expect(screen.queryByRole("button", { name: "Mossberry #1: unknown" })).not.toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "Map coverage" }), { target: { value: "whole" } });
   expect(screen.getByRole("button", { name: "Mossberry #1: unknown" })).toBeInTheDocument();
+});
+
+it("whole map ignores persisted visited/spoiler restrictions while unlocked coverage remains save-gated", () => {
+  const initial = { ...defaults, spoilers: false, mapVisitedOnly: true, mapUnlockedOnly: true };
+  render(<Preferences initial={initial} changed={vi.fn()}><RoomMap /></Preferences>);
+  fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
+  const atlas = () => screen.getByRole("group", { name: "Pharloom geographical atlas" });
+  const initialImages = atlas().querySelectorAll("image").length;
+  expect(initialImages).toBeLessThan(worldAtlas.pieces.length);
+  fireEvent.change(screen.getByRole("combobox", { name: "Map coverage" }), { target: { value: "whole" } });
+  expect(atlas().querySelectorAll("image")).toHaveLength(worldAtlas.pieces.length);
+  expect(within(screen.getByRole("navigation", { name: "Scenes" })).getAllByRole("button")).toHaveLength(roomAtlas.rooms.length);
+  expect(screen.getByRole("checkbox", { name: "Visited rooms only" })).toBeDisabled();
+  expect(screen.getByRole("checkbox", { name: "Reveal uncollected markers" })).not.toBeChecked();
+  expect(within(atlas()).queryByRole("button", { name: "Mossberry #1: unknown" })).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole("combobox", { name: "Map coverage" }), { target: { value: "unlocked" } });
+  expect(atlas().querySelectorAll("image")).toHaveLength(initialImages);
+  expect(screen.getByRole("checkbox", { name: "Visited rooms only" })).toBeChecked();
+  expect(screen.getByRole("checkbox", { name: "Visited rooms only" })).toBeEnabled();
 });
