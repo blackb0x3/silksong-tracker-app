@@ -2,6 +2,7 @@
 name = "silksong-tracker-app"
 version = "0.1.0"
 description = "Offline Silksong tracker desktop application"
+license = "MIT"
 edition = "2024"
 rust-version = "1.90"
 publish = false

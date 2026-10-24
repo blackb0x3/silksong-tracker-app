@@ -33,6 +33,10 @@
     "targets": "all",
     "shortDescription": "Offline Silksong tracking companion",
     "category": "Utility",
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
