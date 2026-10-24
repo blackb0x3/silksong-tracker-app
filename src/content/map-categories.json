@@ -1,0 +1,650 @@
+[
+  {
+    "id": "map-category.bellway-station",
+    "group": "Points of interest",
+    "label": "Bellway Station",
+    "expandedLabel": "Bellway Station",
+    "kind": "location",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.bellway-station",
+    "coverageTickets": [
+      "C12"
+    ],
+    "referenceLocationCount": 12
+  },
+  {
+    "id": "map-category.bench",
+    "group": "Points of interest",
+    "label": "Bench",
+    "expandedLabel": "Bench",
+    "kind": "location",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.bench",
+    "coverageTickets": [
+      "C22"
+    ],
+    "referenceLocationCount": 81
+  },
+  {
+    "id": "map-category.npc",
+    "group": "Points of interest",
+    "label": "NPC",
+    "expandedLabel": "NPC",
+    "kind": "location",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.npc",
+    "coverageTickets": [
+      "C22"
+    ],
+    "referenceLocationCount": 146
+  },
+  {
+    "id": "map-category.plasmium-cocoon",
+    "group": "Points of interest",
+    "label": "Plasmium Cocoon",
+    "expandedLabel": "Plasmium Cocoon",
+    "kind": "location",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.plasmium-cocoon",
+    "coverageTickets": [
+      "C22"
+    ],
+    "referenceLocationCount": 4
+  },
+  {
+    "id": "map-category.point-of-inter",
+    "group": "Points of interest",
+    "label": "Point of Inter...",
+    "expandedLabel": null,
+    "kind": "location",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.point-of-inter",
+    "coverageTickets": [
+      "C22"
+    ],
+    "referenceLocationCount": 11
+  },
+  {
+    "id": "map-category.vendor",
+    "group": "Points of interest",
+    "label": "Vendor",
+    "expandedLabel": "Vendor",
+    "kind": "location",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.vendor",
+    "coverageTickets": [
+      "C22"
+    ],
+    "referenceLocationCount": 23
+  },
+  {
+    "id": "map-category.ventrica-station",
+    "group": "Points of interest",
+    "label": "Ventrica Station",
+    "expandedLabel": "Ventrica Station",
+    "kind": "location",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.ventrica-station",
+    "coverageTickets": [
+      "C12"
+    ],
+    "referenceLocationCount": 7
+  },
+  {
+    "id": "map-category.void-mass",
+    "group": "Points of interest",
+    "label": "Void Mass",
+    "expandedLabel": "Void Mass",
+    "kind": "location",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.void-mass",
+    "coverageTickets": [
+      "C09"
+    ],
+    "referenceLocationCount": 46
+  },
+  {
+    "id": "map-category.arcane-egg",
+    "group": "Collectibles",
+    "label": "Arcane Egg",
+    "expandedLabel": "Arcane Egg",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.arcane-egg",
+    "coverageTickets": [
+      "C10",
+      "C25"
+    ],
+    "referenceLocationCount": 1
+  },
+  {
+    "id": "map-category.bone-scroll",
+    "group": "Collectibles",
+    "label": "Bone Scroll",
+    "expandedLabel": "Bone Scroll",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.bone-scroll",
+    "coverageTickets": [
+      "C10",
+      "C25"
+    ],
+    "referenceLocationCount": 4
+  },
+  {
+    "id": "map-category.choral-comman",
+    "group": "Collectibles",
+    "label": "Choral Comman...",
+    "expandedLabel": null,
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.choral-comman",
+    "coverageTickets": [
+      "C10",
+      "C25"
+    ],
+    "referenceLocationCount": 4
+  },
+  {
+    "id": "map-category.lost-flea",
+    "group": "Collectibles",
+    "label": "Lost Flea",
+    "expandedLabel": "Lost Flea",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.lost-flea",
+    "coverageTickets": [
+      "C07"
+    ],
+    "referenceLocationCount": 30
+  },
+  {
+    "id": "map-category.mask-shard",
+    "group": "Collectibles",
+    "label": "Mask Shard",
+    "expandedLabel": "Mask Shard",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.mask-shard",
+    "coverageTickets": [
+      "C02"
+    ],
+    "referenceLocationCount": 20
+  },
+  {
+    "id": "map-category.memento",
+    "group": "Collectibles",
+    "label": "Memento",
+    "expandedLabel": "Memento",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.memento",
+    "coverageTickets": [
+      "C10"
+    ],
+    "referenceLocationCount": 11
+  },
+  {
+    "id": "map-category.memory-locket",
+    "group": "Collectibles",
+    "label": "Memory Locket",
+    "expandedLabel": "Memory Locket",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.memory-locket",
+    "coverageTickets": [
+      "C06"
+    ],
+    "referenceLocationCount": 20
+  },
+  {
+    "id": "map-category.psalm-cylinder",
+    "group": "Collectibles",
+    "label": "Psalm Cylinder",
+    "expandedLabel": "Psalm Cylinder",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.psalm-cylinder",
+    "coverageTickets": [
+      "C10",
+      "C25"
+    ],
+    "referenceLocationCount": 6
+  },
+  {
+    "id": "map-category.rune-harp",
+    "group": "Collectibles",
+    "label": "Rune Harp",
+    "expandedLabel": "Rune Harp",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.rune-harp",
+    "coverageTickets": [
+      "C10",
+      "C25"
+    ],
+    "referenceLocationCount": 3
+  },
+  {
+    "id": "map-category.silk-heart",
+    "group": "Collectibles",
+    "label": "Silk Heart",
+    "expandedLabel": "Silk Heart",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.silk-heart",
+    "coverageTickets": [
+      "C02"
+    ],
+    "referenceLocationCount": 3
+  },
+  {
+    "id": "map-category.spool-fragment",
+    "group": "Collectibles",
+    "label": "Spool Fragment",
+    "expandedLabel": "Spool Fragment",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.spool-fragment",
+    "coverageTickets": [
+      "C02"
+    ],
+    "referenceLocationCount": 18
+  },
+  {
+    "id": "map-category.weaver-effigy",
+    "group": "Collectibles",
+    "label": "Weaver Effigy",
+    "expandedLabel": "Weaver Effigy",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.weaver-effigy",
+    "coverageTickets": [
+      "C10",
+      "C25"
+    ],
+    "referenceLocationCount": 3
+  },
+  {
+    "id": "map-category.area-map",
+    "group": "Items",
+    "label": "Area Map",
+    "expandedLabel": "Area Map",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.area-map",
+    "coverageTickets": [
+      "C12"
+    ],
+    "referenceLocationCount": 29
+  },
+  {
+    "id": "map-category.craftmetal",
+    "group": "Items",
+    "label": "Craftmetal",
+    "expandedLabel": "Craftmetal",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.craftmetal",
+    "coverageTickets": [
+      "C06"
+    ],
+    "referenceLocationCount": 8
+  },
+  {
+    "id": "map-category.pale-oil",
+    "group": "Items",
+    "label": "Pale Oil",
+    "expandedLabel": "Pale Oil",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.pale-oil",
+    "coverageTickets": [
+      "C06"
+    ],
+    "referenceLocationCount": 3
+  },
+  {
+    "id": "map-category.rosary",
+    "group": "Items",
+    "label": "Rosary",
+    "expandedLabel": "Rosary",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.rosary",
+    "coverageTickets": [
+      "C23"
+    ],
+    "referenceLocationCount": 107
+  },
+  {
+    "id": "map-category.rosary-string",
+    "group": "Items",
+    "label": "Rosary String",
+    "expandedLabel": "Rosary String",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.rosary-string",
+    "coverageTickets": [
+      "C23"
+    ],
+    "referenceLocationCount": 34
+  },
+  {
+    "id": "map-category.shard-bundle",
+    "group": "Items",
+    "label": "Shard Bundle",
+    "expandedLabel": "Shard Bundle",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.shard-bundle",
+    "coverageTickets": [
+      "C23"
+    ],
+    "referenceLocationCount": 22
+  },
+  {
+    "id": "map-category.shell-shards",
+    "group": "Items",
+    "label": "Shell Shards",
+    "expandedLabel": "Shell Shards",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.shell-shards",
+    "coverageTickets": [
+      "C23"
+    ],
+    "referenceLocationCount": 79
+  },
+  {
+    "id": "map-category.silkeater",
+    "group": "Items",
+    "label": "Silkeater",
+    "expandedLabel": "Silkeater",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.silkeater",
+    "coverageTickets": [
+      "C11"
+    ],
+    "referenceLocationCount": 10
+  },
+  {
+    "id": "map-category.ability",
+    "group": "Equipment",
+    "label": "Ability",
+    "expandedLabel": "Ability",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.ability",
+    "coverageTickets": [
+      "C03"
+    ],
+    "referenceLocationCount": 11
+  },
+  {
+    "id": "map-category.crest",
+    "group": "Equipment",
+    "label": "Crest",
+    "expandedLabel": "Crest",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.crest",
+    "coverageTickets": [
+      "C03"
+    ],
+    "referenceLocationCount": 6
+  },
+  {
+    "id": "map-category.silk-skill",
+    "group": "Equipment",
+    "label": "Silk Skill",
+    "expandedLabel": "Silk Skill",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.silk-skill",
+    "coverageTickets": [
+      "C03"
+    ],
+    "referenceLocationCount": 6
+  },
+  {
+    "id": "map-category.tool",
+    "group": "Equipment",
+    "label": "Tool",
+    "expandedLabel": "Tool",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.tool",
+    "coverageTickets": [
+      "C04",
+      "C05"
+    ],
+    "referenceLocationCount": 56
+  },
+  {
+    "id": "map-category.upgrade",
+    "group": "Equipment",
+    "label": "Upgrade",
+    "expandedLabel": "Upgrade",
+    "kind": "collectible",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.upgrade",
+    "coverageTickets": [
+      "C02",
+      "C03"
+    ],
+    "referenceLocationCount": 15
+  },
+  {
+    "id": "map-category.arena-battle",
+    "group": "Enemies",
+    "label": "Arena Battle",
+    "expandedLabel": "Arena Battle",
+    "kind": "encounter",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.arena-battle",
+    "coverageTickets": [
+      "C22"
+    ],
+    "referenceLocationCount": 30
+  },
+  {
+    "id": "map-category.boss",
+    "group": "Enemies",
+    "label": "Boss",
+    "expandedLabel": "Boss",
+    "kind": "encounter",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.boss",
+    "coverageTickets": [
+      "C08"
+    ],
+    "referenceLocationCount": 46
+  },
+  {
+    "id": "map-category.journal-entry",
+    "group": "Enemies",
+    "label": "Journal Entry",
+    "expandedLabel": "Journal Entry",
+    "kind": "encounter",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.journal-entry",
+    "coverageTickets": [
+      "C16"
+    ],
+    "referenceLocationCount": 237
+  },
+  {
+    "id": "map-category.objective",
+    "group": "Quests",
+    "label": "Objective",
+    "expandedLabel": "Objective",
+    "kind": "objective",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.objective",
+    "coverageTickets": [
+      "C25"
+    ],
+    "referenceLocationCount": 21
+  },
+  {
+    "id": "map-category.quest-item",
+    "group": "Quests",
+    "label": "Quest Item",
+    "expandedLabel": "Quest Item",
+    "kind": "objective",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.quest-item",
+    "coverageTickets": [
+      "C25"
+    ],
+    "referenceLocationCount": 66
+  },
+  {
+    "id": "map-category.wish",
+    "group": "Quests",
+    "label": "Wish",
+    "expandedLabel": "Wish",
+    "kind": "objective",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.wish",
+    "coverageTickets": [
+      "C13",
+      "C14",
+      "C15",
+      "C25"
+    ],
+    "referenceLocationCount": 48
+  },
+  {
+    "id": "map-category.achievement",
+    "group": "Other",
+    "label": "Achievement",
+    "expandedLabel": "Achievement",
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.achievement",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 52
+  },
+  {
+    "id": "map-category.breakable-su",
+    "group": "Other",
+    "label": "Breakable Su...",
+    "expandedLabel": null,
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.breakable-su",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 216
+  },
+  {
+    "id": "map-category.easter-egg",
+    "group": "Other",
+    "label": "Easter Egg",
+    "expandedLabel": "Easter Egg",
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.easter-egg",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 5
+  },
+  {
+    "id": "map-category.lever",
+    "group": "Other",
+    "label": "Lever",
+    "expandedLabel": "Lever",
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.lever",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 58
+  },
+  {
+    "id": "map-category.locked-door",
+    "group": "Other",
+    "label": "Locked Door",
+    "expandedLabel": "Locked Door",
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.locked-door",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 89
+  },
+  {
+    "id": "map-category.lore",
+    "group": "Other",
+    "label": "Lore",
+    "expandedLabel": "Lore",
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.lore",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 80
+  },
+  {
+    "id": "map-category.miscellaneous",
+    "group": "Other",
+    "label": "Miscellaneous",
+    "expandedLabel": "Miscellaneous",
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.miscellaneous",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 119
+  },
+  {
+    "id": "map-category.needolin-door",
+    "group": "Other",
+    "label": "Needolin Door",
+    "expandedLabel": "Needolin Door",
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.needolin-door",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 5
+  },
+  {
+    "id": "map-category.shortcut",
+    "group": "Other",
+    "label": "Shortcut",
+    "expandedLabel": "Shortcut",
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.shortcut",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 26
+  },
+  {
+    "id": "map-category.silk-wall",
+    "group": "Other",
+    "label": "Silk Wall",
+    "expandedLabel": "Silk Wall",
+    "kind": "world_interaction",
+    "completion": "unsupported",
+    "canonicalCategoryId": "category.silk-wall",
+    "coverageTickets": [
+      "C24"
+    ],
+    "referenceLocationCount": 2
+  }
+]
