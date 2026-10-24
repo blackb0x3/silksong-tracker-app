@@ -27,6 +27,7 @@ export const worldAtlasImageUrl: string | null = Object.values(localSheets)[0] ?
 export const worldExtent = { id: "world.pharloom", width: worldAtlas.width, height: worldAtlas.height };
 
 export function worldPoint(marker: AtlasMarker, local: AtlasRoom): { x: number; y: number } | null {
+  if (marker.worldPosition && marker.sceneId === local.id) return marker.worldPosition;
   const room = worldRoom(marker.sceneId);
   if (!room || room.width <= 0 || room.height <= 0 || !inBounds(marker, local)) return null;
   return { x: room.x + marker.x / local.width * room.width, y: room.y + (1 - marker.y / local.height) * room.height };

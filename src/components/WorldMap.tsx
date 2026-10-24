@@ -1,4 +1,4 @@
-import { markerTypeVisible } from "../lib/atlasMarkerTypes";
+import { markerGlyph, markerTypeVisible } from "../lib/atlasMarkerTypes";
 import { useEffect, useId, useState } from "react";
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { MapViewport } from "./MapViewport";
@@ -27,6 +27,7 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     const timer = setTimeout(() => update({ mapViewport: { ...view, sceneId: worldExtent.id } }), 350);
     return () => clearTimeout(timer);
   }, [view, preferences.mapViewport, update, loaded]);
+  const [markerListOpen, setMarkerListOpen] = useState(false);
   const [detailsId, setDetailsId] = useState<string | null>(null);
   const [selectedMarker, setSelectedMarker] = useState<string | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
@@ -75,14 +76,14 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
       {view.width >= 700 && regions.map(({ region, x, y }) => <text key={region} x={x} y={y} textAnchor="middle" fontSize={view.width / 95} className="world-region-label" pointerEvents="none">{worldAtlas.regions[region]}</text>)}
       {markers.map(({ marker, point }) => <g key={marker.id} role="button" tabIndex={0} aria-label={`${marker.label}: ${markerState(marker, progress)}`} onClick={() => setSelectedMarker(marker.id)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedMarker(marker.id); } }}>
         <circle cx={point.x} cy={point.y} r={view.width / 110} className={`room-marker state-${markerState(marker, progress)}`} />
-        <text x={point.x} y={point.y} dominantBaseline="central" textAnchor="middle" fontSize={view.width / 115} className="marker-glyph">{markerState(marker, progress) === "yes" ? "✓" : markerState(marker, progress) === "no" ? "◇" : "?"}</text><title>{marker.label}</title>
+        <text x={point.x} y={point.y} dominantBaseline="central" textAnchor="middle" fontSize={view.width / 115} className="marker-glyph">{markerState(marker, progress) === "yes" ? "✓" : markerGlyph(marker)}</text><title>{marker.label}</title>
       </g>)}
     </MapViewport>
     <p className="muted">Atlas uses the baseline world positions. Unlocked sections follow saved map ownership and mapping records; visited filtering is separate. Drag to pan; use arrow keys, +/− and Home.</p>
     {selected && <p>Selected: {sceneDisplayName(selectedId ?? "")} <button onClick={() => setView(fitWorldRoom(selected))}>Focus selected scene</button></p>}
     {rooms.length !== worldRooms.length && <p className="muted">{rooms.length - worldRooms.length} scenes have no verified world placement; they remain available in individual scene view.</p>}
-    {activeMarker && <section aria-label="Location details"><h4>{activeMarker.label}</h4><p>{sceneDisplayName(activeMarker.sceneId)}</p><button onClick={() => onSelect(activeMarker.sceneId)}>Select scene</button>{activeMarker.itemId && <button onClick={() => setDetailsId(activeMarker.itemId)}>Open item details</button>}</section>}
+    {activeMarker && <section aria-label="Location details"><h4>{activeMarker.label}</h4><p>{activeMarker.precision === "scene" ? "Scene-level location: this marks the room, not an exact object position." : "Source-recorded location."} Locations may vary by act or quest state.</p><p>{sceneDisplayName(activeMarker.sceneId)}</p><button onClick={() => onSelect(activeMarker.sceneId)}>Select scene</button>{activeMarker.itemId && <button onClick={() => setDetailsId(activeMarker.itemId)}>Open item details</button>}</section>}
     {detailsEntry && <ItemDetails entry={detailsEntry} progress={progress} close={() => setDetailsId(null)} />}
-    {markers.length > 0 && <details><summary>Accessible atlas marker list</summary><ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => { setSelectedMarker(marker.id); onSelect(marker.sceneId); }}>{marker.label} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul></details>}
+    {markers.length > 0 && <details onToggle={event => setMarkerListOpen(event.currentTarget.open)}><summary>Accessible atlas marker list</summary>{markerListOpen && <ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => { setSelectedMarker(marker.id); onSelect(marker.sceneId); }}>{marker.label} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul>}</details>}
   </div>;
 }

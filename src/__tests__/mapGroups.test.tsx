@@ -55,3 +55,29 @@ it("clears unavailable selected groups across coverage changes and saved-profile
   expect(optionNames()).toEqual(["All groups", "Bone Bottom surroundings", "Moss Grotto"]);
   expect(groups()).toHaveValue("");
 });
+
+it("discovers item types from unlocked pieces and restores all types in whole coverage", () => {
+  const { rerender } = render(<Application progress={purchased} />);
+  const types = () => screen.getByRole("region", { name: "Map item types" });
+  const wholeTypes = within(types()).getAllByRole("checkbox").map(box => box.closest("label")?.querySelector(".map-type-name")?.textContent);
+  expect(wholeTypes).toContain("Benches");
+  expect(wholeTypes).toContain("Ventrica stations");
+  coverage("unlocked");
+  const discoveredTypes = within(types()).getAllByRole("checkbox").map(box => box.closest("label")?.querySelector(".map-type-name")?.textContent);
+  expect(discoveredTypes.length).toBeLessThan(wholeTypes.length);
+  expect(discoveredTypes).toContain("Benches");
+  expect(discoveredTypes).not.toContain("Ventrica stations");
+  const benches = within(types()).getByRole("checkbox", { name: /Benches/ });
+  fireEvent.click(benches);
+  expect(benches).not.toBeChecked();
+  expect(within(types()).getByRole("checkbox", { name: /Benches/ })).toBeInTheDocument();
+  fireEvent.click(within(types()).getByRole("button", { name: "Hide all types" }));
+  fireEvent.change(screen.getByRole("combobox", { name: "Status" }), { target: { value: "yes" } });
+  fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "nothing matches" } });
+  expect(within(types()).getAllByRole("checkbox")).toHaveLength(discoveredTypes.length);
+  rerender(<Application progress={null} />);
+  expect(within(types()).queryAllByRole("checkbox")).toHaveLength(0);
+  coverage("whole");
+  expect(within(types()).getAllByRole("checkbox")).toHaveLength(wholeTypes.length);
+  expect(within(types()).getByRole("checkbox", { name: /Benches/ })).not.toBeChecked();
+});

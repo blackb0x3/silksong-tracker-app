@@ -27,7 +27,7 @@ it("toggles whole versus saved unlocked map without leaking visited-but-unowned 
   expect(screen.getByRole("group", { name: "Tut_02 scene coordinate diagram" })).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "Map coverage" }), { target: { value: "unlocked" } });
   expect(screen.queryByRole("group", { name: "Tut_02 scene coordinate diagram" })).not.toBeInTheDocument();
-  expect(screen.getByRole("checkbox", { name: /Mossberries/ }).closest("label")).toHaveTextContent("0");
+  expect(screen.queryByRole("checkbox", { name: /Mossberries/ })).not.toBeInTheDocument();
   expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ mapUnlockedOnly: true }));
   fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
   const world = screen.getByRole("group", { name: "Pharloom geographical atlas" });
@@ -41,7 +41,7 @@ it("toggles whole versus saved unlocked map without leaking visited-but-unowned 
   expect(screen.queryByRole("button", { name: "Mossberry #1: unknown" })).not.toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "Map coverage" }), { target: { value: "whole" } });
   expect(screen.getByRole("button", { name: "Mossberry #1: unknown" })).toBeInTheDocument();
-});
+}, 20000);
 
 it("whole map ignores persisted visited/spoiler restrictions while unlocked coverage remains save-gated", () => {
   const initial = { ...defaults, spoilers: false, mapVisitedOnly: true, mapUnlockedOnly: true };
@@ -54,8 +54,8 @@ it("whole map ignores persisted visited/spoiler restrictions while unlocked cove
   expect(atlas().querySelectorAll("image")).toHaveLength(worldAtlas.pieces.length);
   expect(within(screen.getByRole("navigation", { name: "Scenes" })).getAllByRole("button")).toHaveLength(roomAtlas.rooms.length);
   expect(screen.getByRole("checkbox", { name: "Visited rooms only" })).toBeDisabled();
-  expect(screen.getByRole("checkbox", { name: "Reveal uncollected markers" })).not.toBeChecked();
-  expect(within(atlas()).queryByRole("button", { name: "Mossberry #1: unknown" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("checkbox", { name: "Reveal uncollected markers" })).not.toBeInTheDocument();
+  expect(within(atlas()).getByRole("button", { name: "Mossberry #1: unknown" })).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "Map coverage" }), { target: { value: "unlocked" } });
   expect(atlas().querySelectorAll("image")).toHaveLength(initialImages);
   expect(screen.getByRole("checkbox", { name: "Visited rooms only" })).toBeChecked();

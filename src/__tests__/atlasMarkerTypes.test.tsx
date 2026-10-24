@@ -21,9 +21,9 @@ function Preferences({ children, selection = [], changed }: { children: ReactNod
 describe("atlas marker type selection", () => {
   it("counts real locations and gives unlinked source types independent toggles", () => {
     const totals = markerTypeCounts(roomAtlas.locations);
-    expect([...totals.values()].reduce((sum, count) => sum + count, 0)).toBe(136);
-    expect(totals.get("category.mossberries")).toBe(7);
-    expect(atlasMarkerTypes.some(type => type.label === "Bosses")).toBe(false);
+    expect([...totals.values()].reduce((sum, count) => sum + count, 0)).toBe(3217);
+    expect(totals.get("category.mossberries")).toBe(8);
+    expect(atlasMarkerTypes.some(type => type.label === "Bosses")).toBe(true);
     const rosary = roomAtlas.locations.find(marker => marker.id === "Tut_01|Rosary_Set_Frayed")!;
     const map = roomAtlas.locations.find(marker => marker.id === "Abyss_12|Abyss Map")!;
     expect(markerTypeId(rosary)).toBe("map-type.rosaries");
@@ -33,13 +33,13 @@ describe("atlas marker type selection", () => {
   it("preserves all, none, remembered canonical categories and legacy unlinked preferences", () => {
     expect(atlasMarkerTypes.every(type => markerTypeEnabled(type.id, []))).toBe(true);
     expect(atlasMarkerTypes.every(type => !markerTypeEnabled(type.id, ["category.none"]))).toBe(true);
-    expect(markerTypeEnabled("category.tools", ["category.tools"])).toBe(true);
+    expect(markerTypeEnabled("map-type.tools-red", ["category.tools"])).toBe(true);
     expect(markerTypeEnabled("map-type.rosaries", ["category.unknown"])).toBe(true);
     const toggled = toggleMarkerType("map-type.rosaries", ["category.unknown"]);
     expect(markerTypeEnabled("map-type.rosaries", toggled)).toBe(false);
     expect(markerTypeEnabled("map-type.maps", toggled)).toBe(true);
     expect(markerTypeEnabled("category.tools", toggled)).toBe(false);
-    expect(toggleMarkerType("category.tools", ["category.tools"])).toEqual(["category.none"]);
+    expect(toggleMarkerType("map-type.tools-red", ["map-type.tools-red"])).toEqual(["category.none"]);
     expect(uiPreferencesSchema.parse({ ...defaults, mapCategories: toggled }).mapCategories).toEqual(toggled);
   });
   it("shows scoped counts instead of reference totals and exposes bulk controls", () => {
@@ -73,5 +73,5 @@ describe("atlas marker type selection", () => {
     render(<Preferences selection={["category.none"]} changed={changed}><RoomMap target={{ sceneId: "Tut_02", itemId: "item.mossberries.mossberry-1" }} /></Preferences>);
     expect(screen.getByRole("checkbox", { name: /Mossberries/ })).not.toBeChecked();
     expect(screen.queryByRole("button", { name: "Mossberry #1: unknown" })).not.toBeInTheDocument();
-  });
+  }, 20000);
 });

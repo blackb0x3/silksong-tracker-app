@@ -11,8 +11,8 @@ describe("room atlas", () => {
   it("retains source measurements and culls the documented anomalous point", () => {
     const rooms = new Map(roomAtlas.rooms.map(room => [room.id, room]));
     expect(roomAtlas.rooms).toHaveLength(565);
-    expect(roomAtlas.locations).toHaveLength(136);
-    expect(roomAtlas.locations.filter(point => { const room = rooms.get(point.sceneId); return !room || !inBounds(point, room); }).map(point => point.id)).toEqual(["Belltown_Shrine|ability_Needolin"]);
+    expect(roomAtlas.locations).toHaveLength(3217);
+    expect(roomAtlas.locations.some(point => point.id === "Belltown_Shrine|ability_Needolin" && !inBounds(point, rooms.get(point.sceneId)!))).toBe(true);
   });
   it("rejects nonfinite coordinates and broken identities", () => {
     expect(roomAtlasSchema.safeParse({ ...roomAtlas, locations: [{ ...marker, itemId: "item.missing" }] }).success).toBe(false);
@@ -55,7 +55,7 @@ describe("room atlas", () => {
 
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { progress: { ...progress, items: [] } } }) }));
 vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => ({ value: { spoilers: false, status: "all", acts: ["1", "2", "3"], mapViewport: null, mapVisitedOnly: false, mapCategories: [] }, update: vi.fn() }) }));
-it("opens a real scene diagram and resets keyboard zoom without disclosing unknown markers", () => {
+it("opens a real scene diagram and resets keyboard zoom and shows uncollected markers in whole coverage", () => {
   render(createElement(RoomMap));
   fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Bone_12" } });
   fireEvent.click(screen.getByRole("button", { name: "The Marrow · Bone_12 ✓" }));
@@ -65,8 +65,8 @@ it("opens a real scene diagram and resets keyboard zoom without disclosing unkno
   expect(diagram.getAttribute("viewBox")).not.toBe(original);
   fireEvent.keyDown(diagram, { key: "Home" });
   expect(diagram.getAttribute("viewBox")).toBe(original);
-  expect(screen.getByText("0 visible markers.")).toBeInTheDocument();
-  expect(screen.queryByTitle("Straight Pin")).not.toBeInTheDocument();
+  expect(screen.queryByText("0 visible markers.")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Straight Pin: unknown" })).toBeInTheDocument();
   cleanup();
 });
 

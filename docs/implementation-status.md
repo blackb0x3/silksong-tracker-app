@@ -28,3 +28,7 @@ Deterministic frontend/Rust checks cover schema validation, malformed input, qua
 An isolated browser smoke test uses synthetic mocked IPC with external requests blocked. It exercises the collected-Mossberry card, details and atlas marker, keyboard modal closing/focus, zoom/reset and 1100/640px layouts. This is web UI validation, not a new native E2E framework. Native package/E2E remains deferred to issue #6; installed package size and actual WebView startup/steady memory are unmeasured.
 
 The reader waits 150ms between matching bounded reads and one second between completed cycles. The frontend reconciles full snapshots once per second. These are scheduler settings, not gameplay-to-save latency guarantees. No update is promised before Silksong writes its save.
+
+## Atlas inventory follow-up
+
+The earlier 136-coordinate/57-link limitation is superseded by the [complete pinned-source location audit](atlas-content-audit.md). The atlas now retains 3,217 guide locations, including the pinned source's full 3,216-record inventory and one legacy-only Crawbell point. There are 66 sourced types and 1,889 source placements linked to existing canonical progress entries. Item-type discovery uses whole/unlocked map coverage, independently of completion-card spoilers and checkbox selection. Existing exact geographic rendering, private locally extracted artwork, and saved map-piece reveal rules remain in use. Room-level hints and potential alternate-act locations are explicitly distinguished from exact live object positions.

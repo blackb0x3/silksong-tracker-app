@@ -1,9 +1,9 @@
 import { catalog } from "./catalog";
-import { roomAtlas, type AtlasMarker } from "./roomAtlas";
+import { atlasExpansion, roomAtlas, type AtlasMarker } from "./roomAtlas";
 
 export const markerGroups = ["Points of interest", "Collectibles", "Items", "Equipment", "Enemies", "Quests", "Other"] as const;
 type MarkerGroup = typeof markerGroups[number];
-export type MarkerType = { id: string; label: string; group: MarkerGroup; legacyUnknown: boolean };
+export type MarkerType = { id: string; label: string; group: MarkerGroup; legacyUnknown: boolean; aliases?: string[] };
 const entries = new Map(catalog.entries.map(entry => [entry.id, entry]));
 const catalogGroups: Record<string, MarkerGroup> = {
   "category.bellways": "Points of interest", "category.ventrica-stations": "Points of interest", "category.bellhome": "Points of interest",
@@ -42,17 +42,23 @@ function unlinkedType(marker: AtlasMarker): UnlinkedType {
   }
 }
 export function markerTypeId(marker: AtlasMarker): string {
+  if (marker.typeId) return marker.typeId;
   const entry = marker.itemId ? entries.get(marker.itemId) : undefined;
   return entry?.categoryId ?? `map-type.${unlinkedType(marker)}`;
 }
 const presentIds = new Set(roomAtlas.locations.map(markerTypeId));
+const expandedTypes: MarkerType[] = atlasExpansion.types.map(type => ({ ...type, group: markerGroups.find(group => group === type.group) ?? "Other", legacyUnknown: ["map-type.maps", "map-type.rosaries", "map-type.shards", "map-type.bells", "map-type.keys"].includes(type.id) }));
+const expandedIds = new Set(expandedTypes.map(type => type.id));
 export const atlasMarkerTypes: MarkerType[] = [
+  ...expandedTypes,
+  ...[
   ...catalog.categories.map(category => ({ id: category.id, label: category.label, group: catalogGroups[category.id] ?? "Collectibles", legacyUnknown: false })),
   ...Object.entries(unlinkedTypes).map(([id, type]) => ({ id: `map-type.${id}`, ...type, legacyUnknown: true })),
+].filter(type => !expandedIds.has(type.id)),
 ].filter(type => presentIds.has(type.id));
 const typesById = new Map(atlasMarkerTypes.map(type => [type.id, type]));
 export function markerTypeEnabled(id: string, selection: readonly string[]): boolean {
-  return selection.length === 0 || selection.includes(id) || (selection.includes("category.unknown") && typesById.get(id)?.legacyUnknown === true);
+  return selection.length === 0 || selection.includes(id) || typesById.get(id)?.aliases?.some(alias => selection.includes(alias)) === true || (selection.includes("category.unknown") && typesById.get(id)?.legacyUnknown === true);
 }
 export function markerTypeVisible(marker: AtlasMarker, selection: readonly string[]): boolean {
   return markerTypeEnabled(markerTypeId(marker), selection);
@@ -68,4 +74,13 @@ export function markerTypeCounts(markers: readonly AtlasMarker[]): ReadonlyMap<s
     counts.set(id, (counts.get(id) ?? 0) + 1);
   }
   return counts;
+}
+
+/** Original text symbols distinguish location families without importing game icons. */
+export function markerGlyph(marker: AtlasMarker): string {
+  const id = markerTypeId(marker);
+  if (id === "map-type.bench") return "▰";
+  if (id === "category.bellways" || id === "category.ventrica-stations") return "↔";
+  const group = typesById.get(id)?.group;
+  return group === "Enemies" ? "!" : group === "Points of interest" ? "●" : group === "Quests" ? "◆" : group === "Other" ? "+" : "◇";
 }

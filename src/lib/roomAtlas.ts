@@ -1,23 +1,34 @@
 import { z } from "zod";
 import source from "../content/room-atlas.json";
+import expansionSource from "../content/atlas-locations.json";
 import { catalog } from "./catalog";
 import type { SavedProgress } from "./ipc";
 import { gameMode, matchesFilters, type ProgressFilters } from "./progressSelectors";
 const dimension = z.number().finite().positive();
+export const atlasMarkerSchema = z.object({ id: z.string(), sceneId: z.string(), label: z.string(), itemId: z.string().nullable(), x: z.number().finite(), y: z.number().finite(), worldPosition: z.object({ x: z.number().finite(), y: z.number().finite() }).optional(), localPosition: z.boolean().optional(), typeId: z.string().optional(), precision: z.enum(["point", "scene"]).optional(), sourceSceneId: z.string().optional(), sourceKey: z.string().optional(), acts: z.array(z.enum(["1", "2", "3"])).optional(), population: z.number().int().nonnegative().optional() });
 export const roomAtlasSchema = z.object({
   version: z.literal(1), sourceRevision: z.string(),
   rooms: z.array(z.object({ id: z.string(), width: dimension, height: dimension, region: z.string().optional() })),
-  locations: z.array(z.object({ id: z.string(), sceneId: z.string(), label: z.string(), itemId: z.string().nullable(), x: z.number().finite(), y: z.number().finite() })),
+  locations: z.array(atlasMarkerSchema),
 }).superRefine((atlas, ctx) => {
   const rooms = new Set(atlas.rooms.map(room => room.id));
   if (rooms.size !== atlas.rooms.length || new Set(atlas.locations.map(marker => marker.id)).size !== atlas.locations.length || atlas.locations.some(marker => !rooms.has(marker.sceneId) || (marker.itemId !== null && !catalog.entries.some(entry => entry.id === marker.itemId)))) ctx.addIssue({ code: "custom", message: "Invalid atlas identities" });
 });
-export const roomAtlas = roomAtlasSchema.parse(source);
+export const atlasExpansion = z.object({
+  version: z.literal(1), sourceRevision: z.string(), sourceCount: z.number().int().nonnegative(),
+  locations: z.array(atlasMarkerSchema), replacedIds: z.array(z.string()),
+  types: z.array(z.object({ id: z.string(), label: z.string(), group: z.enum(["Points of interest", "Collectibles", "Items", "Equipment", "Enemies", "Quests", "Other"]), aliases: z.array(z.string()) })),
+  omissions: z.array(z.object({ key: z.string(), scene: z.string(), reason: z.string() })),
+}).parse(expansionSource);
+const replacedIds = new Set(atlasExpansion.replacedIds);
+export const roomAtlas = roomAtlasSchema.parse({ ...source, locations: [
+  ...source.locations.filter(marker => !replacedIds.has(marker.id)), ...atlasExpansion.locations,
+] });
 export type AtlasRoom = typeof roomAtlas.rooms[number];
 export type AtlasMarker = typeof roomAtlas.locations[number];
 const entries = new Map(catalog.entries.map(entry => [entry.id, entry]));
 export function inBounds(marker: AtlasMarker, room: AtlasRoom) {
-  return marker.sceneId === room.id && Number.isFinite(marker.x) && Number.isFinite(marker.y) && marker.x >= 0 && marker.y >= 0 && marker.x <= room.width && marker.y <= room.height;
+  return marker.localPosition !== false && marker.sceneId === room.id && Number.isFinite(marker.x) && Number.isFinite(marker.y) && marker.x >= 0 && marker.y >= 0 && marker.x <= room.width && marker.y <= room.height;
 }
 export function visitedState(sceneId: string, progress: SavedProgress | null) {
   if (!progress?.visitedScenesKnown) return "unknown";
@@ -27,13 +38,14 @@ export function markerState(marker: AtlasMarker, progress: SavedProgress | null)
   return marker.itemId ? progress?.items.find(item => item.id === marker.itemId)?.acquired ?? "unknown" : "unknown";
 }
 export function visibleMarker(marker: AtlasMarker, progress: SavedProgress | null, filters: ProgressFilters) {
+  if (marker.acts && !marker.acts.some(act => filters.acts.includes(act))) return false;
   const state = markerState(marker, progress);
   if (!filters.spoilers && state !== "yes") return false;
   const entry = marker.itemId ? entries.get(marker.itemId) : undefined;
   if (!entry) return (filters.status === "all" || filters.status === "unknown") && (!filters.query.trim() || marker.label.toLowerCase().includes(filters.query.trim().toLowerCase()));
   const mode = gameMode(progress?.summary.permadeathMode);
   if (mode !== "unknown" && entry.mode !== "all" && entry.mode !== mode) return false;
-  return matchesFilters(entry, progress?.items.find(item => item.id === entry.id), filters);
+  return matchesFilters(marker.acts ? { ...entry, acts: marker.acts } : entry, progress?.items.find(item => item.id === entry.id), filters);
 }
 export type Viewport = { x: number; y: number; width: number; height: number };
 export function fitRoom(room: AtlasRoom): Viewport {
