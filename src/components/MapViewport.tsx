@@ -1,0 +1,42 @@
+import { useRef, useState, type ReactNode } from "react";
+import { fitRoom, zoomViewport, type AtlasRoom, type Viewport } from "../lib/roomAtlas";
+
+export function MapViewport({ extent, label, view, setView, children, onReset }: {
+  extent: AtlasRoom; label: string; view: Viewport; setView: (next: Viewport | ((current: Viewport) => Viewport)) => void;
+  children: ReactNode; onReset?: () => void;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const [fullscreenError, setFullscreenError] = useState(false);
+  const zoom = (factor: number) => setView(current => zoomViewport(current, factor, extent));
+  const pan = (x: number, y: number) => setView(current => ({ ...current, x: Math.max(-1000000, Math.min(1000000, current.x + current.width * x)), y: Math.max(-1000000, Math.min(1000000, current.y + current.height * y)) }));
+  const reset = () => onReset ? onReset() : setView(fitRoom(extent));
+  return <div ref={panel} className="map-viewport-panel">
+    <div className="room-controls" aria-label="Map view controls">
+      <button onClick={() => zoom(.8)} aria-label="Zoom in">+</button><button onClick={() => zoom(1.25)} aria-label="Zoom out">−</button>
+      <button onClick={reset}>Fit / reset</button>
+      <button onClick={() => pan(-.1, 0)} aria-label="Pan left">←</button><button onClick={() => pan(.1, 0)} aria-label="Pan right">→</button>
+      <button onClick={() => pan(0, -.1)} aria-label="Pan up">↑</button><button onClick={() => pan(0, .1)} aria-label="Pan down">↓</button>
+      <button onClick={() => { const result = panel.current?.requestFullscreen?.(); if (result) void result.catch(() => setFullscreenError(true)); else setFullscreenError(true); }}>Fullscreen</button>
+    </div>
+    {fullscreenError && <p role="status">Fullscreen is unavailable in this window.</p>}
+    <svg className="room-canvas" viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} tabIndex={0} role="group" aria-label={label}
+      onWheel={event => { event.preventDefault(); zoom(event.deltaY > 0 ? 1.1 : 1 / 1.1); }}
+      onKeyDown={event => {
+        if (event.target !== event.currentTarget) return;
+        const actions: Record<string, () => void> = { ArrowLeft: () => pan(-.1, 0), ArrowRight: () => pan(.1, 0), ArrowUp: () => pan(0, -.1), ArrowDown: () => pan(0, .1), "+": () => zoom(.8), "=": () => zoom(.8), "-": () => zoom(1.25), Home: reset };
+        const action = actions[event.key]; if (action) { event.preventDefault(); action(); }
+      }}
+      onPointerDown={event => { if (event.button !== 0 || (event.target instanceof Element && event.target.closest('[role="button"]'))) return; drag.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); }}
+      onPointerMove={event => {
+        if (!drag.current) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        const scale = Math.min(rect.width / view.width, rect.height / view.height);
+        const dx = event.clientX - drag.current.x, dy = event.clientY - drag.current.y;
+        if (scale > 0) setView(current => ({ ...current, x: Math.max(-1000000, Math.min(1000000, current.x - dx / scale)), y: Math.max(-1000000, Math.min(1000000, current.y - dy / scale)) }));
+        drag.current = { x: event.clientX, y: event.clientY };
+      }} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}>
+      {children}
+    </svg>
+  </div>;
+}

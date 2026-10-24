@@ -58,7 +58,7 @@ vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => ({ value: 
 it("opens a real scene diagram and resets keyboard zoom without disclosing unknown markers", () => {
   render(createElement(RoomMap));
   fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Bone_12" } });
-  fireEvent.click(screen.getByRole("button", { name: "Bone_12 ✓" }));
+  fireEvent.click(screen.getByRole("button", { name: "The Marrow · Bone_12 ✓" }));
   const diagram = screen.getByRole("group", { name: "Bone_12 scene coordinate diagram" });
   const original = diagram.getAttribute("viewBox");
   fireEvent.keyDown(diagram, { key: "+" });

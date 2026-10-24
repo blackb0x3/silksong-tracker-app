@@ -18,3 +18,13 @@
 .marker-glyph { fill: #11151b; pointer-events: none; font-weight: bold; }
 .map-category-panel { max-height: 18rem; overflow-y: auto; border: 1px solid #414854; padding: .5rem; }
 .map-category-panel label { font-size: .85rem; }
+.map-viewport-panel { min-width: 0; background: #10141c; }
+.map-viewport-panel:fullscreen { padding: 1rem; overflow: auto; }
+.map-viewport-panel:fullscreen .room-canvas { height: calc(100vh - 7rem); }
+.scene-bounds { fill: none; stroke: #d8be82; stroke-dasharray: 4 3; }
+.world-scene-hit { fill: transparent; stroke: transparent; stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
+.world-scene-hit.show-bounds { fill: #42617722; stroke: #9aa9bc88; }
+.world-scene-hit.selected, .world-scene-hit:hover, .room-canvas g:focus .world-scene-hit { fill: #e9bf5a22; stroke: #eed086; stroke-width: 2; }
+.world-scene-label { fill: #f3e1b4; paint-order: stroke; stroke: #10141c; stroke-width: 1; pointer-events: none; }
+.room-controls input[type=search] { max-width: 100%; min-width: 0; }
+.world-region-label { fill: #e0d5a8; paint-order: stroke; stroke: #10141c; stroke-width: 3; font-family: Georgia, serif; }
