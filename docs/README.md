@@ -24,4 +24,4 @@ Create reports when results exist; this directory guide does not indicate that a
 | R05 | [Freshness](R05-prove-freshness-of-item-and-world-discovery-signals.md) | Complete for scoped persisted MVP; real snapshots plus four deterministic robustness checks, production timing unmeasured |
 | R06 | [Reference behavior](R06-verify-save-dependent-tracker-behavior.md) | Complete synthetic browser inspection; real game compatibility unproven |
 
-Negative research results do not satisfy positive downstream support prerequisites. No game integration, content pipeline or production parser was added.
+Negative research results do not satisfy positive downstream support prerequisites. The initial reports predate production integration. The subsequent authorized implementation adds remembered Windows Steam selection, bounded decoding and persisted refresh for the observed save schema; see the project README for current scope. No real map content pipeline or imported game assets have been added.

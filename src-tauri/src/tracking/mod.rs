@@ -1,16 +1,22 @@
 mod acquisition;
+mod cache;
 mod decoder;
 pub mod discovery;
+pub mod export;
 pub mod inspection;
+pub mod instance;
 pub mod model;
 mod preferences;
+pub mod reset;
 mod strict_json;
 
-use model::{Health, Progress, Selection, SelectionSource, Snapshot};
+use model::{Freshness, Health, Progress, Selection, SelectionSource, Snapshot};
 use std::{path::PathBuf, sync::Mutex};
 
 pub struct TrackingState {
     pub inner: Mutex<Snapshot>,
+    refresh_lock: Mutex<()>,
+    _storage_lease: Option<instance::StorageLease>,
     pub preferences: PathBuf,
     pub root: Option<PathBuf>,
 }
@@ -31,11 +37,30 @@ impl TrackingState {
             Ok(None) => {}
             Err(_) => snapshot.health = Health::PreferencesError,
         }
+        if let Some(selection) = snapshot.selection.as_ref() {
+            match cache::read(&preferences, selection) {
+                Ok(Some(cached)) => {
+                    snapshot.progress = Some(cached.progress);
+                    snapshot.last_success_at = Some(cached.last_success_at);
+                    snapshot.freshness = Freshness::Cached;
+                }
+                Ok(None) => {}
+                Err(_) => {
+                    log::warn!(target: "tracking", "{{\"event\":\"progress_cache_unavailable\"}}")
+                }
+            }
+        }
         Self {
             inner: Mutex::new(snapshot),
+            refresh_lock: Mutex::new(()),
+            _storage_lease: None,
             preferences,
             root,
         }
+    }
+    pub fn with_storage_lease(mut self, lease: instance::StorageLease) -> Self {
+        self._storage_lease = Some(lease);
+        self
     }
     pub fn snapshot(&self) -> Result<Snapshot, &'static str> {
         self.inner
@@ -98,7 +123,13 @@ impl TrackingState {
                 {
                     return Ok(());
                 }
+                if let Some(selection) = snapshot.selection.as_ref()
+                    && cache::write(&self.preferences, selection, &progress, now).is_err()
+                {
+                    log::warn!(target: "tracking", "{{\"event\":\"progress_cache_unavailable\"}}");
+                }
                 snapshot.progress = Some(progress);
+                snapshot.freshness = Freshness::Saved;
                 snapshot.last_success_at = Some(now);
                 snapshot.health = Health::Watching;
                 log::info!(target: "tracking", "{{\"event\":\"saved_progress_updated\"}}");
@@ -122,6 +153,10 @@ impl TrackingState {
         Ok(())
     }
     fn refresh(&self) -> Result<(), &'static str> {
+        let _refresh = self
+            .refresh_lock
+            .lock()
+            .map_err(|_| "tracking_unavailable")?;
         let snapshot = self.snapshot()?;
         let Some(selection) = snapshot.selection else {
             return Ok(());
@@ -180,6 +215,19 @@ pub fn select_save(
     state.select(selection)
 }
 
+#[tauri::command]
+pub async fn retry_tracking(
+    state: tauri::State<'_, std::sync::Arc<TrackingState>>,
+) -> Result<Snapshot, &'static str> {
+    let state = std::sync::Arc::clone(&state);
+    tauri::async_runtime::spawn_blocking(move || {
+        state.refresh()?;
+        state.snapshot()
+    })
+    .await
+    .map_err(|_| "tracking_unavailable")?
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -208,7 +256,7 @@ mod tests {
         let revision = state.snapshot()?.revision;
         state.apply(generation, Ok(later.clone()), 11)?;
         assert_eq!(state.snapshot()?.revision, revision);
-        state.apply(generation, Err("changing_save"), 12)?;
+        state.apply(generation, decoder::decode(&[]), 12)?;
         assert_eq!(state.snapshot()?.progress, Some(later));
         assert_eq!(state.snapshot()?.health, Health::Stale);
         state.apply(generation, Ok(earlier.clone()), 13)?;

@@ -43,7 +43,7 @@
     "group": "Points of interest",
     "label": "Plasmium Cocoon",
     "expandedLabel": "Plasmium Cocoon",
-    "kind": "location",
+    "kind": "world_interaction",
     "completion": "unsupported",
     "canonicalCategoryId": "category.plasmium-cocoon",
     "coverageTickets": [
@@ -95,7 +95,7 @@
     "group": "Points of interest",
     "label": "Void Mass",
     "expandedLabel": "Void Mass",
-    "kind": "location",
+    "kind": "encounter",
     "completion": "unsupported",
     "canonicalCategoryId": "category.void-mass",
     "coverageTickets": [
@@ -493,7 +493,7 @@
     "group": "Quests",
     "label": "Quest Item",
     "expandedLabel": "Quest Item",
-    "kind": "objective",
+    "kind": "collectible",
     "completion": "unsupported",
     "canonicalCategoryId": "category.quest-item",
     "coverageTickets": [
@@ -522,7 +522,7 @@
     "group": "Other",
     "label": "Achievement",
     "expandedLabel": "Achievement",
-    "kind": "world_interaction",
+    "kind": "objective",
     "completion": "unsupported",
     "canonicalCategoryId": "category.achievement",
     "coverageTickets": [

@@ -1,8 +1,11 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { SaveInspection } from "../components/SaveInspection";
+import { inspectFile } from "../lib/inspection";
 import { inspectSelected } from "../lib/ipc";
-vi.mock("../lib/ipc", () => ({ inspectSelected: vi.fn(), inspectSave: vi.fn() }));
+vi.mock("../lib/inspection", () => ({ inspectFile: vi.fn() }));
+vi.mock("../lib/ipc", () => ({ inspectSelected: vi.fn(), inspectSave: vi.fn(), exportInspection: vi.fn(), resetTracking: vi.fn() }));
+vi.mock("../lib/trackingStore", () => ({ trackingStore: { accept: vi.fn() } }));
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { selection: { account: "123", slot: 2 }, generation: 1 }, unavailable: false }) }));
 it("inspects only on request and preserves previous valid inspection after failure", async () => {
   vi.mocked(inspectSelected).mockResolvedValueOnce({ selection: { account: "123", slot: 2 }, generation: 1, supported: false, progress: null, json: '{"test":"original fixture"}' }).mockRejectedValueOnce("invalid_save");
@@ -16,4 +19,17 @@ it("inspects only on request and preserves previous valid inspection after failu
   expect(screen.getByLabelText("Decoded save JSON")).toHaveValue('{"test":"original fixture"}');
   fireEvent.click(screen.getByRole("button", { name: "Clear inspection" }));
   expect(screen.queryByLabelText("Decoded save JSON")).not.toBeInTheDocument();
+});
+
+it("keeps explicit JSON drop inspection separate and cancelled selection is a no-op", async () => {
+  vi.mocked(inspectFile).mockResolvedValue({ selection: null, generation: null, supported: false, progress: null, json: '{"synthetic":true}' });
+  render(<SaveInspection />);
+  const input = screen.getByLabelText("Choose or drop a file to inspect");
+  fireEvent.change(input, { target: { files: [] } });
+  expect(inspectFile).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByLabelText("Import format"), { target: { value: "json" } });
+  const file = new File(["{}"], "synthetic.json", { type: "application/json" });
+  fireEvent.drop(input, { dataTransfer: { files: [file] } });
+  expect(await screen.findByRole("heading", { name: "Imported inspection" })).toBeInTheDocument();
+  expect(inspectFile).toHaveBeenCalledWith(file, "json");
 });

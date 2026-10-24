@@ -1,4 +1,4 @@
-use super::model::{Fact, Progress, Room, Summary};
+use super::model::{Progress, Summary};
 use aes::cipher::{BlockDecryptMut, KeyInit, block_padding::Pkcs7};
 use base64::{Engine, engine::general_purpose::STANDARD};
 use serde_json::Value;
@@ -18,6 +18,9 @@ pub fn decode(bytes: &[u8]) -> Result<Progress, &'static str> {
 pub fn decode_json(bytes: &[u8]) -> Result<Value, &'static str> {
     if bytes.len() > MAX_ENCODED {
         return Err("save_too_large");
+    }
+    if bytes.len() < 22 {
+        return Err("invalid_save");
     }
     if bytes.get(..22) != Some(HEADER.as_slice()) {
         return Err("unsupported_format");
@@ -121,7 +124,7 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
                 .ok_or("invalid_fields")?,
         ),
     };
-    let mut rooms = Vec::new();
+    let mut visited_scene_ids = Vec::new();
     if let Some(visited) = player.get("scenesVisited") {
         let visited = visited
             .as_array()
@@ -134,12 +137,7 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
                 .filter(|s| !s.is_empty() && s.len() <= 128)
                 .ok_or("invalid_fields")?;
             if seen.insert(id) {
-                rooms.push(Room {
-                    id: id.into(),
-                    visited: Fact::Yes,
-                    map_owned: Fact::Unknown,
-                    revealed: Fact::Unknown,
-                });
+                visited_scene_ids.push(id.to_owned());
             }
         }
     }
@@ -153,7 +151,8 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
             permadeath_mode: count(player, "permadeathMode")?,
         },
         items: vec![],
-        rooms,
+        rooms: vec![],
+        visited_scene_ids,
         visited_scenes_known: player.contains_key("scenesVisited"),
     })
 }
@@ -169,9 +168,11 @@ mod tests {
         let progress = decode(&bytes)?;
         assert_eq!(progress.summary.rosaries, Some(12));
         assert_eq!(progress.summary.shell_shards, None);
-        assert_eq!(progress.rooms.len(), 1);
-        assert_eq!(progress.rooms[0].map_owned, Fact::Unknown);
+        assert_eq!(progress.visited_scene_ids.len(), 1);
+        assert!(progress.rooms.is_empty());
         assert!(decode(&bytes[..bytes.len() - 1]).is_err());
+        assert_eq!(decode(&[]), Err("invalid_save"));
+        assert_eq!(decode(&bytes[..10]), Err("invalid_save"));
         let mut extra = bytes.clone();
         extra.push(0);
         assert!(decode(&extra).is_err());

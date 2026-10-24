@@ -12,9 +12,9 @@ struct Preferences {
 pub fn read(directory: &Path) -> Result<Option<Selection>, &'static str> {
     let primary = directory.join("tracking.json");
     let backup = directory.join("tracking.json.bak");
-    let file = if primary.exists() {
+    let file = if primary.try_exists().map_err(|_| "preferences_error")? {
         primary
-    } else if backup.exists() {
+    } else if backup.try_exists().map_err(|_| "preferences_error")? {
         backup
     } else {
         return Ok(None);
@@ -57,7 +57,7 @@ pub fn write(directory: &Path, selection: Option<Selection>) -> Result<(), &'sta
         .and_then(|()| file.sync_all())
         .map_err(|_| "preferences_error")?;
     drop(file);
-    if primary.exists() {
+    if primary.try_exists().map_err(|_| "preferences_error")? {
         if backup.exists() {
             fs::remove_file(&backup).map_err(|_| "preferences_error")?;
         }

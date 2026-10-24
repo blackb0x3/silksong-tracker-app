@@ -18,7 +18,7 @@ The user confirmed Windows Steam and authorized the remembered-slot MVP. A05 now
 
 The original Rust decoder uses RustCrypto aes 0.8.4/ecb 0.1.2 and base64 0.22.1 for interoperability, following their published APIs ([ECB](https://docs.rs/ecb/0.1.2/ecb/), [Base64](https://docs.rs/base64/0.22.1/base64/)). ECB is the game's observed format, not authenticated encryption or a new storage design. No reference implementation is copied. Production parsing rejects duplicate JSON keys, bounds input/decrypted size, depth and node count, and validates projected field types. A Node-generated synthetic encrypted fixture verifies cross-language decoding. It contains invented scene names and numbers, not captured player data.
 
-Only observed summary and visited-scene fields are projected. Unknown map ownership/reveal and absent fields stay unknown; no canonical collectible mapping is assumed from the empty synthetic Collectables container. Broader content semantics remain gated separately.
+Only observed summary and visited-scene fields are projected. Raw visitedSceneIds are separate from canonical room entities, which remain empty until mapping evidence exists. Unknown map ownership/reveal and absent fields stay unknown; no canonical collectible mapping is assumed from the empty synthetic Collectables container. Broader content semantics remain gated separately.
 
 ## Sources and method
 

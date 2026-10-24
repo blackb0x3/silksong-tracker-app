@@ -1,3 +1,5 @@
+import { TrackerReset } from "./TrackerReset";
+import { InspectionExport } from "./InspectionExport";
 import { useRef, useState } from "react";
 import { inspectSelected } from "../lib/ipc";
 import type { SaveInspection as Inspection } from "../lib/ipc";
@@ -7,6 +9,7 @@ import { useTrackingSnapshot } from "../hooks/useTrackingSnapshot";
 export function SaveInspection() {
   const { snapshot } = useTrackingSnapshot();
   const [inspection, setInspection] = useState<Inspection | null>(null);
+  const [inspectionRevision, setInspectionRevision] = useState(0);
   const [format, setFormat] = useState<"binary" | "json">("binary");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
@@ -15,7 +18,7 @@ export function SaveInspection() {
   const run = async (operation: () => Promise<Inspection>) => {
     const token = ++sequence.current;
     setBusy(true); setError(false);
-    try { const result = await operation(); if (token === sequence.current) setInspection(result); }
+    try { const result = await operation(); if (token === sequence.current) { setInspection(result); setInspectionRevision(value => value + 1); } }
     catch { if (token === sequence.current) setError(true); }
     finally { if (token === sequence.current) setBusy(false); }
   };
@@ -39,7 +42,9 @@ export function SaveInspection() {
       {!visible.supported && <p>This version is unsupported. Raw data is available for inspection; no progress interpretation is supplied.</p>}
       <textarea aria-label="Decoded save JSON" readOnly rows={12} value={visible.json.slice(0, 65536)} />
       {visible.json.length > 65536 && <p>Preview limited to the first 65,536 characters.</p>}
+      <InspectionExport key={inspectionRevision} json={visible.json} />
       <button onClick={() => { sequence.current++; setInspection(null); setBusy(false); setError(false); }}>Clear inspection</button>
     </>}
+    <TrackerReset selection={snapshot?.selection ?? null} generation={snapshot?.generation ?? 0} clearInspection={() => { sequence.current++; setInspection(null); setBusy(false); setError(false); }} />
   </section>;
 }

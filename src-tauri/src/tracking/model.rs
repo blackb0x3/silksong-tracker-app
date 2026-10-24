@@ -53,6 +53,7 @@ pub struct Progress {
     pub items: Vec<Item>,
     pub rooms: Vec<Room>,
     pub visited_scenes_known: bool,
+    pub visited_scene_ids: Vec<String>,
 }
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -73,6 +74,13 @@ pub enum SelectionSource {
     Explicit,
     Remembered,
 }
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Freshness {
+    None,
+    Saved,
+    Cached,
+}
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Snapshot {
@@ -83,6 +91,7 @@ pub struct Snapshot {
     pub loaded_slot: &'static str,
     pub health: Health,
     pub last_success_at: Option<u64>,
+    pub freshness: Freshness,
     pub progress: Option<Progress>,
 }
 impl Default for Snapshot {
@@ -95,6 +104,7 @@ impl Default for Snapshot {
             loaded_slot: "unknown",
             health: Health::ChooseSlot,
             last_success_at: None,
+            freshness: Freshness::None,
             progress: None,
         }
     }

@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { z } from "zod";
+import { contentIdSchema } from "./content";
 
 export const appInfoSchema = z.strictObject({
   name: z.literal("silksong-tracker-app"),
@@ -61,8 +62,9 @@ export const savedProgressSchema = z.strictObject({
     permadeathMode: optionalCount,
   }),
   visitedScenesKnown: z.boolean(),
-  items: z.array(z.strictObject({ id: z.string().min(1).max(96), acquired: factSchema, quantity: optionalCount })).max(10000),
-  rooms: z.array(z.strictObject({ id: z.string().min(1).max(128), visited: factSchema, mapOwned: factSchema, revealed: factSchema })).max(10000),
+  visitedSceneIds: z.array(z.string().min(1).max(128)).max(10000),
+  items: z.array(z.strictObject({ id: contentIdSchema, acquired: factSchema, quantity: optionalCount })).max(10000),
+  rooms: z.array(z.strictObject({ id: contentIdSchema, visited: factSchema, mapOwned: factSchema, revealed: factSchema })).max(10000),
 });
 export type SavedProgress = z.infer<typeof savedProgressSchema>;
 export const trackingSnapshotSchema = z.strictObject({
@@ -71,10 +73,14 @@ export const trackingSnapshotSchema = z.strictObject({
   generation: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   revision: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   loadedSlot: z.literal("unknown"),
+  freshness: z.enum(["none", "saved", "cached"]),
   health: z.enum(["choose_slot", "reading", "watching", "missing", "stale", "unsupported", "permission_denied", "preferences_error"]),
   lastSuccessAt: z.number().int().nonnegative().max(8_640_000_000_000_000).nullable(),
   progress: savedProgressSchema.nullable(),
 }).superRefine((snapshot, context) => {
+  if ((snapshot.progress === null) !== (snapshot.freshness === "none") || (snapshot.progress === null) !== (snapshot.lastSuccessAt === null)) {
+    context.addIssue({ code: "custom", message: "Progress freshness mismatch" });
+  }
   if ((snapshot.selection === null) !== (snapshot.selectionSource === "none")) {
     context.addIssue({ code: "custom", message: "Selection source mismatch" });
   }
@@ -119,4 +125,19 @@ export async function inspectSave(bytes: Uint8Array, format: "binary" | "json"):
 }
 export async function inspectSelected(): Promise<SaveInspection> {
   return inspectionSchema.parse(await invoke<unknown>("inspect_selected"));
+}
+
+export const exportResultSchema = z.enum(["saved", "cancelled"]);
+export async function exportInspection(json: string): Promise<z.infer<typeof exportResultSchema>> {
+  const bounded = z.string().max(4 * 1024 * 1024).parse(json);
+  return exportResultSchema.parse(await invoke<unknown>("export_inspection", { json: bounded }));
+}
+
+export const resetScopeSchema = z.enum(["selected_cache", "all"]);
+export async function resetTracking(scope: z.infer<typeof resetScopeSchema>, expectedGeneration: number): Promise<TrackingSnapshot> {
+  return trackingSnapshotSchema.parse(await invoke<unknown>("reset_tracking", { scope: resetScopeSchema.parse(scope), expectedGeneration: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).parse(expectedGeneration) }));
+}
+
+export async function retryTracking(): Promise<TrackingSnapshot> {
+  return trackingSnapshotSchema.parse(await invoke<unknown>("retry_tracking"));
 }

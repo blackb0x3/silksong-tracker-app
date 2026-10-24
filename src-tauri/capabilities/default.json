@@ -13,6 +13,9 @@
     "allow-select-save",
     "allow-inspect-save",
     "allow-inspect-selected",
+    "allow-export-inspection",
+    "allow-reset-tracking",
+    "allow-retry-tracking",
     "allow-get-stored-variable",
     "allow-set-stored-variable",
     "allow-delete-stored-variable"

@@ -6,6 +6,7 @@ use tauri::Manager;
 
 pub fn run() -> Result<(), tauri::Error> {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .plugin(
             tauri_plugin_log::Builder::new()
                 .level(log::LevelFilter::Info)
@@ -19,10 +20,12 @@ pub fn run() -> Result<(), tauri::Error> {
                 .build(),
         )
         .setup(|app| {
-            let tracking = std::sync::Arc::new(tracking::TrackingState::new(
-                app.path().app_local_data_dir()?,
-                tracking::discovery::platform_root(),
-            ));
+            let directory = app.path().app_local_data_dir()?;
+            let lease = tracking::instance::acquire(&directory)?;
+            let tracking = std::sync::Arc::new(
+                tracking::TrackingState::new(directory, tracking::discovery::platform_root())
+                    .with_storage_lease(lease),
+            );
             tracking::start(&tracking)?;
             app.manage(tracking);
             log::info!(target: "lifecycle", "{{\"event\":\"backend_initialized\"}}");
@@ -35,6 +38,9 @@ pub fn run() -> Result<(), tauri::Error> {
             tracking::select_save,
             tracking::inspection::inspect_save,
             tracking::inspection::inspect_selected,
+            tracking::export::export_inspection,
+            tracking::reset::reset_tracking,
+            tracking::retry_tracking,
             stored_variables::get_stored_variable,
             stored_variables::set_stored_variable,
             stored_variables::delete_stored_variable,

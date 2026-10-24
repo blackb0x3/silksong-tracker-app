@@ -6,8 +6,8 @@ import { trackingSnapshotSchema } from "../lib/ipc";
 import empty from "./fixtures/tracking-empty.json";
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: vi.fn() }));
 it("labels previous good data stale and preserves unknown scene coverage", () => {
-  const snapshot = trackingSnapshotSchema.parse({ ...empty, selection: { account: "123", slot: 2 }, selectionSource: "explicit", health: "stale", lastSuccessAt: 1000,
-    progress: { gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: null, rosaries: 0, shellShards: null, permadeathMode: null }, items: [], rooms: [], visitedScenesKnown: false } });
+  const snapshot = trackingSnapshotSchema.parse({ ...empty, selection: { account: "123", slot: 2 }, selectionSource: "explicit", health: "stale", freshness: "saved", lastSuccessAt: 1000,
+    progress: { gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: null, rosaries: 0, shellShards: null, permadeathMode: null }, items: [], rooms: [], visitedScenesKnown: false, visitedSceneIds: [] } });
   vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot, unavailable: false });
   render(<SavedProgress />);
   expect(screen.getByRole("status")).toHaveTextContent("last valid saved progress");

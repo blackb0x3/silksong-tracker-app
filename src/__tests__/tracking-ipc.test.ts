@@ -26,7 +26,7 @@ it("validates bounded discovery and selection identities", () => {
   expect(saveSelectionSchema.safeParse({ account: "123", slot: 2, path: "ignored" }).success).toBe(false);
 });
 it("keeps absent fields unknown and quantities separate from acquisition", () => {
-  const progress = { visitedScenesKnown: true, gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: 0, rosaries: 0, shellShards: null, permadeathMode: 1 }, items: [{ id: "item.test", acquired: "unknown", quantity: 0 }], rooms: [{ id: "room.test", visited: "yes", mapOwned: "unknown", revealed: "unknown" }] };
+  const progress = { visitedScenesKnown: true, visitedSceneIds: [], gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: 0, rosaries: 0, shellShards: null, permadeathMode: 1 }, items: [{ id: "item.test", acquired: "unknown", quantity: 0 }], rooms: [{ id: "room.test", visited: "yes", mapOwned: "unknown", revealed: "unknown" }] };
   expect(savedProgressSchema.parse(progress).items[0]?.acquired).toBe("unknown");
   expect(savedProgressSchema.safeParse({ ...progress, gameVersion: "future" }).success).toBe(false);
   expect(savedProgressSchema.safeParse({ ...progress, items: [{ id: "item.test", acquired: false, quantity: -1 }] }).success).toBe(false);
@@ -40,4 +40,18 @@ it("validates isolated inspection metadata and bounded raw text", () => {
   expect(inspectionSchema.safeParse({ ...input, supported: true }).success).toBe(false);
   expect(inspectionSchema.safeParse({ ...input, json: {} }).success).toBe(false);
   expect(inspectionSchema.safeParse({ ...input, json: "x".repeat(8 * 1024 * 1024 + 1) }).success).toBe(false);
+});
+
+import { exportResultSchema } from "../lib/ipc";
+it("validates explicit export acknowledgements", () => {
+  expect(exportResultSchema.parse("cancelled")).toBe("cancelled");
+  expect(exportResultSchema.parse("saved")).toBe("saved");
+  expect(exportResultSchema.safeParse({ path: "private" }).success).toBe(false);
+});
+
+import { resetScopeSchema } from "../lib/ipc";
+it("restricts reset scopes to app-owned state", () => {
+  expect(resetScopeSchema.parse("selected_cache")).toBe("selected_cache");
+  expect(resetScopeSchema.parse("all")).toBe("all");
+  expect(resetScopeSchema.safeParse("game_save").success).toBe(false);
 });
