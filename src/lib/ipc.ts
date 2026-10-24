@@ -55,7 +55,7 @@ const optionalCount = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER
 export const savedProgressSchema = z.strictObject({
   gameVersion: z.literal("1.0.30000"),
   summary: z.strictObject({
-    completionPercentage: optionalCount,
+    completionPercentage: z.number().finite().nonnegative().nullable(),
     playTime: z.number().finite().nonnegative().nullable(),
     rosaries: optionalCount,
     shellShards: optionalCount,

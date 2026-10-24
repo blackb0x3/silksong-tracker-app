@@ -19,3 +19,11 @@ it("reports connection failure without discarding displayed snapshot", () => {
   render(<SavedProgress />);
   expect(screen.getByRole("status")).toHaveTextContent("connection unavailable");
 });
+
+it("does not claim previous saved progress exists after an initial read failure", () => {
+  const snapshot = trackingSnapshotSchema.parse({ ...empty, selection: { account: "123", slot: 2 }, selectionSource: "explicit", health: "stale" });
+  vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot, unavailable: false });
+  render(<SavedProgress />);
+  expect(screen.getByRole("status")).toHaveTextContent("No saved progress is available yet");
+  expect(screen.getByRole("status")).not.toHaveTextContent("Showing the last valid");
+});

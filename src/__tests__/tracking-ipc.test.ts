@@ -55,3 +55,12 @@ it("restricts reset scopes to app-owned state", () => {
   expect(resetScopeSchema.parse("all")).toBe("all");
   expect(resetScopeSchema.safeParse("game_save").success).toBe(false);
 });
+
+it("accepts decimal completion while rejecting invalid completion and fractional counts", () => {
+  const progress = { visitedScenesKnown: false, visitedSceneIds: [], gameVersion: "1.0.30000", summary: { completionPercentage: 12.5, playTime: null, rosaries: 0, shellShards: null, permadeathMode: null }, items: [], rooms: [] };
+  expect(savedProgressSchema.parse(progress).summary.completionPercentage).toBe(12.5);
+  for (const completionPercentage of [-1, Infinity, NaN, "12.5", true]) {
+    expect(savedProgressSchema.safeParse({ ...progress, summary: { ...progress.summary, completionPercentage } }).success).toBe(false);
+  }
+  expect(savedProgressSchema.safeParse({ ...progress, summary: { ...progress.summary, rosaries: 1.5 } }).success).toBe(false);
+});

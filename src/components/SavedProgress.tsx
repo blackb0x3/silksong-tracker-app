@@ -22,10 +22,13 @@ export function SavedProgress() {
   const { snapshot, unavailable } = useTrackingSnapshot();
   if (!snapshot) return <section aria-label="Saved progress"><p>{unavailable ? "Tracker connection unavailable." : "Connecting to saved progress…"}</p></section>;
   const progress = snapshot.progress;
+  const statusText = snapshot.health === "stale" && !progress
+    ? "The save could not be read. No saved progress is available yet. Retrying automatically."
+    : healthText[snapshot.health];
   const value = (number: number | null) => number === null ? "Unknown" : number.toLocaleString();
   return <section aria-labelledby="progress-heading">
     <h2 id="progress-heading">Last saved progress</h2>
-    <p role="status">{snapshot.freshness === "cached" ? "Cached progress from a previous read. " : ""}{unavailable ? "Tracker connection unavailable. Displayed progress may be stale." : healthText[snapshot.health]}</p>
+    <p role="status">{snapshot.freshness === "cached" ? "Cached progress from a previous read. " : ""}{unavailable ? "Tracker connection unavailable. Displayed progress may be stale." : statusText}</p>
     <button disabled={retrying || !snapshot.selection} onClick={() => { void retry(); }}>Check saved progress now</button>
     {retryFailed && <p role="alert">The check could not finish. Automatic checks will continue.</p>}
     {snapshot.lastSuccessAt !== null && <p>Last successful update: <time dateTime={new Date(snapshot.lastSuccessAt).toISOString()}>{new Date(snapshot.lastSuccessAt).toLocaleString()}</time></p>}

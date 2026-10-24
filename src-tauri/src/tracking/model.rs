@@ -24,7 +24,7 @@ pub enum Fact {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Summary {
-    pub completion_percentage: Option<u64>,
+    pub completion_percentage: Option<f64>,
     pub play_time: Option<f64>,
     pub rosaries: Option<u64>,
     pub shell_shards: Option<u64>,

@@ -103,6 +103,19 @@ fn count(
             .ok_or("invalid_fields"),
     }
 }
+fn nonnegative_number(
+    player: &serde_json::Map<String, Value>,
+    field: &str,
+) -> Result<Option<f64>, &'static str> {
+    match player.get(field) {
+        None => Ok(None),
+        Some(value) => value
+            .as_f64()
+            .filter(|value| value.is_finite() && *value >= 0.0)
+            .map(Some)
+            .ok_or("invalid_fields"),
+    }
+}
 pub fn project(value: &Value) -> Result<Progress, &'static str> {
     let root = value.as_object().ok_or("invalid_fields")?;
     let player = root
@@ -115,15 +128,7 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
     if player.get("version").and_then(Value::as_str) != Some(VERSION) {
         return Err("unsupported_version");
     }
-    let play_time = match player.get("playTime") {
-        None => None,
-        Some(value) => Some(
-            value
-                .as_f64()
-                .filter(|v| v.is_finite() && *v >= 0.0)
-                .ok_or("invalid_fields")?,
-        ),
-    };
+    let play_time = nonnegative_number(player, "playTime")?;
     let mut visited_scene_ids = Vec::new();
     if let Some(visited) = player.get("scenesVisited") {
         let visited = visited
@@ -144,7 +149,7 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
     Ok(Progress {
         game_version: VERSION.into(),
         summary: Summary {
-            completion_percentage: count(player, "completionPercentage")?,
+            completion_percentage: nonnegative_number(player, "completionPercentage")?,
             play_time,
             rosaries: count(player, "geo")?,
             shell_shards: count(player, "ShellShards")?,
@@ -177,6 +182,30 @@ mod tests {
         extra.push(0);
         assert!(decode(&extra).is_err());
         assert!(decode(&vec![0; MAX_ENCODED + 1]).is_err());
+        Ok(())
+    }
+    #[test]
+    fn completion_accepts_decimal_json_without_weakening_counts()
+    -> Result<(), Box<dyn std::error::Error>> {
+        for (token, expected) in [("0.0", 0.0), ("12.5", 12.5), ("12", 12.0)] {
+            let json = format!(
+                r#"{{"playerData":{{"version":"1.0.30000","completionPercentage":{token}}},"sceneData":{{}}}}"#
+            );
+            let progress = project(&parse_json(json.as_bytes())?)?;
+            assert_eq!(progress.summary.completion_percentage, Some(expected));
+        }
+        for token in ["-0.5", "null", "true", r#""12.5""#] {
+            let json = format!(
+                r#"{{"playerData":{{"version":"1.0.30000","completionPercentage":{token}}},"sceneData":{{}}}}"#
+            );
+            assert_eq!(
+                project(&parse_json(json.as_bytes())?),
+                Err("invalid_fields")
+            );
+        }
+        let fractional_count =
+            parse_json(br#"{"playerData":{"version":"1.0.30000","geo":1.5},"sceneData":{}}"#)?;
+        assert_eq!(project(&fractional_count), Err("invalid_fields"));
         Ok(())
     }
     #[test]

@@ -26,7 +26,6 @@ fn valid(cache: &CachedProgress, selection: &Selection) -> bool {
     const MAX: u64 = 9_007_199_254_740_991;
     let p = &cache.progress;
     let counts = [
-        p.summary.completion_percentage,
         p.summary.rosaries,
         p.summary.shell_shards,
         p.summary.permadeath_mode,
@@ -36,6 +35,9 @@ fn valid(cache: &CachedProgress, selection: &Selection) -> bool {
         && p.game_version == "1.0.30000"
         && cache.last_success_at <= 8_640_000_000_000_000
         && counts.iter().all(|n| n.is_none_or(|v| v <= MAX))
+        && p.summary
+            .completion_percentage
+            .is_none_or(|n| n.is_finite() && n >= 0.0)
         && p.summary
             .play_time
             .is_none_or(|n| n.is_finite() && n >= 0.0)
@@ -131,14 +133,20 @@ mod tests {
             slot: 2,
         };
         let progress = super::super::decoder::project(
-            &serde_json::json!({"playerData":{"version":"1.0.30000","geo":1},"sceneData":{}}),
+            &serde_json::json!({"playerData":{"version":"1.0.30000","geo":1,"completionPercentage":12.5},"sceneData":{}}),
         )?;
         write(&directory, &a, &progress, 10)?;
-        assert!(read(&directory, &a)?.is_some());
+        assert_eq!(
+            read(&directory, &a)?.map(|c| c.progress),
+            Some(progress.clone())
+        );
         assert!(read(&directory, &b)?.is_none());
         let target = path(&directory, &a)?;
         fs::rename(&target, target.with_extension("json.bak"))?;
-        assert!(read(&directory, &a)?.is_some());
+        assert_eq!(
+            read(&directory, &a)?.map(|c| c.progress),
+            Some(progress.clone())
+        );
         fs::write(&target, b"{\"version\":999}")?;
         assert!(write(&directory, &a, &progress, 11).is_err());
         assert_eq!(fs::read(&target)?, b"{\"version\":999}");
