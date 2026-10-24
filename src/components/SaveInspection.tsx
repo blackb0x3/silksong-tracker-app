@@ -26,25 +26,29 @@ export function SaveInspection() {
   return <section aria-labelledby="inspection-heading">
     <h2 id="inspection-heading">Inspect a save locally</h2>
     <p>Inspection is read-only and stays on this device. Imports do not change your tracked slot.</p>
+    <div className="inspection-layout"><div className="inspection-controls">
     <button disabled={busy || !snapshot?.selection} onClick={() => { void run(inspectSelected); }}>Inspect tracked save</button>{" "}
     <label htmlFor="import-format">Import format</label>{" "}
     <select id="import-format" value={format} disabled={busy} onChange={event => { setFormat(event.target.value === "json" ? "json" : "binary"); }}>
       <option value="binary">Game save (.dat)</option><option value="json">Decoded JSON (.json)</option>
     </select>
-    <div onDragOver={event => { event.preventDefault(); }} onDrop={event => { event.preventDefault(); importFile(event.dataTransfer.files[0]); }}>
+    <div className="inspection-import" onDragOver={event => { event.preventDefault(); }} onDrop={event => { event.preventDefault(); importFile(event.dataTransfer.files[0]); }}>
       <label htmlFor="import-file">Choose or drop a file to inspect</label>{" "}
       <input id="import-file" type="file" accept={format === "binary" ? ".dat" : ".json"} disabled={busy} onChange={event => { importFile(event.target.files?.[0]); event.target.value = ""; }} />
     </div>
     {busy && <p role="status">Reading the inspection file…</p>}
     {error && <p role="alert">Could not inspect this file. Check the selected format and size (8 MiB for saves, 4 MiB for JSON). The previous valid inspection is retained.</p>}
-    {visible && <>
+    <TrackerReset selection={snapshot?.selection ?? null} generation={snapshot?.generation ?? 0} clearInspection={() => { sequence.current++; setInspection(null); setBusy(false); setError(false); }} />
+    </div>
+    <div className={`inspection-preview${visible ? "" : " inspection-empty"}`}>
+    {visible ? <>
       <h3>{visible.selection ? `Tracked Steam ${visible.selection.account}, slot ${String(visible.selection.slot)}` : "Imported inspection"}</h3>
       {!visible.supported && <p>This version is unsupported. Raw data is available for inspection; no progress interpretation is supplied.</p>}
       <textarea aria-label="Decoded save JSON" readOnly rows={12} value={visible.json.slice(0, 65536)} />
       {visible.json.length > 65536 && <p>Preview limited to the first 65,536 characters.</p>}
       <InspectionExport key={inspectionRevision} json={visible.json} />
       <button onClick={() => { sequence.current++; setInspection(null); setBusy(false); setError(false); }}>Clear inspection</button>
-    </>}
-    <TrackerReset selection={snapshot?.selection ?? null} generation={snapshot?.generation ?? 0} clearInspection={() => { sequence.current++; setInspection(null); setBusy(false); setError(false); }} />
+    </> : <><h3>Save preview</h3><p>Inspect your tracked save or choose a file to view its decoded contents here.</p></>}
+    </div></div>
   </section>;
 }

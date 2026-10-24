@@ -8,7 +8,6 @@
   line-height: 1.6;
 }
 body { margin: 0; }
-.app-shell { max-width: 64rem; margin: 12vh auto; padding: 2rem; }
 h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2; }
 .eyebrow { color: #d8ba85; letter-spacing: 0.12em; text-transform: uppercase; }
 .muted { color: #b7bec9; max-width: 40rem; }
@@ -25,10 +24,10 @@ button:disabled { opacity: .55; cursor: default; }
 textarea { width: 100%; box-sizing: border-box; color: inherit; background: #11151b; font: .875rem monospace; resize: vertical; }
 .save-path { overflow-wrap: anywhere; }
 
-.app-shell { max-width: 96rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 3rem); }
+.app-shell { width: 100%; box-sizing: border-box; margin: 0; padding: 1.5rem clamp(1rem, 2vw, 3rem); }
 h1 { margin: .3rem 0 1.5rem; font-family: Georgia, serif; letter-spacing: -.03em; }
 h2, h3 { line-height: 1.3; }
-.main-tabs { display: flex; gap: .5rem; border-bottom: 1px solid #414854; padding-bottom: .5rem; }
+.main-tabs { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: 1px solid #414854; padding-bottom: .5rem; }
 .main-tabs button { border: 0; padding: .65rem 1.2rem; background: transparent; }
 .main-tabs [aria-current], .section-nav [aria-pressed="true"] { background: #3a3831; color: #efcf91; }
 .completion-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; padding-top: 1rem; }
@@ -38,7 +37,7 @@ h2, h3 { line-height: 1.3; }
 .tracker-heading, .category-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .tracker-heading h2 { font: 2rem Georgia, serif; margin: .25rem 0 1rem; }
 .mode-badge { padding: .3rem .8rem; border: 1px solid #7a6b51; border-radius: 2rem; white-space: nowrap; color: #e6cc9b; }
-.stat-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; }
 .stat-cards > div { padding: 1rem; border: 1px solid #424a55; border-radius: .6rem; background: #222832; }
 .stat-cards strong { display: block; font: 2rem Georgia, serif; color: #e8cf9c; }
 .stat-cards span, .coverage-note { font-size: .85rem; color: #b7bec9; }
@@ -76,3 +75,36 @@ a { color: #e2c58f; }
 .tracking-panel summary { cursor: pointer; color: #d8ba85; }
 .tracking-panel summary span { color: #b7bec9; font-size: .8rem; margin-left: 1rem; }
 .tracking-panel section { margin-block: 1rem; }
+
+/* Let data use desktop width while keeping reading and input columns comfortable. */
+.completion-content, .tracking-panel-content > *, .inspection-layout > *, .help-layout > * { min-width: 0; }
+.tracking-panel-content { display: grid; grid-template-columns: minmax(18rem, 1fr) minmax(0, 2fr); gap: 2rem; }
+.tracking-panel-content section { margin-bottom: 0; }
+.inspection-layout { display: grid; grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.inspection-controls > label { display: block; margin-top: 1rem; }
+.inspection-import { margin-block: 1rem; padding: 1rem; border: 1px dashed #6f7b8c; border-radius: .4rem; }
+.inspection-import label, .inspection-import input { display: block; }
+.inspection-import input { width: 100%; box-sizing: border-box; }
+.inspection-preview { padding: 1rem 1.5rem; background: #11151b; border: 1px solid #414854; border-radius: .5rem; }
+.inspection-preview h3 { margin-top: 0; overflow-wrap: anywhere; }
+.inspection-preview textarea { min-height: 55vh; }
+.inspection-empty { min-height: 16rem; display: grid; align-content: center; justify-items: center; text-align: center; }
+.inspection-empty p { max-width: 44ch; }
+.help-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem; align-items: start; }
+.help-layout p { max-width: 70ch; }
+.help-layout > section { margin: 0; padding: 0; border: 0; }
+.help-reference-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem 2rem; }
+.help-reference-grid h3 { margin-top: 0; }
+@media (max-width: 1000px) {
+  .tracking-panel-content, .inspection-layout, .help-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .inspection-preview { padding: 1rem; }
+}
+@media (max-width: 480px) {
+  .main-tabs { gap: .15rem; }
+  .main-tabs button { padding: .5rem .65rem; }
+  .tracker-heading { flex-wrap: wrap; }
+  .stat-cards { gap: .5rem; }
+  .stat-cards > div { padding: .7rem; }
+  .tracker-filters { gap: .6rem; }
+  .tracking-panel summary span { display: block; margin-left: 0; }
+}
