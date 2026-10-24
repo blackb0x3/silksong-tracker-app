@@ -37,6 +37,8 @@ pub struct UiPreferences {
     pub status: String,
     pub spoilers: bool,
     pub map_visited_only: bool,
+    #[serde(default)]
+    pub map_unlocked_only: bool,
     pub map_categories: Vec<String>,
     #[serde(default)]
     pub map_viewport: Option<MapViewport>,
@@ -50,6 +52,7 @@ impl Default for UiPreferences {
             status: "all".into(),
             spoilers: false,
             map_visited_only: false,
+            map_unlocked_only: false,
             map_categories: Vec::new(),
             map_viewport: None,
         }

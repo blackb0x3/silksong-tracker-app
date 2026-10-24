@@ -6,6 +6,7 @@ pub mod discovery;
 pub mod export;
 pub mod inspection;
 pub mod instance;
+mod map_reveal;
 pub mod model;
 mod preferences;
 pub mod reset;

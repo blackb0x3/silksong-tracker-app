@@ -41,6 +41,7 @@ fn valid(cache: &CachedProgress, selection: &Selection) -> bool {
         && p.summary
             .play_time
             .is_none_or(|n| n.is_finite() && n >= 0.0)
+        && p.map_reveal.as_ref().is_none_or(super::map_reveal::valid)
         && p.items.len() <= 10000
         && p.rooms.len() <= 10000
         && p.visited_scene_ids.len() <= 10000

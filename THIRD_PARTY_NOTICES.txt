@@ -81,7 +81,7 @@ Pharloom world map numeric placement and sprite-cell metadata
 Source: https://github.com/betorzdev/pharloom-calculator
 Revision: ebcc2e9bda3c84ba3529d982d429a724b94597eb
 Source files: js/map.js, js/rooms.js and tools/extract-map.py
-Bundled factual subset: src/content/world-atlas.json
+Bundled factual subsets: src/content/world-atlas.json and src/content/map-reveal-rules.json
 The MIT grant covers upstream software, not Team Cherry artwork. No upstream
 game artwork is committed or redistributed in this repository.
 

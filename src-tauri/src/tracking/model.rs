@@ -59,6 +59,8 @@ pub struct Progress {
     pub rooms: Vec<Room>,
     pub visited_scenes_known: bool,
     pub visited_scene_ids: Vec<String>,
+    #[serde(default)]
+    pub map_reveal: Option<super::map_reveal::MapReveal>,
 }
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

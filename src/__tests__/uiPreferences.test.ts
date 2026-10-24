@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { getUiPreferences, setUiPreferences, uiPreferencesSchema, openReference, referenceIdSchema } from "../lib/ipc";
 import { createUiPreferenceStore } from "../lib/uiPreferences";
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
-const initial = { version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: false, mapViewport: null, mapVisitedOnly: false, mapCategories: [] };
+const initial = { version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: false, mapViewport: null, mapVisitedOnly: false, mapUnlockedOnly: false, mapCategories: [] };
 it("validates both preference IPC directions and malformed payloads", async () => {
   vi.mocked(invoke).mockResolvedValue(initial);
   expect(await getUiPreferences()).toEqual(initial);

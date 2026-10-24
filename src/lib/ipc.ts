@@ -52,6 +52,13 @@ export const saveSelectionSchema = z.strictObject({
 export type SaveSelection = z.infer<typeof saveSelectionSchema>;
 export const factSchema = z.enum(["yes", "no", "unknown"]);
 const optionalCount = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).nullable();
+export const mapRevealSchema = z.strictObject({
+  mappedSceneIds: z.array(z.string().min(1).max(128)).max(10000).nullable(),
+  allRooms: z.boolean().nullable(), hasQuill: z.boolean().nullable(),
+  values: z.record(z.string().min(1).max(128), z.union([z.boolean(), z.number().finite(), z.string().max(256)]))
+    .refine(values => Object.keys(values).length <= 64),
+});
+export type MapReveal = z.infer<typeof mapRevealSchema>;
 export const savedProgressSchema = z.strictObject({
   gameVersion: z.literal("1.0.30000"),
   summary: z.strictObject({
@@ -61,6 +68,7 @@ export const savedProgressSchema = z.strictObject({
     shellShards: optionalCount,
     permadeathMode: optionalCount,
   }),
+  mapReveal: mapRevealSchema.nullable().optional(),
   visitedScenesKnown: z.boolean(),
   visitedSceneIds: z.array(z.string().min(1).max(128)).max(10000),
   items: z.array(z.strictObject({ id: contentIdSchema, acquired: factSchema, quantity: optionalCount, discovered: factSchema.default("unknown"), active: factSchema.default("unknown") })).max(10000),
@@ -147,6 +155,7 @@ export const uiPreferencesSchema = z.strictObject({
   acts: z.array(z.enum(["1", "2", "3"])).max(3).refine(values => new Set(values).size === values.length),
   status: z.enum(["all", "yes", "no", "unknown"]), spoilers: z.boolean(),
   mapViewport: z.strictObject({ sceneId: z.string().min(1).max(128), x: z.number().finite().min(-1000000).max(1000000), y: z.number().finite().min(-1000000).max(1000000), width: z.number().finite().positive().max(1000000), height: z.number().finite().positive().max(1000000) }).nullable().default(null),
+  mapUnlockedOnly: z.boolean().default(false),
   mapVisitedOnly: z.boolean(), mapCategories: z.array(contentIdSchema).max(100).refine(values => new Set(values).size === values.length),
 });
 export type UiPreferences = z.infer<typeof uiPreferencesSchema>;

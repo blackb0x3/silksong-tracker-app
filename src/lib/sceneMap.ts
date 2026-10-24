@@ -1,5 +1,5 @@
 import { fitRoom, type AtlasRoom, type Viewport } from "./roomAtlas";
-import { worldAtlas, worldRoom, type WorldRoom } from "./worldAtlas";
+import { worldAtlas, worldRoom, type WorldRoom, type WorldPiece } from "./worldAtlas";
 
 export type SceneMapCell = {
   key: string;
@@ -38,10 +38,10 @@ export function localMapCell(
   };
 }
 
-export function sceneMapCells(room: AtlasRoom): SceneMapCell[] {
+export function sceneMapCells(room: AtlasRoom, pieces: WorldPiece[] = worldAtlas.pieces): SceneMapCell[] {
   const placement = worldRoom(room.id);
   if (!placement) return [];
-  return worldAtlas.pieces.flatMap((piece, index) => {
+  return pieces.flatMap((piece, index) => {
     if (piece.ownerSceneId?.toLowerCase() !== room.id.toLowerCase()) return [];
     const cell = worldAtlas.cells[piece.cellIndex];
     const mapped = cell && localMapCell(cell, placement, room);

@@ -156,6 +156,7 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
             permadeath_mode: count(player, "permadeathMode")?,
         },
         items: super::catalog::project(value)?,
+        map_reveal: Some(super::map_reveal::project(player)?),
         rooms: super::catalog::rooms(&visited_scene_ids, player.contains_key("scenesVisited"))?,
         visited_scene_ids,
         visited_scenes_known: player.contains_key("scenesVisited"),
