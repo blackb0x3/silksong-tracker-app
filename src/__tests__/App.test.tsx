@@ -4,8 +4,9 @@ import App from "../App";
 
 vi.mock("../lib/logger", () => ({ logger: { info: vi.fn() } }));
 
-it("renders the scaffold without claiming to detect a running game", () => {
+it("renders remembered-slot tracking without claiming active-slot detection", () => {
   render(<App />);
   expect(screen.getByRole("heading", { name: "Silksong Tracker" })).toBeInTheDocument();
-  expect(screen.getByText(/automatic save detection are coming later/)).toBeInTheDocument();
+  expect(screen.getByText(/Change it here when you switch slots in-game/)).toBeInTheDocument();
+  expect(screen.getByLabelText("Account and slot")).toBeInTheDocument();
 });

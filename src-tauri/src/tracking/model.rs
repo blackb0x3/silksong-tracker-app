@@ -52,6 +52,7 @@ pub struct Progress {
     pub summary: Summary,
     pub items: Vec<Item>,
     pub rooms: Vec<Room>,
+    pub visited_scenes_known: bool,
 }
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

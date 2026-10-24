@@ -1,8 +1,12 @@
+mod acquisition;
+mod decoder;
 pub mod discovery;
+pub mod inspection;
 pub mod model;
 mod preferences;
+mod strict_json;
 
-use model::{Health, Selection, SelectionSource, Snapshot};
+use model::{Health, Progress, Selection, SelectionSource, Snapshot};
 use std::{path::PathBuf, sync::Mutex};
 
 pub struct TrackingState {
@@ -76,18 +80,102 @@ impl TrackingState {
     }
 }
 
+impl TrackingState {
+    fn apply(
+        &self,
+        generation: u64,
+        progress: Result<Progress, &'static str>,
+        now: u64,
+    ) -> Result<(), &'static str> {
+        let mut snapshot = self.inner.lock().map_err(|_| "tracking_unavailable")?;
+        if snapshot.generation != generation || snapshot.selection.is_none() {
+            return Ok(());
+        }
+        match progress {
+            Ok(progress) => {
+                if snapshot.progress.as_ref() == Some(&progress)
+                    && snapshot.health == Health::Watching
+                {
+                    return Ok(());
+                }
+                snapshot.progress = Some(progress);
+                snapshot.last_success_at = Some(now);
+                snapshot.health = Health::Watching;
+                log::info!(target: "tracking", "{{\"event\":\"saved_progress_updated\"}}");
+            }
+            Err(error) => {
+                let health = match error {
+                    "unsupported_platform" | "unsupported_format" | "unsupported_version" => {
+                        Health::Unsupported
+                    }
+                    "permission_denied" => Health::PermissionDenied,
+                    "missing" => Health::Missing,
+                    _ => Health::Stale,
+                };
+                if snapshot.health == health {
+                    return Ok(());
+                }
+                snapshot.health = health;
+            }
+        }
+        snapshot.revision += 1;
+        Ok(())
+    }
+    fn refresh(&self) -> Result<(), &'static str> {
+        let snapshot = self.snapshot()?;
+        let Some(selection) = snapshot.selection else {
+            return Ok(());
+        };
+        let progress = match self.root.as_deref() {
+            None => Err("unsupported_platform"),
+            Some(root) => acquisition::stable_snapshot(
+                || acquisition::read_bounded(&discovery::selected_path(root, &selection)?),
+                || std::thread::sleep(std::time::Duration::from_millis(150)),
+            ),
+        };
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(|_| "clock_unavailable")?
+            .as_millis();
+        self.apply(
+            snapshot.generation,
+            progress,
+            u64::try_from(now).map_err(|_| "clock_unavailable")?,
+        )
+    }
+}
+pub fn start(state: &std::sync::Arc<TrackingState>) -> Result<(), std::io::Error> {
+    let weak = std::sync::Arc::downgrade(state);
+    std::thread::Builder::new()
+        .name("saved-progress".into())
+        .spawn(move || {
+            while let Some(state) = weak.upgrade() {
+                if state.refresh().is_err() {
+                    log::warn!(target: "tracking", "{{\"event\":\"tracking_unavailable\"}}");
+                }
+                drop(state);
+                std::thread::sleep(std::time::Duration::from_secs(1));
+            }
+        })?;
+    Ok(())
+}
+
 #[tauri::command]
-pub fn tracking_snapshot(state: tauri::State<'_, TrackingState>) -> Result<Snapshot, &'static str> {
+pub fn tracking_snapshot(
+    state: tauri::State<'_, std::sync::Arc<TrackingState>>,
+) -> Result<Snapshot, &'static str> {
     state.snapshot()
 }
 #[tauri::command]
-pub fn discover_saves(state: tauri::State<'_, TrackingState>) -> discovery::Discovery {
+pub fn discover_saves(
+    state: tauri::State<'_, std::sync::Arc<TrackingState>>,
+) -> discovery::Discovery {
     discovery::discover(state.root.as_deref())
 }
 #[tauri::command]
 pub fn select_save(
     selection: Option<Selection>,
-    state: tauri::State<'_, TrackingState>,
+    state: tauri::State<'_, std::sync::Arc<TrackingState>>,
 ) -> Result<Snapshot, &'static str> {
     state.select(selection)
 }
@@ -96,6 +184,41 @@ pub fn select_save(
 mod tests {
     use super::*;
     use std::fs;
+    #[test]
+    fn saved_updates_replace_rollback_and_reject_old_generation()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let directory =
+            std::env::temp_dir().join(format!("silksong-updates-{}", std::process::id()));
+        let root = directory.join("game");
+        fs::create_dir_all(root.join("123"))?;
+        fs::write(root.join("123/user2.dat"), [])?;
+        let state = TrackingState::new(directory.join("app"), Some(root));
+        let selection = Selection {
+            account: "123".into(),
+            slot: 2,
+        };
+        let generation = state.select(Some(selection.clone()))?.generation;
+        let earlier = decoder::project(
+            &serde_json::json!({"playerData":{"version":"1.0.30000","geo":1,"scenesVisited":["Synthetic_A"]},"sceneData":{}}),
+        )?;
+        let later = decoder::project(
+            &serde_json::json!({"playerData":{"version":"1.0.30000","geo":9,"scenesVisited":["Synthetic_A","Synthetic_B"]},"sceneData":{}}),
+        )?;
+        state.apply(generation, Ok(later.clone()), 10)?;
+        let revision = state.snapshot()?.revision;
+        state.apply(generation, Ok(later.clone()), 11)?;
+        assert_eq!(state.snapshot()?.revision, revision);
+        state.apply(generation, Err("changing_save"), 12)?;
+        assert_eq!(state.snapshot()?.progress, Some(later));
+        assert_eq!(state.snapshot()?.health, Health::Stale);
+        state.apply(generation, Ok(earlier.clone()), 13)?;
+        assert_eq!(state.snapshot()?.progress, Some(earlier.clone()));
+        state.select(Some(selection))?;
+        state.apply(generation, Ok(earlier), 14)?;
+        assert_eq!(state.snapshot()?.progress, None);
+        fs::remove_dir_all(directory)?;
+        Ok(())
+    }
     #[test]
     fn explicit_choice_survives_restart_and_missing_file_without_fallback()
     -> Result<(), Box<dyn std::error::Error>> {

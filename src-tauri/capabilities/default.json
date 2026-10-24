@@ -11,6 +11,8 @@
     "allow-tracking-snapshot",
     "allow-discover-saves",
     "allow-select-save",
+    "allow-inspect-save",
+    "allow-inspect-selected",
     "allow-get-stored-variable",
     "allow-set-stored-variable",
     "allow-delete-stored-variable"

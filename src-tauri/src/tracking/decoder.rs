@@ -1,0 +1,199 @@
+use super::model::{Fact, Progress, Room, Summary};
+use aes::cipher::{BlockDecryptMut, KeyInit, block_padding::Pkcs7};
+use base64::{Engine, engine::general_purpose::STANDARD};
+use serde_json::Value;
+
+pub const MAX_ENCODED: usize = 8 * 1024 * 1024;
+pub const MAX_DECODED: usize = 4 * 1024 * 1024;
+const HEADER: [u8; 22] = [
+    0, 1, 0, 0, 0, 255, 255, 255, 255, 1, 0, 0, 0, 0, 0, 0, 0, 6, 1, 0, 0, 0,
+];
+const KEY: &[u8; 32] = b"UKu52ePUBwetZ9wNX88o54dnfKRu0T1l";
+const VERSION: &str = "1.0.30000";
+const MAX_SAFE_INTEGER: u64 = 9_007_199_254_740_991;
+
+pub fn decode(bytes: &[u8]) -> Result<Progress, &'static str> {
+    project(&decode_json(bytes)?)
+}
+pub fn decode_json(bytes: &[u8]) -> Result<Value, &'static str> {
+    if bytes.len() > MAX_ENCODED {
+        return Err("save_too_large");
+    }
+    if bytes.get(..22) != Some(HEADER.as_slice()) {
+        return Err("unsupported_format");
+    }
+    let mut length = 0usize;
+    let mut width = 0;
+    for index in 0..5 {
+        let byte = *bytes.get(22 + index).ok_or("invalid_save")?;
+        length |= usize::from(byte & 127) << (7 * index);
+        width += 1;
+        if byte < 128 {
+            break;
+        }
+    }
+    let last = *bytes.get(21 + width).ok_or("invalid_save")?;
+    if last >= 128 || (width > 1 && last == 0) || length > 0x7fffffff {
+        return Err("invalid_save");
+    }
+    let end = 22 + width + length;
+    if bytes.len() != end + 1 || bytes.get(end) != Some(&11) {
+        return Err("invalid_save");
+    }
+    let payload = &bytes[22 + width..end];
+    let mut encrypted = STANDARD.decode(payload).map_err(|_| "invalid_save")?;
+    if encrypted.is_empty()
+        || encrypted.len() % 16 != 0
+        || STANDARD.encode(&encrypted).as_bytes() != payload
+    {
+        return Err("invalid_save");
+    }
+    if encrypted.len() > MAX_DECODED + 16 {
+        return Err("save_too_large");
+    }
+    let plaintext = ecb::Decryptor::<aes::Aes256>::new(KEY.into())
+        .decrypt_padded_mut::<Pkcs7>(&mut encrypted)
+        .map_err(|_| "invalid_save")?;
+    parse_json(plaintext)
+}
+pub fn parse_json(bytes: &[u8]) -> Result<Value, &'static str> {
+    if bytes.len() > MAX_DECODED {
+        return Err("save_too_large");
+    }
+    let strict: super::strict_json::StrictValue =
+        serde_json::from_slice(bytes).map_err(|_| "invalid_save")?;
+    let value = strict.0;
+    let mut count = 0;
+    validate_tree(&value, 0, &mut count)?;
+    Ok(value)
+}
+fn validate_tree(value: &Value, depth: usize, count: &mut usize) -> Result<(), &'static str> {
+    *count += 1;
+    if depth > 64 || *count > 100_000 {
+        return Err("save_too_large");
+    }
+    match value {
+        Value::Array(values) => {
+            for value in values {
+                validate_tree(value, depth + 1, count)?;
+            }
+        }
+        Value::Object(values) => {
+            for value in values.values() {
+                validate_tree(value, depth + 1, count)?;
+            }
+        }
+        _ => {}
+    }
+    Ok(())
+}
+fn count(
+    player: &serde_json::Map<String, Value>,
+    field: &str,
+) -> Result<Option<u64>, &'static str> {
+    match player.get(field) {
+        None => Ok(None),
+        Some(value) => value
+            .as_u64()
+            .filter(|value| *value <= MAX_SAFE_INTEGER)
+            .map(Some)
+            .ok_or("invalid_fields"),
+    }
+}
+pub fn project(value: &Value) -> Result<Progress, &'static str> {
+    let root = value.as_object().ok_or("invalid_fields")?;
+    let player = root
+        .get("playerData")
+        .and_then(Value::as_object)
+        .ok_or("invalid_fields")?;
+    if !root.get("sceneData").is_some_and(Value::is_object) {
+        return Err("invalid_fields");
+    }
+    if player.get("version").and_then(Value::as_str) != Some(VERSION) {
+        return Err("unsupported_version");
+    }
+    let play_time = match player.get("playTime") {
+        None => None,
+        Some(value) => Some(
+            value
+                .as_f64()
+                .filter(|v| v.is_finite() && *v >= 0.0)
+                .ok_or("invalid_fields")?,
+        ),
+    };
+    let mut rooms = Vec::new();
+    if let Some(visited) = player.get("scenesVisited") {
+        let visited = visited
+            .as_array()
+            .filter(|a| a.len() <= 10000)
+            .ok_or("invalid_fields")?;
+        let mut seen = std::collections::BTreeSet::new();
+        for scene in visited {
+            let id = scene
+                .as_str()
+                .filter(|s| !s.is_empty() && s.len() <= 128)
+                .ok_or("invalid_fields")?;
+            if seen.insert(id) {
+                rooms.push(Room {
+                    id: id.into(),
+                    visited: Fact::Yes,
+                    map_owned: Fact::Unknown,
+                    revealed: Fact::Unknown,
+                });
+            }
+        }
+    }
+    Ok(Progress {
+        game_version: VERSION.into(),
+        summary: Summary {
+            completion_percentage: count(player, "completionPercentage")?,
+            play_time,
+            rosaries: count(player, "geo")?,
+            shell_shards: count(player, "ShellShards")?,
+            permadeath_mode: count(player, "permadeathMode")?,
+        },
+        items: vec![],
+        rooms,
+        visited_scenes_known: player.contains_key("scenesVisited"),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn independent_node_fixture_decodes_and_preserves_unknowns()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let bytes = STANDARD
+            .decode(include_str!("../../../src/__tests__/fixtures/tracking-save.base64").trim())?;
+        let progress = decode(&bytes)?;
+        assert_eq!(progress.summary.rosaries, Some(12));
+        assert_eq!(progress.summary.shell_shards, None);
+        assert_eq!(progress.rooms.len(), 1);
+        assert_eq!(progress.rooms[0].map_owned, Fact::Unknown);
+        assert!(decode(&bytes[..bytes.len() - 1]).is_err());
+        let mut extra = bytes.clone();
+        extra.push(0);
+        assert!(decode(&extra).is_err());
+        assert!(decode(&vec![0; MAX_ENCODED + 1]).is_err());
+        Ok(())
+    }
+    #[test]
+    fn strict_json_and_semantics_reject_ambiguous_or_unsupported_data() {
+        assert!(parse_json(br#"{"a":1,"a":2}"#).is_err());
+        assert!(parse_json(br#"{"a":{"b":1,"b":2}}"#).is_err());
+        assert!(parse_json(&[255]).is_err());
+        assert!(parse_json(&vec![b' '; MAX_DECODED + 1]).is_err());
+        for version in ["", "future"] {
+            assert_eq!(
+                project(&serde_json::json!({"playerData":{"version":version},"sceneData":{}})),
+                Err("unsupported_version")
+            );
+        }
+        assert!(
+            project(&serde_json::json!({"playerData":{"version":VERSION,"geo":-1},"sceneData":{}}))
+                .is_err()
+        );
+        assert!(project(&serde_json::json!({"playerData":{"version":VERSION,"scenesVisited":[1]},"sceneData":{}})).is_err());
+    }
+}

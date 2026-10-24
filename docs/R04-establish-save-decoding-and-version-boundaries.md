@@ -12,6 +12,14 @@ During the authorized read-only experiment on 24 October 2026, the candidate env
 
 This advances the result beyond synthetic compatibility: real envelope decoding and the reported early-game state are now evidenced on this installation. Store and executable build have not been independently identified, so this is not a blanket platform/version support claim. No raw save was retained or used as a checked-in fixture. Earlier source analysis, synthetic test results and proposed safety limits below remain applicable; statements about no real testing describe the initial investigation.
 
+## Current implementation scope — 24 October 2026
+
+The user confirmed Windows Steam and authorized the remembered-slot MVP. A05 now enables only the observed envelope and save-reported `playerData.version` 1.0.30000, with explicit unknown-version rejection. This is compatibility with the user-validated persisted schema; it is not independent executable-build certification. The earlier empty production allowlist and R03 prerequisite below describe the original investigation and are superseded for this narrow MVP.
+
+The original Rust decoder uses RustCrypto aes 0.8.4/ecb 0.1.2 and base64 0.22.1 for interoperability, following their published APIs ([ECB](https://docs.rs/ecb/0.1.2/ecb/), [Base64](https://docs.rs/base64/0.22.1/base64/)). ECB is the game's observed format, not authenticated encryption or a new storage design. No reference implementation is copied. Production parsing rejects duplicate JSON keys, bounds input/decrypted size, depth and node count, and validates projected field types. A Node-generated synthetic encrypted fixture verifies cross-language decoding. It contains invented scene names and numbers, not captured player data.
+
+Only observed summary and visited-scene fields are projected. Unknown map ownership/reveal and absent fields stay unknown; no canonical collectible mapping is assumed from the empty synthetic Collectables container. Broader content semantics remain gated separately.
+
 ## Sources and method
 
 Inspected on the report date:

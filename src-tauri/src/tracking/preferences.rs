@@ -19,7 +19,12 @@ pub fn read(directory: &Path) -> Result<Option<Selection>, &'static str> {
     } else {
         return Ok(None);
     };
-    let bytes = fs::read(file).map_err(|_| "preferences_error")?;
+    use std::io::Read;
+    let file = fs::File::open(file).map_err(|_| "preferences_error")?;
+    let mut bytes = Vec::new();
+    file.take(4097)
+        .read_to_end(&mut bytes)
+        .map_err(|_| "preferences_error")?;
     if bytes.len() > 4096 {
         return Err("preferences_error");
     }

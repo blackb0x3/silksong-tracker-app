@@ -60,6 +60,7 @@ export const savedProgressSchema = z.strictObject({
     shellShards: optionalCount,
     permadeathMode: optionalCount,
   }),
+  visitedScenesKnown: z.boolean(),
   items: z.array(z.strictObject({ id: z.string().min(1).max(96), acquired: factSchema, quantity: optionalCount })).max(10000),
   rooms: z.array(z.strictObject({ id: z.string().min(1).max(128), visited: factSchema, mapOwned: factSchema, revealed: factSchema })).max(10000),
 });
@@ -71,7 +72,7 @@ export const trackingSnapshotSchema = z.strictObject({
   revision: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   loadedSlot: z.literal("unknown"),
   health: z.enum(["choose_slot", "reading", "watching", "missing", "stale", "unsupported", "permission_denied", "preferences_error"]),
-  lastSuccessAt: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).nullable(),
+  lastSuccessAt: z.number().int().nonnegative().max(8_640_000_000_000_000).nullable(),
   progress: savedProgressSchema.nullable(),
 }).superRefine((snapshot, context) => {
   if ((snapshot.selection === null) !== (snapshot.selectionSource === "none")) {
@@ -98,4 +99,24 @@ export async function discoverSaves(): Promise<SaveDiscovery> {
 export async function selectSave(selection: SaveSelection | null): Promise<TrackingSnapshot> {
   const validated = saveSelectionSchema.nullable().parse(selection);
   return trackingSnapshotSchema.parse(await invoke<unknown>("select_save", { selection: validated }));
+}
+
+export const inspectionSchema = z.strictObject({
+  selection: saveSelectionSchema.nullable(),
+  generation: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).nullable(),
+  json: z.string().max(8 * 1024 * 1024),
+  progress: savedProgressSchema.nullable(),
+  supported: z.boolean(),
+}).superRefine((value, context) => {
+  if ((value.selection === null) !== (value.generation === null) || value.supported !== (value.progress !== null)) {
+    context.addIssue({ code: "custom", message: "Inspection metadata mismatch" });
+  }
+});
+export type SaveInspection = z.infer<typeof inspectionSchema>;
+export async function inspectSave(bytes: Uint8Array, format: "binary" | "json"): Promise<SaveInspection> {
+  if (bytes.byteLength > (format === "binary" ? 8 : 4) * 1024 * 1024) throw new Error("save_too_large");
+  return inspectionSchema.parse(await invoke<unknown>("inspect_save", { bytes: Array.from(bytes), format }));
+}
+export async function inspectSelected(): Promise<SaveInspection> {
+  return inspectionSchema.parse(await invoke<unknown>("inspect_selected"));
 }

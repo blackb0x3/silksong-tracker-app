@@ -5,6 +5,8 @@ fn main() {
             "tracking_snapshot",
             "discover_saves",
             "select_save",
+            "inspect_save",
+            "inspect_selected",
             "get_stored_variable",
             "set_stored_variable",
             "delete_stored_variable",

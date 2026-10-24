@@ -19,10 +19,12 @@ pub fn run() -> Result<(), tauri::Error> {
                 .build(),
         )
         .setup(|app| {
-            app.manage(tracking::TrackingState::new(
+            let tracking = std::sync::Arc::new(tracking::TrackingState::new(
                 app.path().app_local_data_dir()?,
                 tracking::discovery::platform_root(),
             ));
+            tracking::start(&tracking)?;
+            app.manage(tracking);
             log::info!(target: "lifecycle", "{{\"event\":\"backend_initialized\"}}");
             Ok(())
         })
@@ -31,6 +33,8 @@ pub fn run() -> Result<(), tauri::Error> {
             tracking::tracking_snapshot,
             tracking::discover_saves,
             tracking::select_save,
+            tracking::inspection::inspect_save,
+            tracking::inspection::inspect_selected,
             stored_variables::get_stored_variable,
             stored_variables::set_stored_variable,
             stored_variables::delete_stored_variable,
