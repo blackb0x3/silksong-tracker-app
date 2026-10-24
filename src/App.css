@@ -21,3 +21,6 @@ button:disabled { opacity: .55; cursor: default; }
 .progress-summary { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .progress-summary div { min-width: 8rem; }
 .progress-summary dd { margin: 0; font-size: 1.3rem; }
+
+textarea { width: 100%; box-sizing: border-box; color: inherit; background: #11151b; font: .875rem monospace; resize: vertical; }
+.save-path { overflow-wrap: anywhere; }

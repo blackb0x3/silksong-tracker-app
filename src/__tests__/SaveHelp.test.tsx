@@ -1,0 +1,14 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { expect, it, vi } from "vitest";
+import { SaveHelp } from "../components/SaveHelp";
+it("copies only an explicitly requested template and distinguishes unsupported platforms", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+  render(<SaveHelp />);
+  expect(writeText).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Copy location template" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("copied");
+  expect(writeText).toHaveBeenCalledWith(expect.stringContaining("%USERPROFILE%"));
+  fireEvent.change(screen.getByLabelText("Platform and store"), { target: { value: "linux" } });
+  expect(screen.getByText(/Automatic discovery for this configuration is not verified/)).toBeInTheDocument();
+});
