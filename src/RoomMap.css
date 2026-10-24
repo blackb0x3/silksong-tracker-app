@@ -16,3 +16,5 @@
 .room-canvas g:focus circle { stroke:#fff; stroke-width:4; }
 @media(max-width:700px) { .room-atlas-layout { grid-template-columns:1fr; } .room-list { max-height:180px; } }
 .marker-glyph { fill: #11151b; pointer-events: none; font-weight: bold; }
+.map-category-panel { max-height: 18rem; overflow-y: auto; border: 1px solid #414854; padding: .5rem; }
+.map-category-panel label { font-size: .85rem; }

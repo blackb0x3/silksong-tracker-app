@@ -21,7 +21,7 @@ export const contentPackSchema = z.strictObject({
     prerequisites: z.array(z.string()).default([]), killTarget: z.number().nonnegative().nullable().default(null),
     completedBy: z.string().nullable().default(null), completes: z.array(z.string()).default([]),
     mode: z.enum(["all", "classic", "steel"]).default("all"),
-    description: z.string().max(4096).optional(), iconAssetId: contentIdSchema.optional(),
+    description: z.string().max(4096).optional(), guidance: z.string().max(4096).optional(), iconAssetId: contentIdSchema.optional(),
     missable: z.boolean().default(false), variants: z.array(contentIdSchema).default([]), variantOf: contentIdSchema.optional(),
     upgrades: z.array(contentIdSchema), exclusiveGroup: contentIdSchema.optional(), provenanceId: contentIdSchema,
   })),

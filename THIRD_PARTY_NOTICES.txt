@@ -38,7 +38,8 @@ SOFTWARE.
 Completion catalog metadata and save-field references
 Source: https://github.com/Br3zzly/silksong-completionist
 Revision: 7f85ff6146516f913065143c67e3402247557e8c
-Bundled as src/content/catalog.json; descriptions and artwork excluded.
+Bundled as src/content/catalog.json, including authored acquisition hints.
+Artwork and game flavour descriptions excluded.
 
 MIT License
 

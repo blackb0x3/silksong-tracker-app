@@ -1,9 +1,9 @@
 import { expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
-import { getUiPreferences, setUiPreferences, uiPreferencesSchema } from "../lib/ipc";
+import { getUiPreferences, setUiPreferences, uiPreferencesSchema, openReference, referenceIdSchema } from "../lib/ipc";
 import { createUiPreferenceStore } from "../lib/uiPreferences";
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
-const initial = { version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: false, mapVisitedOnly: false, mapCategories: [] };
+const initial = { version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: false, mapViewport: null, mapVisitedOnly: false, mapCategories: [] };
 it("validates both preference IPC directions and malformed payloads", async () => {
   vi.mocked(invoke).mockResolvedValue(initial);
   expect(await getUiPreferences()).toEqual(initial);
@@ -25,4 +25,17 @@ it("keeps user edits during hydration and serializes writes", async () => {
   await vi.waitFor(() => expect(saved).toHaveLength(2));
   expect(store.getSnapshot().value.status).toBe("no");
   unsubscribe();
+});
+it("bounds saved viewport", () => {
+  expect(uiPreferencesSchema.safeParse({ ...initial, mapViewport: { sceneId: "Tut_02", x: 0, y: 0, width: 120, height: 50 } }).success).toBe(true);
+  for (const width of [0, -1, Infinity, 1000001]) expect(uiPreferencesSchema.safeParse({ ...initial, mapViewport: { sceneId: "Tut_02", x: 0, y: 0, width, height: 50 } }).success).toBe(false);
+});
+
+it("opens only symbolic reference IDs and validates the response", async () => {
+  vi.mocked(invoke).mockResolvedValue(null);
+  await expect(openReference("wiki")).resolves.toBeUndefined();
+  expect(invoke).toHaveBeenCalledWith("open_reference", { id: "wiki" });
+  expect(referenceIdSchema.safeParse("https://example.com").success).toBe(false);
+  vi.mocked(invoke).mockResolvedValue("opened");
+  await expect(openReference("wiki")).rejects.toThrow();
 });

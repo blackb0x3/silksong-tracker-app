@@ -43,7 +43,7 @@ pub async fn open_reference(id: String) -> Result<(), &'static str> {
             .status()
             .map_err(|_| "browser_unavailable")?;
         if status.success() {
-            log::info!("reference_browser_requested");
+            log::info!("{{\"event\":\"reference_browser_requested\"}}");
             Ok(())
         } else {
             Err("browser_unavailable")

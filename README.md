@@ -1,10 +1,10 @@
 # silksong-tracker-app
 
 An offline Silksong desktop companion built with Tauri 2, React, TypeScript, and
-Rust. The first persisted-save workflow now supports choosing and remembering a
-Windows Steam account/slot, automatically rereading its saved progress, and
-inspecting saves locally. Full item coverage and the Pharloom map remain blocked
-on permitted content and evidenced field/location mappings.
+Rust. It remembers a Windows Steam save slot, refreshes persisted progress, and
+provides an offline completion tracker with 1,488 records, acquisition guidance,
+shared filters and a measured room atlas. The atlas contains individual scene
+schematics; a geographical Pharloom world map remains incomplete.
 
 ## Current tracking scope
 
@@ -13,9 +13,16 @@ on permitted content and evidenced field/location mappings.
 - The decoder recognizes the observed save envelope and save-reported version
   `1.0.30000`. Unknown formats/versions are reported explicitly. This is observed
   schema compatibility, not independent certification of an executable build.
-- Saved Rosaries, Shell Shards, play time, completion percentage and visited-scene
-  records refresh automatically. Missing fields remain unknown. Raw scene names
-  are not treated as canonical room geometry, map ownership or revelation.
+- Saved resources, play time, game completion, mapped items, wishes, journal
+  research and 565 canonical scene visit records refresh automatically. Missing
+  evidence remains unknown; current quantities are separate from acquisition.
+- Browse 27 categories with multi-act/status filters, spoiler-safe search,
+  alternative/upgrade relationships and offline acquisition hints. Catalog goal
+  counts are separate from the game’s completion percentage.
+- Explore 136 measured locations in a searchable room atlas; 57 markers link to
+  canonical items, including all seven Mossberries. Pan/zoom, category visibility,
+  visited-only filtering and display preferences persist locally. Scene bounds
+  are not room outlines; ownership/reveal and unlinked states remain unknown.
 - Reads are bounded and require two matching reads. Partial/unavailable saves
   retain the previous valid progress with a visible status. Cached progress from
   a prior launch is labelled separately from a fresh read.
@@ -27,8 +34,8 @@ on permitted content and evidenced field/location mappings.
 
 Discovery is implemented for native Windows Steam only. Linux/WSL and macOS
 report automatic discovery as unsupported; compatible files can still be
-inspected explicitly. Native Windows integration and desktop dialog execution
-have not been exercised by this Linux/WSL unit-test run. Automatic active-slot
+inspected explicitly. The user confirmed the Windows app reads their selected slot. Automated checks
+run on Linux/WSL; native dialog and package checks remain separate. Automatic active-slot
 identification and live position are deferred. See
 [implementation status](docs/implementation-status.md) for evidence and blockers.
 

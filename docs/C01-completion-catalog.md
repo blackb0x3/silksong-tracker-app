@@ -2,7 +2,7 @@
 
 24 October 2026. This expands the original save-reader MVP into a completion tracker.
 
-The bundled `src/content/catalog.json` derives factual names, categories, acts, prerequisites and save-field references from [Br3zzly/silksong-completionist at 7f85ff6146516f913065143c67e3402247557e8c](https://github.com/Br3zzly/silksong-completionist/tree/7f85ff6146516f913065143c67e3402247557e8c), whose MIT notice is included in THIRD_PARTY_NOTICES.txt. Static TypeScript object literals were inspected without executing upstream code. Descriptions, JSX, images and external map embeds were excluded. Thirteen exact repeated category/name/rule records were deduplicated, leaving 1,455 records across 26 categories. This is a catalog of records, not the game's completion denominator.
+The bundled `src/content/catalog.json` derives factual names, categories, acts, prerequisites and save-field references from [Br3zzly/silksong-completionist at 7f85ff6146516f913065143c67e3402247557e8c](https://github.com/Br3zzly/silksong-completionist/tree/7f85ff6146516f913065143c67e3402247557e8c), whose MIT notice is included in THIRD_PARTY_NOTICES.txt. Static TypeScript object literals were inspected without executing upstream code. Category flavour descriptions, JSX, images and external map embeds were excluded; authored factual acquisition hints were subsequently added as documented below. Thirteen exact repeated category/name/rule records were deduplicated, leaving 1,455 records across 26 categories. This is a catalog of records, not the game's completion denominator.
 
 The original Rust evaluator uses these declarative references against the observed 1.0.30000 save schema. [th3r3dfox/silksong-tracker at 3a2e568020cc19ee02cb85a7a0c72089b8f96f5f](https://github.com/th3r3dfox/silksong-tracker/tree/3a2e568020cc19ee02cb85a7a0c72089b8f96f5f) was independently inspected (`src/save-data.ts`, `src/data/completion.json`): tool unlocks, quest completion, relic/materium records and all seven persistent Mossberry location flags corroborate those mappings. No code or artwork from that reference is bundled.
 
@@ -10,7 +10,7 @@ Missing or malformed evidence remains unknown. Inventory Amount and aggregate nu
 
 The frontend validates stable identities and references, renders section navigation, cards, counts, act/status filters, search and native-dialog details. Concealed names are excluded from search and accessible labels until explicitly enabled or evidenced complete. Missing and unknown are separate. Mode 0/1 labels follow the reference experiment and user-confirmed mode 1; other values remain unknown.
 
-Validation: all 58 frontend tests pass, production build and lint pass, three focused Rust catalog tests and strict Clippy pass. Synthetic fixtures cover positive/negative/absent and malformed rule families, consumption, rollback and same-ID/different-scene collisions. No real saves were used as automated fixtures. Remaining work includes persistent UI preferences, fuller relationship/quest/journal presentation, and map integration. Actual world-map transforms/outlines are not provided by this catalog.
+Initial milestone validation: all 58 frontend tests pass, production build and lint pass, three focused Rust catalog tests and strict Clippy pass. Synthetic fixtures cover positive/negative/absent and malformed rule families, consumption, rollback and same-ID/different-scene collisions. No real saves were used as automated fixtures. Remaining work includes persistent UI preferences, fuller relationship/quest/journal presentation, and map integration. Actual world-map transforms/outlines are not provided by this catalog.
 
 ## Factual family and relationship enrichment
 
@@ -27,3 +27,8 @@ Reference missability annotations were applied as advisory metadata to the corre
 Reference totals were reconciled against unique identities: its 29 map rows include two Choral Chambers rows with the same ID and ownership field, so this catalog retains 28 unique ownership records. Hunter's Cloak and Drifter's Cloak share the same reference field; Bind Eva and Sylphsong likewise share `HasBoundCrestUpgrader`. Those labels were not expanded into invented independent completion states. The reference's repeated Druid tool ID is represented here by distinct child IDs under the retained family ID.
 
 The journal-backed boss rules use one recorded defeat when no research threshold is supplied; the reference boss catalog explicitly specifies a threshold of one. Missing or oversized counters remain unknown. All quantities crossing IPC are bounded to JavaScript's maximum safe integer. Journal encounter evidence and accepted wish state are separate from completion. Rule arrays are alternatives, matching the MIT parser's any-of semantics.
+
+
+## Offline acquisition guidance
+
+The authored factual `completionDetails` hints in the same MIT source are now bundled for 1214 matching records, with its full notice retained. These give local places, requirements and costs where recorded. Extraction reads literal strings only; JSX/category flavour descriptions, images and remote embeds remain excluded. The details panel displays this guidance only after spoiler opt-in. Original tracking explanations remain available for added variants and fields whose acquisition requirements are unknown.

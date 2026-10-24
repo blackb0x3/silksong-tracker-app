@@ -15,6 +15,7 @@ describe("room atlas", () => {
     expect(roomAtlas.locations.filter(point => { const room = rooms.get(point.sceneId); return !room || !inBounds(point, room); }).map(point => point.id)).toEqual(["Belltown_Shrine|ability_Needolin"]);
   });
   it("rejects nonfinite coordinates and broken identities", () => {
+    expect(roomAtlasSchema.safeParse({ ...roomAtlas, locations: [{ ...marker, itemId: "item.missing" }] }).success).toBe(false);
     expect(roomAtlasSchema.safeParse({ ...roomAtlas, rooms: [{ id: "x", width: Infinity, height: 2 }] }).success).toBe(false);
     expect(roomAtlasSchema.safeParse({ ...roomAtlas, locations: [marker, marker] }).success).toBe(false);
     expect(roomAtlasSchema.safeParse({ ...roomAtlas, locations: [{ ...marker, x: NaN }] }).success).toBe(false);
@@ -52,12 +53,12 @@ describe("room atlas", () => {
   });
 });
 
-vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: null }) }));
-vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => ({ value: { spoilers: false, status: "all", acts: ["1", "2", "3"], mapVisitedOnly: false, mapCategories: [] }, update: vi.fn() }) }));
+vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { progress: { ...progress, items: [] } } }) }));
+vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => ({ value: { spoilers: false, status: "all", acts: ["1", "2", "3"], mapViewport: null, mapVisitedOnly: false, mapCategories: [] }, update: vi.fn() }) }));
 it("opens a real scene diagram and resets keyboard zoom without disclosing unknown markers", () => {
   render(createElement(RoomMap));
-  fireEvent.change(screen.getByRole("searchbox", { name: "Find scene" }), { target: { value: "Bone_12" } });
-  fireEvent.click(screen.getByRole("button", { name: "Bone_12 ?" }));
+  fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Bone_12" } });
+  fireEvent.click(screen.getByRole("button", { name: "Bone_12 ✓" }));
   const diagram = screen.getByRole("group", { name: "Bone_12 scene coordinate diagram" });
   const original = diagram.getAttribute("viewBox");
   fireEvent.keyDown(diagram, { key: "+" });
@@ -67,4 +68,10 @@ it("opens a real scene diagram and resets keyboard zoom without disclosing unkno
   expect(screen.getByText("0 visible markers.")).toBeInTheDocument();
   expect(screen.queryByTitle("Straight Pin")).not.toBeInTheDocument();
   cleanup();
+});
+
+it("searches the canonical item name even when its internal marker label differs", () => {
+  const pin = roomAtlas.locations.find(marker => marker.itemId === "item.tools.threefold-pin")!;
+  const saved = { ...progress, items: [{ id: "item.tools.threefold-pin", acquired: "yes" as const, quantity: null, discovered: "unknown" as const, active: "unknown" as const }] };
+  expect(visibleMarker(pin, saved, { ...filters, query: "Threefold Pin" })).toBe(true);
 });

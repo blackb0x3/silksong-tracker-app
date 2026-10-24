@@ -68,3 +68,62 @@ A full geographical map still requires validated scene-to-world transforms and p
 
 - `Resources/scenes.json`: SHA-256 `da30167773c132ce1fd366c3dfe7cfd478a6aa593497b57cdfae1844665a679b`.
 - `Resources/locations.json`: SHA-256 `226a00e93c0205f2d61108f966ba83aae940c5b337947a6ee9a48695f404f2cd`.
+
+## Mapping expansion — 24 October 2026
+
+This later expansion supersedes the initial 19-link counts above; original tool links and all numeric measurements remain unchanged.
+
+The atlas now links **57 of 136 location records** (41.9%) to **56 distinct canonical items**; **79 records remain unlinked**. 38 new links are supported by exact internal identifiers or the explicit crosswalks below. All seven Mossberry locations now link to their individual persistent pickup records, rather than the generic current Mossberry inventory count.
+
+Additional pinned source evidence:
+
+- `ItemLocations/MossberryLocation.cs`, https://github.com/timothymarriott/Silksong-Rando/blob/90bf61d44d634f85aa4c2b8ebb58336f4b9c6f41/ItemLocations/MossberryLocation.cs : explicit flag handlers associate `mosstownAspidBerryCollected` with `Bone_05b|Mossberry`, `bonegraveAspidBerryCollected` with `Bonegrave|Mossberry`, and `bonetownAspidBerryCollected` with `Bonetown|Mossberry`.
+- Four vine Mossberries use exact scene IDs `Tut_02`, `Tut_01b`, `Weave_03`, and `Arborium_04`, the source item key `Mossberry`, and canonical `sceneDataBool(scene, moss_berry_fruit)` pickup records.
+- `RandoPlugin.cs`, https://github.com/timothymarriott/Silksong-Rando/blob/90bf61d44d634f85aa4c2b8ebb58336f4b9c6f41/RandoPlugin.cs : explicit vanilla item wrapping and award callbacks associate internal ability, cloak, and melody keys with tool identifiers and PlayerData flags. These factual associations are reused; no randomizer state is used by this tracker.
+- Relic links match the entire source item key to a single canonical `relic` rule argument, including unique scene/object suffixes. Similar display names are not used as matching evidence.
+
+Repeated generic materium keys (for example `Shell Flower`) remain unlinked: current aggregate inventory does not establish which physical pickup was acquired. No remaining collectable/memento keys matched a unique supported canonical rule. The out-of-bounds Needolin location now has a canonical identity but remains excluded from plotted markers by the original bounds check; mapping identity does not repair coordinate evidence.
+
+| New source location ID | Canonical item ID | Evidence |
+| --- | --- | --- |
+| `Abyss_04 / Ancient Egg Abyss Middle` | `item.relics.arcane-egg` | Exact unique internal item key in canonical rule |
+| `Abyss_08 / ability_SuperJump` | `item.abilities.silk-soar-super-jump` | Explicit RandoPlugin.cs internal item → flag hasSuperJump |
+| `Arborium_04 / Mossberry` | `item.mossberries.mossberry-7` | Exact Mossberry item + canonical mossberry fruit scene record |
+| `Aspid_01 / Seal Chit Aspid_01` | `item.relics.choral-commandment-bone-bottom` | Exact unique internal item key in canonical rule |
+| `Belltown_Shrine / ability_Needolin` | `item.abilities.needolin` | Explicit RandoPlugin.cs internal item → flag hasNeedolin |
+| `Bone_05b / Mossberry` | `item.mossberries.mossberry-4` | Explicit MossberryLocation.cs scene/flag crosswalk |
+| `Bone_East_05 / ability_Sprint` | `item.abilities.swift-step-dash-sprint` | Explicit RandoPlugin.cs internal item → flag hasDash |
+| `Bone_East_14 / Bone Record Bone_East_14` | `item.relics.bone-scroll-far-fields` | Exact unique internal item key in canonical rule |
+| `Bone_East_Umbrella / Brolly` | `item.abilities.drifter-s-cloak-glide` | Explicit RandoPlugin.cs internal item → flag hasBrolly |
+| `Bone_East_Weavehome / Weaver Record Sprint_Challenge` | `item.relics.rune-harp-far-fields` | Exact unique internal item key in canonical rule |
+| `Bonegrave / Mossberry` | `item.mossberries.mossberry-5` | Explicit MossberryLocation.cs scene/flag crosswalk |
+| `Bonetown / Mossberry` | `item.mossberries.mossberry-3` | Explicit MossberryLocation.cs scene/flag crosswalk |
+| `Bonetown / Weaver Totem Bonetown_upper_room` | `item.relics.weaver-effigy-bone-bottom` | Exact unique internal item key in canonical rule |
+| `Cog_09 / melody_Architect` | `item.tasks.architect-s-melody` | Explicit RandoPlugin.cs internal item → flag HasMelodyArchitect |
+| `Crawl_05 / ability_SilkDash` | `item.abilities.sharpdart` | Explicit RandoPlugin.cs internal item → tool Silk Charge |
+| `Greymoor_21 / Bone Record Greymoor_flooded_corridor` | `item.relics.bone-scroll-greymoor` | Exact unique internal item key in canonical rule |
+| `Greymoor_22 / ability_SilkSphere` | `item.abilities.thread-storm` | Explicit RandoPlugin.cs internal item → tool Thread Sphere |
+| `Hang_10 / Psalm Cylinder Hang` | `item.relics.psalm-cylinder-high-halls` | Exact unique internal item key in canonical rule |
+| `Hang_12 / melody_Conductor` | `item.tasks.conductor-s-melody` | Explicit RandoPlugin.cs internal item → flag HasMelodyConductor |
+| `Library_08 / Psalm Cylinder Librarian` | `item.relics.psalm-cylinder-whispering-vaults` | Exact unique internal item key in canonical rule |
+| `Library_08 / melody_Vault` | `item.tasks.vaultkeeper-s-melody` | Explicit RandoPlugin.cs internal item → flag HasMelodyLibrarian |
+| `Library_09 / Psalm Cylinder Library Roof` | `item.relics.psalm-cylinder-whispering-vaults-2` | Exact unique internal item key in canonical rule |
+| `Library_10 / Librarian Melody Cylinder` | `item.relics.sacred-cylinder` | Exact unique internal item key in canonical rule |
+| `Mosstown_02 / ability_Silkspear` | `item.abilities.silkspear` | Explicit RandoPlugin.cs internal item → tool Silk Spear |
+| `Peak_08b / Faydown` | `item.abilities.faydown-cloak-double-jump` | Explicit RandoPlugin.cs internal item → flag hasDoubleJump |
+| `Shellwood_10 / ability_Walljump` | `item.abilities.cling-grip-wall-jump` | Explicit RandoPlugin.cs internal item → flag hasWalljump |
+| `Shellwood_25 / Weaver Totem Witch` | `item.relics.weaver-effigy-shellwood` | Exact unique internal item key in canonical rule |
+| `Slab_12 / Weaver Totem Slab_Bottom` | `item.relics.weaver-effigy-the-slab` | Exact unique internal item key in canonical rule |
+| `Tut_01b / Mossberry` | `item.mossberries.mossberry-2` | Exact Mossberry item + canonical mossberry fruit scene record |
+| `Tut_02 / Mossberry` | `item.mossberries.mossberry-1` | Exact Mossberry item + canonical mossberry fruit scene record |
+| `Under_08 / Psalm Cylinder Ward` | `item.relics.psalm-cylinder-underworks` | Exact unique internal item key in canonical rule |
+| `Under_16 / Bone Record Understore_Map_Room` | `item.relics.bone-scroll-underworks` | Exact unique internal item key in canonical rule |
+| `Under_18 / ability_HarpoonDash` | `item.abilities.clawline-needle-harpoon` | Explicit RandoPlugin.cs internal item → flag hasHarpoonDash |
+| `Ward_02b / Seal Chit Ward Corpse` | `item.relics.choral-commandment-whiteward` | Exact unique internal item key in canonical rule |
+| `Ward_05 / Seal Chit Silk Siphon` | `item.relics.choral-commandment-whiteward-2` | Exact unique internal item key in canonical rule |
+| `Weave_03 / Mossberry` | `item.mossberries.mossberry-6` | Exact Mossberry item + canonical mossberry fruit scene record |
+| `Weave_08 / Weaver Record Weave_08` | `item.relics.rune-harp-weavernest-atla` | Exact unique internal item key in canonical rule |
+| `Wisp_08 / Bone Record Wisp Top` | `item.relics.bone-scroll-wisp-thicket` | Exact unique internal item key in canonical rule |
+
+
+The reference scenes.json also includes normalized `mapViewer` anchors (for example Tut_02 at 0.184, 0.765 on its labelled raster). These anchors are distinct from measured room outline/scale transforms. They were inspected as research evidence but not copied into this atlas; the reference coordinate dataset/raster remains outside the R02 permitted-input set.

@@ -10,7 +10,7 @@ export const roomAtlasSchema = z.object({
   locations: z.array(z.object({ id: z.string(), sceneId: z.string(), label: z.string(), itemId: z.string().nullable(), x: z.number().finite(), y: z.number().finite() })),
 }).superRefine((atlas, ctx) => {
   const rooms = new Set(atlas.rooms.map(room => room.id));
-  if (rooms.size !== atlas.rooms.length || new Set(atlas.locations.map(marker => marker.id)).size !== atlas.locations.length || atlas.locations.some(marker => !rooms.has(marker.sceneId))) ctx.addIssue({ code: "custom", message: "Invalid atlas identities" });
+  if (rooms.size !== atlas.rooms.length || new Set(atlas.locations.map(marker => marker.id)).size !== atlas.locations.length || atlas.locations.some(marker => !rooms.has(marker.sceneId) || (marker.itemId !== null && !catalog.entries.some(entry => entry.id === marker.itemId)))) ctx.addIssue({ code: "custom", message: "Invalid atlas identities" });
 });
 export const roomAtlas = roomAtlasSchema.parse(source);
 export type AtlasRoom = typeof roomAtlas.rooms[number];

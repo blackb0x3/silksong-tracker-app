@@ -8,14 +8,20 @@ export function ItemDetails({ entry, progress, close, showLocation }: { entry: C
   const { value: preferences } = useUiPreferences();
   const dialog = useRef<HTMLDialogElement>(null);
   const item = progress?.items.find(item => item.id === entry.id);
-  useEffect(() => { const node = dialog.current; node?.showModal(); return () => node?.close(); }, []);
+  useEffect(() => {
+    const node = dialog.current;
+    const previous = document.activeElement;
+    node?.showModal();
+    return () => { node?.close(); if (previous instanceof HTMLElement && previous.isConnected) previous.focus(); };
+  }, []);
+  if (!preferences.spoilers && item?.acquired !== "yes") return <dialog ref={dialog} className="item-dialog" onCancel={close} aria-labelledby="hidden-item-title"><h2 id="hidden-item-title">Undiscovered</h2><p>The current save and spoiler settings hide this record.</p><button onClick={close}>Close item details</button></dialog>;
   return <dialog ref={dialog} className="item-dialog" onCancel={close} onClick={event => { if (event.target === event.currentTarget) close(); }} aria-labelledby="item-title">
     <button className="dialog-close" onClick={close} aria-label="Close item details">×</button>
     <p className="eyebrow">{catalog.categories.find(category => category.id === entry.categoryId)?.label}</p>
     <h2 id="item-title">{entry.label}</h2>
     <p className={`item-state state-${item?.acquired ?? "unknown"}`}>{statusLabels[item?.acquired ?? "unknown"]}</p>
     {entry.section && <p>{entry.section}</p>}
-    {preferences.spoilers ? (entry.description ? <p>{entry.description}</p> : <p className="muted">Detailed acquisition requirements have not been verified for this record.</p>) : <p className="muted">Enable uncollected-name visibility to read acquisition guidance and related upgrade names.</p>}
+    {preferences.spoilers ? (entry.guidance || entry.description ? <p>{entry.guidance ?? entry.description}</p> : <p className="muted">Detailed acquisition requirements have not been verified for this record.</p>) : <p className="muted">Enable uncollected-name visibility to read acquisition guidance and related upgrade names.</p>}
     {entry.missable && <p>This entry may be missable. The save does not establish whether its opportunity has permanently passed.</p>}
     {entry.exclusiveGroup && <p>This is one of several alternatives. An unavailable alternative does not count as a required missing goal.</p>}
     {preferences.spoilers && entry.upgrades.length > 0 && <p>Upgrade progression: {entry.upgrades.map(id => catalog.entries.find(entry => entry.id === id)?.label ?? "Unknown upgrade").join(", ")}</p>}

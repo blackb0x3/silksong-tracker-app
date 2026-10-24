@@ -72,3 +72,7 @@ h2, h3 { line-height: 1.3; }
 a { color: #e2c58f; }
 .category-jumps { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; font-size: .85rem; }
 .item-badges { color: #cbbf9f; font-size: .65rem; margin-top: .4rem; }
+.tracking-panel { border: 1px solid #414854; border-radius: .4rem; margin-block: 1rem; padding: .75rem 1rem; }
+.tracking-panel summary { cursor: pointer; color: #d8ba85; }
+.tracking-panel summary span { color: #b7bec9; font-size: .8rem; margin-left: 1rem; }
+.tracking-panel section { margin-block: 1rem; }

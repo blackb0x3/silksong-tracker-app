@@ -8,7 +8,27 @@ use std::{
 
 const MAX_BYTES: u64 = 16_384;
 const ERROR: &str = "ui_preferences_error";
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct MapViewport {
+    pub scene_id: String,
+    pub x: f64,
+    pub y: f64,
+    pub width: f64,
+    pub height: f64,
+}
+impl MapViewport {
+    fn valid(&self) -> bool {
+        !self.scene_id.is_empty()
+            && self.scene_id.len() <= 128
+            && [self.x, self.y, self.width, self.height]
+                .iter()
+                .all(|value| value.is_finite() && value.abs() <= 1_000_000.0)
+            && self.width > 0.0
+            && self.height > 0.0
+    }
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct UiPreferences {
     pub version: u8,
@@ -18,6 +38,8 @@ pub struct UiPreferences {
     pub spoilers: bool,
     pub map_visited_only: bool,
     pub map_categories: Vec<String>,
+    #[serde(default)]
+    pub map_viewport: Option<MapViewport>,
 }
 impl Default for UiPreferences {
     fn default() -> Self {
@@ -29,12 +51,14 @@ impl Default for UiPreferences {
             spoilers: false,
             map_visited_only: false,
             map_categories: Vec::new(),
+            map_viewport: None,
         }
     }
 }
 impl UiPreferences {
     fn valid(&self) -> bool {
-        self.version == 1
+        self.map_viewport.as_ref().is_none_or(MapViewport::valid)
+            && self.version == 1
             && !self.section.is_empty()
             && self.section.len() <= 64
             && self.acts.len() <= 3

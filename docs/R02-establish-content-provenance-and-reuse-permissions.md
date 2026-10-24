@@ -40,3 +40,13 @@ Coverage checked against every intended family in INVENTORY.md and all seven map
 For each future input record its exact file/revision/hash, original author, upstream sources, explicit grant, notice destination, transformation and game-version evidence. An MIT label at repository level must not erase a separate artwork/dataset provenance gap. GitHub's [licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) explains why public visibility alone is insufficient.
 
 Remaining work: secure a permitted one-room/one-item slice for C01, resolve tracker notices before code reuse, and verify wiki licensing per text/image revision if selected. No permission requests were sent to third parties. Changed files: this report and its ticket. Verification was documentary; no runtime code, dependencies or packaging changed.
+
+## Subsequent permitted inputs — 24 October 2026
+
+The initial restricted-go input register is extended by concrete permissive sources, not by treating all reference assets as cleared:
+
+- [Br3zzly/silksong-completionist at 7f85ff6146516f913065143c67e3402247557e8c](https://github.com/Br3zzly/silksong-completionist/tree/7f85ff6146516f913065143c67e3402247557e8c) includes a full MIT license naming Br3zzly and Sai Kishore Komanduri. Factual catalog metadata and authored acquisition hints are bundled with that notice. Game flavour descriptions, artwork, JSX and remote embeds remain excluded. See the [catalog report](C01-completion-catalog.md).
+- [timothymarriott/Silksong-Rando at 90bf61d44d634f85aa4c2b8ebb58336f4b9c6f41](https://github.com/timothymarriott/Silksong-Rando/tree/90bf61d44d634f85aa4c2b8ebb58336f4b9c6f41) includes a full MIT license naming Timothy Marriott and records its own measured scene bounds/local locations. Only used factual dimensions, coordinates and exact field crosswalks are incorporated, with the notice retained. See [atlas provenance](M01-room-atlas-provenance.md).
+- Original code, glyphs, relationship metadata and independently implemented field evaluation remain project-authored. th3r3dfox is consulted as factual parsing evidence; its code and artwork are not copied. Its scenes.json normalized view anchors do exist, but this does not clear the reference coordinate dataset or raster artwork for bundling and does not provide navigable room outlines.
+
+Current content hashes and compactness measurements are recorded in [Q02](Q02-content-measurements.md). Actual geographic world-map redistribution inputs remain outstanding; no external permission requests were sent.

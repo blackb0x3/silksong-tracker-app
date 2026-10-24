@@ -341,6 +341,24 @@ mod tests {
     #[test]
     fn journal_encounter_and_accepted_wish_are_separate_from_completion()
     -> Result<(), Box<dyn std::error::Error>> {
+        let visited = rooms(&["Tut_02".into()], true)?;
+        assert_eq!(
+            visited
+                .iter()
+                .find(|room| room.id == "room.tut-02")
+                .map(|room| &room.visited),
+            Some(&Fact::Yes)
+        );
+        assert!(
+            visited
+                .iter()
+                .all(|room| room.map_owned == Fact::Unknown && room.revealed == Fact::Unknown)
+        );
+        assert!(
+            rooms(&[], false)?
+                .iter()
+                .all(|room| room.visited == Fact::Unknown)
+        );
         let root = json!({"playerData": {"EnemyJournalKillData": {"list": [{"Name":"MossBone Crawler","Record":{"Kills":1}}]}, "QuestCompletionData":{"savedData":[{"Name":"Citadel Seeker", "Data":{"IsAccepted":true,"IsCompleted":false}}]}}});
         let catalog = CATALOG
             .get_or_init(|| {
