@@ -8,6 +8,7 @@
   "permissions": [
     "log:allow-log",
     "allow-app-info",
+    "allow-tracking-snapshot",
     "allow-get-stored-variable",
     "allow-set-stored-variable",
     "allow-delete-stored-variable"

@@ -43,3 +43,46 @@ export async function deleteStoredVariable(name: string): Promise<void> {
     await invoke<unknown>("delete_stored_variable", { name: validName }),
   );
 }
+
+export const saveSelectionSchema = z.strictObject({
+  account: z.string().regex(/^[0-9]{1,20}$/),
+  slot: z.number().int().min(1).max(4),
+});
+export type SaveSelection = z.infer<typeof saveSelectionSchema>;
+export const factSchema = z.enum(["yes", "no", "unknown"]);
+const optionalCount = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).nullable();
+export const savedProgressSchema = z.strictObject({
+  gameVersion: z.literal("1.0.30000"),
+  summary: z.strictObject({
+    completionPercentage: optionalCount,
+    playTime: z.number().finite().nonnegative().nullable(),
+    rosaries: optionalCount,
+    shellShards: optionalCount,
+    permadeathMode: optionalCount,
+  }),
+  items: z.array(z.strictObject({ id: z.string().min(1).max(96), acquired: factSchema, quantity: optionalCount })).max(10000),
+  rooms: z.array(z.strictObject({ id: z.string().min(1).max(128), visited: factSchema, mapOwned: factSchema, revealed: factSchema })).max(10000),
+});
+export type SavedProgress = z.infer<typeof savedProgressSchema>;
+export const trackingSnapshotSchema = z.strictObject({
+  selection: saveSelectionSchema.nullable(),
+  selectionSource: z.enum(["none", "explicit", "remembered"]),
+  generation: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+  revision: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+  loadedSlot: z.literal("unknown"),
+  health: z.enum(["choose_slot", "reading", "watching", "missing", "stale", "unsupported", "permission_denied", "preferences_error"]),
+  lastSuccessAt: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).nullable(),
+  progress: savedProgressSchema.nullable(),
+}).superRefine((snapshot, context) => {
+  if ((snapshot.selection === null) !== (snapshot.selectionSource === "none")) {
+    context.addIssue({ code: "custom", message: "Selection source mismatch" });
+  }
+  if (snapshot.progress !== null && (snapshot.selection === null || snapshot.lastSuccessAt === null)) {
+    context.addIssue({ code: "custom", message: "Progress requires selected save and timestamp" });
+  }
+});
+export type TrackingSnapshot = z.infer<typeof trackingSnapshotSchema>;
+
+export async function getTrackingSnapshot(): Promise<TrackingSnapshot> {
+  return trackingSnapshotSchema.parse(await invoke<unknown>("tracking_snapshot"));
+}
