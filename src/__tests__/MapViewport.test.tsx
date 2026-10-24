@@ -1,0 +1,54 @@
+import { useState } from "react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { MapViewport } from "../components/MapViewport";
+import type { AtlasRoom } from "../lib/roomAtlas";
+
+const scene = { id: "scene", width: 100, height: 100 };
+function View({ extent = scene }: { extent?: AtlasRoom }) {
+  const [view, setView] = useState({ x: 0, y: 0, width: 100, height: 100 });
+  return <MapViewport extent={extent} label="Test atlas" view={view} setView={setView}><rect width={100} height={100} /></MapViewport>;
+}
+function wheel(element: Element, deltaY = 100) {
+  const event = new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY });
+  fireEvent(element, event);
+  return event;
+}
+
+describe("atlas wheel scrolling", () => {
+  it("cancels page scrolling and zooms when wheeling over the map or its artwork", () => {
+    const { container } = render(<View />);
+    const map = screen.getByRole("group", { name: "Test atlas" });
+    expect(wheel(map, -100).defaultPrevented).toBe(true);
+    const zoomed = map.getAttribute("viewBox");
+    expect(zoomed).not.toBe("0 0 100 100");
+    const shape = container.querySelector("rect");
+    if (!shape) throw new Error("Missing test map artwork");
+    expect(wheel(shape, 100).defaultPrevented).toBe(true);
+    expect(map.getAttribute("viewBox")).not.toBe(zoomed);
+  });
+  it("preserves page scrolling outside the map, including map controls", () => {
+    render(<><p>Outside map</p><View /></>);
+    const map = screen.getByRole("group", { name: "Test atlas" });
+    expect(wheel(screen.getByText("Outside map")).defaultPrevented).toBe(false);
+    expect(wheel(screen.getByRole("button", { name: "Zoom in" })).defaultPrevented).toBe(false);
+    expect(wheel(document.body).defaultPrevented).toBe(false);
+    expect(map).toHaveAttribute("viewBox", "0 0 100 100");
+  });
+  it("removes wheel interception when leaving the atlas tab and restores it on return", () => {
+    const { rerender } = render(<View />);
+    const oldMap = screen.getByRole("group", { name: "Test atlas" });
+    rerender(<p>Progress tab</p>);
+    expect(wheel(oldMap).defaultPrevented).toBe(false);
+    expect(wheel(screen.getByText("Progress tab")).defaultPrevented).toBe(false);
+    rerender(<View />);
+    expect(wheel(screen.getByRole("group", { name: "Test atlas" })).defaultPrevented).toBe(true);
+  });
+  it("does not accumulate zoom handlers when the scene changes", () => {
+    const { rerender } = render(<View />);
+    rerender(<View extent={{ ...scene, id: "world" }} />);
+    const map = screen.getByRole("group", { name: "Test atlas" });
+    wheel(map, 100);
+    expect(Number(map.getAttribute("viewBox")?.split(" ")[2])).toBeCloseTo(110);
+  });
+});

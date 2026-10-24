@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fitRoom, zoomViewport, type AtlasRoom, type Viewport } from "../lib/roomAtlas";
 
 export function MapViewport({ extent, label, view, setView, children, onReset }: {
@@ -6,8 +6,20 @@ export function MapViewport({ extent, label, view, setView, children, onReset }:
   children: ReactNode; onReset?: () => void;
 }) {
   const panel = useRef<HTMLDivElement>(null);
+  const canvas = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const [fullscreenError, setFullscreenError] = useState(false);
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element) return;
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      if (event.deltaY !== 0) setView(current => zoomViewport(current, event.deltaY > 0 ? 1.1 : 1 / 1.1, extent));
+    };
+    // React's delegated wheel listener is passive; cancel scrolling only on this map.
+    element.addEventListener("wheel", handleWheel, { passive: false });
+    return () => element.removeEventListener("wheel", handleWheel);
+  }, [extent, setView]);
   const zoom = (factor: number) => setView(current => zoomViewport(current, factor, extent));
   const pan = (x: number, y: number) => setView(current => ({ ...current, x: Math.max(-1000000, Math.min(1000000, current.x + current.width * x)), y: Math.max(-1000000, Math.min(1000000, current.y + current.height * y)) }));
   const reset = () => onReset ? onReset() : setView(fitRoom(extent));
@@ -20,8 +32,7 @@ export function MapViewport({ extent, label, view, setView, children, onReset }:
       <button onClick={() => { const result = panel.current?.requestFullscreen?.(); if (result) void result.catch(() => setFullscreenError(true)); else setFullscreenError(true); }}>Fullscreen</button>
     </div>
     {fullscreenError && <p role="status">Fullscreen is unavailable in this window.</p>}
-    <svg className="room-canvas" viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} tabIndex={0} role="group" aria-label={label}
-      onWheel={event => { event.preventDefault(); zoom(event.deltaY > 0 ? 1.1 : 1 / 1.1); }}
+    <svg ref={canvas} className="room-canvas" viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} tabIndex={0} role="group" aria-label={label}
       onKeyDown={event => {
         if (event.target !== event.currentTarget) return;
         const actions: Record<string, () => void> = { ArrowLeft: () => pan(-.1, 0), ArrowRight: () => pan(.1, 0), ArrowUp: () => pan(0, -.1), ArrowDown: () => pan(0, .1), "+": () => zoom(.8), "=": () => zoom(.8), "-": () => zoom(1.25), Home: reset };
