@@ -10,6 +10,7 @@ pub mod model;
 mod preferences;
 pub mod reset;
 mod strict_json;
+mod ui_preferences;
 
 use model::{Freshness, Health, Progress, Selection, SelectionSource, Snapshot};
 use std::{path::PathBuf, sync::Mutex};
@@ -296,4 +297,26 @@ mod tests {
         fs::remove_dir_all(directory)?;
         Ok(())
     }
+}
+
+#[tauri::command]
+pub fn get_ui_preferences(
+    state: tauri::State<'_, std::sync::Arc<TrackingState>>,
+) -> Result<ui_preferences::UiPreferences, &'static str> {
+    let _guard = state
+        .refresh_lock
+        .lock()
+        .map_err(|_| "ui_preferences_error")?;
+    ui_preferences::read(&state.preferences)
+}
+#[tauri::command]
+pub fn set_ui_preferences(
+    value: ui_preferences::UiPreferences,
+    state: tauri::State<'_, std::sync::Arc<TrackingState>>,
+) -> Result<ui_preferences::UiPreferences, &'static str> {
+    let _guard = state
+        .refresh_lock
+        .lock()
+        .map_err(|_| "ui_preferences_error")?;
+    ui_preferences::write(&state.preferences, value)
 }

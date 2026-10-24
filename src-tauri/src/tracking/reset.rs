@@ -62,13 +62,24 @@ fn all(directory: &Path) -> Result<(), &'static str> {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
         Err(_) => return Err("reset_failed"),
     }
-    for name in ["tracking.json", "tracking.json.new", "tracking.json.bak"] {
+    for name in [
+        "tracking.json",
+        "tracking.json.new",
+        "tracking.json.bak",
+        "ui-preferences.json",
+        "ui-preferences.json.new",
+        "ui-preferences.json.bak",
+    ] {
         remove_file(&directory.join(name))?;
     }
     Ok(())
 }
 impl TrackingState {
     fn reset(&self, scope: &str, expected_generation: u64) -> Result<Snapshot, &'static str> {
+        let _guard = self
+            .refresh_lock
+            .lock()
+            .map_err(|_| "tracking_unavailable")?;
         let mut snapshot = self.inner.lock().map_err(|_| "tracking_unavailable")?;
         if snapshot.generation != expected_generation {
             return Err("selection_changed");

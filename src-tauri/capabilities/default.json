@@ -8,6 +8,7 @@
   "permissions": [
     "log:allow-log",
     "allow-app-info",
+    "allow-open-reference",
     "allow-tracking-snapshot",
     "allow-discover-saves",
     "allow-select-save",
@@ -16,6 +17,8 @@
     "allow-export-inspection",
     "allow-reset-tracking",
     "allow-retry-tracking",
+    "allow-get-ui-preferences",
+    "allow-set-ui-preferences",
     "allow-get-stored-variable",
     "allow-set-stored-variable",
     "allow-delete-stored-variable"

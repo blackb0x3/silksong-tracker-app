@@ -1,0 +1,3921 @@
+{
+  "version": 1,
+  "sourceRevision": "90bf61d44d634f85aa4c2b8ebb58336f4b9c6f41",
+  "rooms": [
+    {
+      "id": "Abandoned_town",
+      "width": 370.0,
+      "height": 60.0
+    },
+    {
+      "id": "Abyss_01",
+      "width": 50.0,
+      "height": 161.0
+    },
+    {
+      "id": "Abyss_02",
+      "width": 192.0,
+      "height": 39.0
+    },
+    {
+      "id": "Abyss_02b",
+      "width": 228.0,
+      "height": 55.0
+    },
+    {
+      "id": "Abyss_03",
+      "width": 82.0,
+      "height": 85.0
+    },
+    {
+      "id": "Abyss_04",
+      "width": 115.0,
+      "height": 81.0
+    },
+    {
+      "id": "Abyss_05",
+      "width": 190.0,
+      "height": 105.0
+    },
+    {
+      "id": "Abyss_06",
+      "width": 60.0,
+      "height": 51.0
+    },
+    {
+      "id": "Abyss_07",
+      "width": 130.0,
+      "height": 20.0
+    },
+    {
+      "id": "Abyss_08",
+      "width": 164.0,
+      "height": 106.0
+    },
+    {
+      "id": "Abyss_09",
+      "width": 60.0,
+      "height": 1023.0
+    },
+    {
+      "id": "Abyss_11",
+      "width": 44.0,
+      "height": 58.0
+    },
+    {
+      "id": "Abyss_12",
+      "width": 33.0,
+      "height": 40.0
+    },
+    {
+      "id": "Abyss_13",
+      "width": 240.0,
+      "height": 36.0
+    },
+    {
+      "id": "Abyss_Cocoon",
+      "width": 65.0,
+      "height": 1024.0
+    },
+    {
+      "id": "Ant_02",
+      "width": 130.0,
+      "height": 25.0
+    },
+    {
+      "id": "Ant_03",
+      "width": 50.0,
+      "height": 78.0
+    },
+    {
+      "id": "Ant_04",
+      "width": 384.0,
+      "height": 34.0
+    },
+    {
+      "id": "Ant_04_left",
+      "width": 145.0,
+      "height": 37.0
+    },
+    {
+      "id": "Ant_04_mid",
+      "width": 235.0,
+      "height": 37.0
+    },
+    {
+      "id": "Ant_05b",
+      "width": 120.0,
+      "height": 20.0
+    },
+    {
+      "id": "Ant_05c",
+      "width": 84.0,
+      "height": 41.0
+    },
+    {
+      "id": "Ant_08",
+      "width": 85.0,
+      "height": 90.0
+    },
+    {
+      "id": "Ant_09",
+      "width": 170.0,
+      "height": 48.0
+    },
+    {
+      "id": "Ant_14",
+      "width": 29.0,
+      "height": 130.0
+    },
+    {
+      "id": "Ant_17",
+      "width": 60.0,
+      "height": 24.0
+    },
+    {
+      "id": "Ant_19",
+      "width": 173.0,
+      "height": 106.0
+    },
+    {
+      "id": "Ant_20",
+      "width": 222.0,
+      "height": 48.0
+    },
+    {
+      "id": "Ant_21",
+      "width": 138.0,
+      "height": 89.0
+    },
+    {
+      "id": "Ant_Merchant",
+      "width": 152.0,
+      "height": 30.0
+    },
+    {
+      "id": "Ant_Queen",
+      "width": 55.0,
+      "height": 34.0
+    },
+    {
+      "id": "Aqueduct_01",
+      "width": 265.0,
+      "height": 42.0
+    },
+    {
+      "id": "Aqueduct_02",
+      "width": 29.0,
+      "height": 121.0
+    },
+    {
+      "id": "Aqueduct_03",
+      "width": 261.0,
+      "height": 44.0
+    },
+    {
+      "id": "Aqueduct_04",
+      "width": 185.0,
+      "height": 60.0
+    },
+    {
+      "id": "Aqueduct_05",
+      "width": 332.0,
+      "height": 100.0
+    },
+    {
+      "id": "Aqueduct_06",
+      "width": 150.0,
+      "height": 120.0
+    },
+    {
+      "id": "Aqueduct_07",
+      "width": 41.0,
+      "height": 40.0
+    },
+    {
+      "id": "Aqueduct_08",
+      "width": 60.0,
+      "height": 20.0
+    },
+    {
+      "id": "Arborium_01",
+      "width": 29.0,
+      "height": 151.0
+    },
+    {
+      "id": "Arborium_02",
+      "width": 132.0,
+      "height": 29.0
+    },
+    {
+      "id": "Arborium_03",
+      "width": 29.0,
+      "height": 110.0
+    },
+    {
+      "id": "Arborium_04",
+      "width": 132.0,
+      "height": 34.0
+    },
+    {
+      "id": "Arborium_05",
+      "width": 132.0,
+      "height": 29.0
+    },
+    {
+      "id": "Arborium_06",
+      "width": 132.0,
+      "height": 29.0
+    },
+    {
+      "id": "Arborium_07",
+      "width": 180.0,
+      "height": 22.0
+    },
+    {
+      "id": "Arborium_08",
+      "width": 132.0,
+      "height": 60.0
+    },
+    {
+      "id": "Arborium_09",
+      "width": 66.0,
+      "height": 112.0
+    },
+    {
+      "id": "Arborium_10",
+      "width": 39.0,
+      "height": 28.0
+    },
+    {
+      "id": "Arborium_11",
+      "width": 222.0,
+      "height": 61.0
+    },
+    {
+      "id": "Arborium_Tube",
+      "width": 32.0,
+      "height": 22.0
+    },
+    {
+      "id": "Aspid_01",
+      "width": 80.0,
+      "height": 273.0
+    },
+    {
+      "id": "Bellshrine",
+      "width": 43.0,
+      "height": 25.0
+    },
+    {
+      "id": "Bellshrine_02",
+      "width": 43.0,
+      "height": 25.0
+    },
+    {
+      "id": "Bellshrine_03",
+      "width": 43.0,
+      "height": 25.0
+    },
+    {
+      "id": "Bellshrine_05",
+      "width": 43.0,
+      "height": 25.0
+    },
+    {
+      "id": "Bellshrine_Coral",
+      "width": 43.0,
+      "height": 40.0
+    },
+    {
+      "id": "Bellshrine_Enclave",
+      "width": 43.0,
+      "height": 25.0
+    },
+    {
+      "id": "Bellshrine_Lore_Additive",
+      "width": 43.0,
+      "height": 40.0
+    },
+    {
+      "id": "Belltown",
+      "width": 109.0,
+      "height": 75.0
+    },
+    {
+      "id": "Belltown_04",
+      "width": 85.0,
+      "height": 97.0
+    },
+    {
+      "id": "Belltown_06",
+      "width": 80.0,
+      "height": 83.0
+    },
+    {
+      "id": "Belltown_07",
+      "width": 70.0,
+      "height": 34.0
+    },
+    {
+      "id": "Belltown_08",
+      "width": 115.0,
+      "height": 47.0
+    },
+    {
+      "id": "Belltown_Room_Relic",
+      "width": 55.0,
+      "height": 26.0
+    },
+    {
+      "id": "Belltown_Room_Spare",
+      "width": 55.0,
+      "height": 26.0
+    },
+    {
+      "id": "Belltown_Room_doctor",
+      "width": 55.0,
+      "height": 26.0
+    },
+    {
+      "id": "Belltown_Room_pinsmith",
+      "width": 55.0,
+      "height": 26.0
+    },
+    {
+      "id": "Belltown_Room_shellwood",
+      "width": 55.0,
+      "height": 26.0
+    },
+    {
+      "id": "Belltown_Shrine",
+      "width": 95.0,
+      "height": 38.0
+    },
+    {
+      "id": "Belltown_basement",
+      "width": 95.0,
+      "height": 135.0
+    },
+    {
+      "id": "Belltown_basement_03",
+      "width": 150.0,
+      "height": 150.0
+    },
+    {
+      "id": "Bellway_01",
+      "width": 100.0,
+      "height": 45.0
+    },
+    {
+      "id": "Bellway_01_boss",
+      "width": 100.0,
+      "height": 45.0
+    },
+    {
+      "id": "Bellway_02",
+      "width": 120.0,
+      "height": 50.0
+    },
+    {
+      "id": "Bellway_02_boss",
+      "width": 120.0,
+      "height": 50.0
+    },
+    {
+      "id": "Bellway_03",
+      "width": 150.0,
+      "height": 60.0
+    },
+    {
+      "id": "Bellway_03_boss",
+      "width": 150.0,
+      "height": 60.0
+    },
+    {
+      "id": "Bellway_04",
+      "width": 95.0,
+      "height": 30.0
+    },
+    {
+      "id": "Bellway_04_boss",
+      "width": 95.0,
+      "height": 30.0
+    },
+    {
+      "id": "Bellway_08",
+      "width": 150.0,
+      "height": 33.0
+    },
+    {
+      "id": "Bellway_Aqueduct",
+      "width": 96.0,
+      "height": 78.0
+    },
+    {
+      "id": "Bellway_Centipede_Arena",
+      "width": 191.0,
+      "height": 43.0
+    },
+    {
+      "id": "Bellway_Centipede_additive",
+      "width": 191.0,
+      "height": 43.0
+    },
+    {
+      "id": "Bellway_City",
+      "width": 112.0,
+      "height": 36.0
+    },
+    {
+      "id": "Bellway_Peak",
+      "width": 29.0,
+      "height": 55.0
+    },
+    {
+      "id": "Bellway_Peak_02",
+      "width": 101.0,
+      "height": 37.0
+    },
+    {
+      "id": "Bellway_Shadow",
+      "width": 75.0,
+      "height": 41.0
+    },
+    {
+      "id": "Bone_01",
+      "width": 130.0,
+      "height": 91.0
+    },
+    {
+      "id": "Bone_01b",
+      "width": 38.0,
+      "height": 91.0
+    },
+    {
+      "id": "Bone_01c",
+      "width": 198.0,
+      "height": 91.0
+    },
+    {
+      "id": "Bone_02",
+      "width": 155.0,
+      "height": 46.0
+    },
+    {
+      "id": "Bone_03",
+      "width": 60.0,
+      "height": 138.0
+    },
+    {
+      "id": "Bone_04",
+      "width": 233.0,
+      "height": 31.0
+    },
+    {
+      "id": "Bone_05",
+      "width": 201.0,
+      "height": 22.0
+    },
+    {
+      "id": "Bone_05_bellway",
+      "width": 201.0,
+      "height": 22.0
+    },
+    {
+      "id": "Bone_05_boss",
+      "width": 201.0,
+      "height": 22.0
+    },
+    {
+      "id": "Bone_05b",
+      "width": 80.0,
+      "height": 30.0
+    },
+    {
+      "id": "Bone_06",
+      "width": 112.0,
+      "height": 50.0
+    },
+    {
+      "id": "Bone_07",
+      "width": 92.0,
+      "height": 74.0
+    },
+    {
+      "id": "Bone_08",
+      "width": 40.0,
+      "height": 95.0
+    },
+    {
+      "id": "Bone_09",
+      "width": 164.0,
+      "height": 45.0
+    },
+    {
+      "id": "Bone_10",
+      "width": 115.0,
+      "height": 69.0
+    },
+    {
+      "id": "Bone_11",
+      "width": 120.0,
+      "height": 31.0
+    },
+    {
+      "id": "Bone_11b",
+      "width": 52.0,
+      "height": 18.0
+    },
+    {
+      "id": "Bone_12",
+      "width": 58.0,
+      "height": 43.0
+    },
+    {
+      "id": "Bone_14",
+      "width": 135.0,
+      "height": 38.0
+    },
+    {
+      "id": "Bone_15",
+      "width": 113.0,
+      "height": 29.0
+    },
+    {
+      "id": "Bone_16",
+      "width": 135.0,
+      "height": 75.0
+    },
+    {
+      "id": "Bone_17",
+      "width": 35.0,
+      "height": 25.0
+    },
+    {
+      "id": "Bone_18",
+      "width": 49.0,
+      "height": 33.0
+    },
+    {
+      "id": "Bone_19",
+      "width": 146.0,
+      "height": 27.0
+    },
+    {
+      "id": "Bone_East_01",
+      "width": 47.0,
+      "height": 83.0
+    },
+    {
+      "id": "Bone_East_02",
+      "width": 162.0,
+      "height": 35.0
+    },
+    {
+      "id": "Bone_East_02b",
+      "width": 330.0,
+      "height": 35.0
+    },
+    {
+      "id": "Bone_East_03",
+      "width": 224.0,
+      "height": 42.0
+    },
+    {
+      "id": "Bone_East_04",
+      "width": 83.0,
+      "height": 100.0
+    },
+    {
+      "id": "Bone_East_04b",
+      "width": 44.0,
+      "height": 100.0
+    },
+    {
+      "id": "Bone_East_04c",
+      "width": 68.0,
+      "height": 17.0
+    },
+    {
+      "id": "Bone_East_05",
+      "width": 190.0,
+      "height": 47.0
+    },
+    {
+      "id": "Bone_East_07",
+      "width": 40.0,
+      "height": 190.0
+    },
+    {
+      "id": "Bone_East_08",
+      "width": 150.0,
+      "height": 50.0
+    },
+    {
+      "id": "Bone_East_08_boss_beastfly",
+      "width": 170.0,
+      "height": 26.0
+    },
+    {
+      "id": "Bone_East_08_boss_golem",
+      "width": 170.0,
+      "height": 26.0
+    },
+    {
+      "id": "Bone_East_08_boss_golem_rest",
+      "width": 170.0,
+      "height": 26.0
+    },
+    {
+      "id": "Bone_East_09",
+      "width": 100.0,
+      "height": 97.0
+    },
+    {
+      "id": "Bone_East_09b",
+      "width": 100.0,
+      "height": 200.0
+    },
+    {
+      "id": "Bone_East_10",
+      "width": 132.0,
+      "height": 38.0
+    },
+    {
+      "id": "Bone_East_10_Church",
+      "width": 200.0,
+      "height": 30.0
+    },
+    {
+      "id": "Bone_East_10_Room",
+      "width": 155.0,
+      "height": 50.0
+    },
+    {
+      "id": "Bone_East_11",
+      "width": 40.0,
+      "height": 278.0
+    },
+    {
+      "id": "Bone_East_12",
+      "width": 180.0,
+      "height": 32.0
+    },
+    {
+      "id": "Bone_East_13",
+      "width": 128.0,
+      "height": 35.0
+    },
+    {
+      "id": "Bone_East_14",
+      "width": 140.0,
+      "height": 80.0
+    },
+    {
+      "id": "Bone_East_14b",
+      "width": 309.0,
+      "height": 75.0
+    },
+    {
+      "id": "Bone_East_15",
+      "width": 173.0,
+      "height": 110.0
+    },
+    {
+      "id": "Bone_East_16",
+      "width": 57.0,
+      "height": 30.0
+    },
+    {
+      "id": "Bone_East_17",
+      "width": 115.0,
+      "height": 107.0
+    },
+    {
+      "id": "Bone_East_17b",
+      "width": 115.0,
+      "height": 64.0
+    },
+    {
+      "id": "Bone_East_18",
+      "width": 178.0,
+      "height": 62.0
+    },
+    {
+      "id": "Bone_East_18b",
+      "width": 327.0,
+      "height": 108.0
+    },
+    {
+      "id": "Bone_East_18c",
+      "width": 80.0,
+      "height": 25.0
+    },
+    {
+      "id": "Bone_East_20",
+      "width": 150.0,
+      "height": 33.0
+    },
+    {
+      "id": "Bone_East_21",
+      "width": 40.0,
+      "height": 20.0
+    },
+    {
+      "id": "Bone_East_22",
+      "width": 59.0,
+      "height": 35.0
+    },
+    {
+      "id": "Bone_East_24",
+      "width": 263.0,
+      "height": 76.0
+    },
+    {
+      "id": "Bone_East_25",
+      "width": 157.0,
+      "height": 27.0
+    },
+    {
+      "id": "Bone_East_26",
+      "width": 205.0,
+      "height": 48.0
+    },
+    {
+      "id": "Bone_East_27",
+      "width": 50.0,
+      "height": 63.0
+    },
+    {
+      "id": "Bone_East_LavaChallenge",
+      "width": 29.0,
+      "height": 289.0
+    },
+    {
+      "id": "Bone_East_Umbrella",
+      "width": 55.0,
+      "height": 26.0
+    },
+    {
+      "id": "Bone_East_Weavehome",
+      "width": 205.0,
+      "height": 120.0
+    },
+    {
+      "id": "Bone_Steel_Servant",
+      "width": 130.0,
+      "height": 40.0
+    },
+    {
+      "id": "Bonegrave",
+      "width": 315.0,
+      "height": 82.0
+    },
+    {
+      "id": "Bonetown",
+      "width": 315.0,
+      "height": 90.0
+    },
+    {
+      "id": "Bonetown_boss",
+      "width": 240.0,
+      "height": 36.0
+    },
+    {
+      "id": "Chapel_Wanderer",
+      "width": 87.0,
+      "height": 140.0
+    },
+    {
+      "id": "City_Lace_cutscene",
+      "width": 236.0,
+      "height": 51.0
+    },
+    {
+      "id": "Clover_01",
+      "width": 175.0,
+      "height": 22.0
+    },
+    {
+      "id": "Clover_01b",
+      "width": 175.0,
+      "height": 21.0
+    },
+    {
+      "id": "Clover_02c",
+      "width": 209.0,
+      "height": 75.0
+    },
+    {
+      "id": "Clover_03",
+      "width": 30.0,
+      "height": 176.0
+    },
+    {
+      "id": "Clover_04b",
+      "width": 200.0,
+      "height": 95.0
+    },
+    {
+      "id": "Clover_05c",
+      "width": 31.0,
+      "height": 134.0
+    },
+    {
+      "id": "Clover_06",
+      "width": 270.0,
+      "height": 30.0
+    },
+    {
+      "id": "Clover_10",
+      "width": 136.0,
+      "height": 54.0
+    },
+    {
+      "id": "Clover_10_web",
+      "width": 60.0,
+      "height": 54.0
+    },
+    {
+      "id": "Clover_11",
+      "width": 75.0,
+      "height": 30.0
+    },
+    {
+      "id": "Clover_16",
+      "width": 140.0,
+      "height": 100.0
+    },
+    {
+      "id": "Clover_18",
+      "width": 195.0,
+      "height": 80.0
+    },
+    {
+      "id": "Clover_19",
+      "width": 100.0,
+      "height": 30.0
+    },
+    {
+      "id": "Clover_20",
+      "width": 150.0,
+      "height": 47.0
+    },
+    {
+      "id": "Clover_21",
+      "width": 170.0,
+      "height": 26.0
+    },
+    {
+      "id": "Cog_04",
+      "width": 72.0,
+      "height": 150.0
+    },
+    {
+      "id": "Cog_05",
+      "width": 125.0,
+      "height": 50.0
+    },
+    {
+      "id": "Cog_06",
+      "width": 90.0,
+      "height": 42.0
+    },
+    {
+      "id": "Cog_07",
+      "width": 90.0,
+      "height": 87.0
+    },
+    {
+      "id": "Cog_08",
+      "width": 72.0,
+      "height": 160.0
+    },
+    {
+      "id": "Cog_09",
+      "width": 72.0,
+      "height": 117.0
+    },
+    {
+      "id": "Cog_09_Destroyed",
+      "width": 72.0,
+      "height": 117.0
+    },
+    {
+      "id": "Cog_10",
+      "width": 71.0,
+      "height": 60.0
+    },
+    {
+      "id": "Cog_10_Destroyed",
+      "width": 29.0,
+      "height": 187.0
+    },
+    {
+      "id": "Cog_Bench",
+      "width": 45.0,
+      "height": 40.0
+    },
+    {
+      "id": "Cog_Dancers",
+      "width": 80.0,
+      "height": 45.0
+    },
+    {
+      "id": "Cog_Dancers_boss",
+      "width": 80.0,
+      "height": 45.0
+    },
+    {
+      "id": "Cog_Pass",
+      "width": 40.0,
+      "height": 68.0
+    },
+    {
+      "id": "Coral_02",
+      "width": 245.0,
+      "height": 80.0
+    },
+    {
+      "id": "Coral_03",
+      "width": 60.0,
+      "height": 215.0
+    },
+    {
+      "id": "Coral_10",
+      "width": 120.0,
+      "height": 35.0
+    },
+    {
+      "id": "Coral_11",
+      "width": 180.0,
+      "height": 31.0
+    },
+    {
+      "id": "Coral_11b",
+      "width": 100.0,
+      "height": 27.0
+    },
+    {
+      "id": "Coral_12",
+      "width": 94.0,
+      "height": 78.0
+    },
+    {
+      "id": "Coral_19",
+      "width": 427.0,
+      "height": 55.0
+    },
+    {
+      "id": "Coral_19b",
+      "width": 118.0,
+      "height": 117.0
+    },
+    {
+      "id": "Coral_23",
+      "width": 316.0,
+      "height": 102.0
+    },
+    {
+      "id": "Coral_24",
+      "width": 183.0,
+      "height": 55.0
+    },
+    {
+      "id": "Coral_25",
+      "width": 149.0,
+      "height": 98.0
+    },
+    {
+      "id": "Coral_26",
+      "width": 30.0,
+      "height": 141.0
+    },
+    {
+      "id": "Coral_27",
+      "width": 202.0,
+      "height": 46.0
+    },
+    {
+      "id": "Coral_28",
+      "width": 130.0,
+      "height": 56.0
+    },
+    {
+      "id": "Coral_29",
+      "width": 302.0,
+      "height": 92.0
+    },
+    {
+      "id": "Coral_32",
+      "width": 170.0,
+      "height": 115.0
+    },
+    {
+      "id": "Coral_33",
+      "width": 58.0,
+      "height": 74.0
+    },
+    {
+      "id": "Coral_34",
+      "width": 222.0,
+      "height": 83.0
+    },
+    {
+      "id": "Coral_35",
+      "width": 29.0,
+      "height": 153.0
+    },
+    {
+      "id": "Coral_35b",
+      "width": 29.0,
+      "height": 168.0
+    },
+    {
+      "id": "Coral_36",
+      "width": 70.0,
+      "height": 58.0
+    },
+    {
+      "id": "Coral_37",
+      "width": 80.0,
+      "height": 21.0
+    },
+    {
+      "id": "Coral_38",
+      "width": 131.0,
+      "height": 95.0
+    },
+    {
+      "id": "Coral_39",
+      "width": 192.0,
+      "height": 43.0
+    },
+    {
+      "id": "Coral_40",
+      "width": 60.0,
+      "height": 24.0
+    },
+    {
+      "id": "Coral_41",
+      "width": 153.0,
+      "height": 68.0
+    },
+    {
+      "id": "Coral_42",
+      "width": 62.0,
+      "height": 32.0
+    },
+    {
+      "id": "Coral_43",
+      "width": 110.0,
+      "height": 22.0
+    },
+    {
+      "id": "Coral_44",
+      "width": 183.0,
+      "height": 55.0
+    },
+    {
+      "id": "Coral_Judge_Arena",
+      "width": 62.0,
+      "height": 42.0
+    },
+    {
+      "id": "Coral_Tower_01",
+      "width": 138.0,
+      "height": 22.0
+    },
+    {
+      "id": "Cradle_01",
+      "width": 80.0,
+      "height": 68.0
+    },
+    {
+      "id": "Cradle_01_Destroyed",
+      "width": 80.0,
+      "height": 89.0
+    },
+    {
+      "id": "Cradle_02",
+      "width": 81.0,
+      "height": 110.0
+    },
+    {
+      "id": "Cradle_02b",
+      "width": 48.0,
+      "height": 47.0
+    },
+    {
+      "id": "Cradle_03",
+      "width": 80.0,
+      "height": 160.0
+    },
+    {
+      "id": "Cradle_03_Destroyed",
+      "width": 80.0,
+      "height": 190.0
+    },
+    {
+      "id": "Cradle_Destroyed_Challenge_01",
+      "width": 45.0,
+      "height": 560.0
+    },
+    {
+      "id": "Cradle_Destroyed_Challenge_02",
+      "width": 80.0,
+      "height": 120.0
+    },
+    {
+      "id": "Cradle_Destroyed_Challenge_Bench",
+      "width": 55.0,
+      "height": 28.0
+    },
+    {
+      "id": "Crawl_01",
+      "width": 150.0,
+      "height": 130.0
+    },
+    {
+      "id": "Crawl_02",
+      "width": 30.0,
+      "height": 150.0
+    },
+    {
+      "id": "Crawl_03",
+      "width": 180.0,
+      "height": 77.0
+    },
+    {
+      "id": "Crawl_03b",
+      "width": 135.0,
+      "height": 21.0
+    },
+    {
+      "id": "Crawl_04",
+      "width": 165.0,
+      "height": 20.0
+    },
+    {
+      "id": "Crawl_05",
+      "width": 225.0,
+      "height": 35.0
+    },
+    {
+      "id": "Crawl_06",
+      "width": 85.0,
+      "height": 35.0
+    },
+    {
+      "id": "Crawl_07",
+      "width": 86.0,
+      "height": 58.0
+    },
+    {
+      "id": "Crawl_08",
+      "width": 105.0,
+      "height": 22.0
+    },
+    {
+      "id": "Crawl_09",
+      "width": 150.0,
+      "height": 58.0
+    },
+    {
+      "id": "Crawl_10",
+      "width": 53.0,
+      "height": 30.0
+    },
+    {
+      "id": "Dock_01",
+      "width": 35.0,
+      "height": 84.0
+    },
+    {
+      "id": "Dock_02",
+      "width": 125.0,
+      "height": 101.0
+    },
+    {
+      "id": "Dock_02b",
+      "width": 94.0,
+      "height": 120.0
+    },
+    {
+      "id": "Dock_03",
+      "width": 168.0,
+      "height": 120.0
+    },
+    {
+      "id": "Dock_03b",
+      "width": 168.0,
+      "height": 120.0
+    },
+    {
+      "id": "Dock_03c",
+      "width": 163.0,
+      "height": 80.0
+    },
+    {
+      "id": "Dock_03d",
+      "width": 110.0,
+      "height": 78.0
+    },
+    {
+      "id": "Dock_04",
+      "width": 30.0,
+      "height": 105.0
+    },
+    {
+      "id": "Dock_05",
+      "width": 30.0,
+      "height": 18.0
+    },
+    {
+      "id": "Dock_06_Church",
+      "width": 75.0,
+      "height": 35.0
+    },
+    {
+      "id": "Dock_08",
+      "width": 110.0,
+      "height": 35.0
+    },
+    {
+      "id": "Dock_09",
+      "width": 77.0,
+      "height": 35.0
+    },
+    {
+      "id": "Dock_10",
+      "width": 35.0,
+      "height": 60.0
+    },
+    {
+      "id": "Dock_11",
+      "width": 148.0,
+      "height": 77.0
+    },
+    {
+      "id": "Dock_12",
+      "width": 48.0,
+      "height": 67.0
+    },
+    {
+      "id": "Dock_13",
+      "width": 35.0,
+      "height": 76.0
+    },
+    {
+      "id": "Dock_14",
+      "width": 29.0,
+      "height": 17.0
+    },
+    {
+      "id": "Dock_15",
+      "width": 29.0,
+      "height": 77.0
+    },
+    {
+      "id": "Dock_16",
+      "width": 75.0,
+      "height": 39.0
+    },
+    {
+      "id": "Dust_01",
+      "width": 155.0,
+      "height": 27.0
+    },
+    {
+      "id": "Dust_02",
+      "width": 40.0,
+      "height": 130.0
+    },
+    {
+      "id": "Dust_03",
+      "width": 145.0,
+      "height": 40.0
+    },
+    {
+      "id": "Dust_04",
+      "width": 110.0,
+      "height": 90.0
+    },
+    {
+      "id": "Dust_05",
+      "width": 352.0,
+      "height": 31.0
+    },
+    {
+      "id": "Dust_06",
+      "width": 30.0,
+      "height": 190.0
+    },
+    {
+      "id": "Dust_09",
+      "width": 180.0,
+      "height": 52.0
+    },
+    {
+      "id": "Dust_10",
+      "width": 160.0,
+      "height": 80.0
+    },
+    {
+      "id": "Dust_11",
+      "width": 140.0,
+      "height": 40.0
+    },
+    {
+      "id": "Dust_12",
+      "width": 44.0,
+      "height": 16.0
+    },
+    {
+      "id": "Dust_Barb",
+      "width": 45.0,
+      "height": 32.0
+    },
+    {
+      "id": "Dust_Chef",
+      "width": 60.0,
+      "height": 74.0
+    },
+    {
+      "id": "Dust_Maze_01",
+      "width": 170.0,
+      "height": 30.0
+    },
+    {
+      "id": "Dust_Maze_02",
+      "width": 86.0,
+      "height": 67.0
+    },
+    {
+      "id": "Dust_Maze_03",
+      "width": 43.0,
+      "height": 150.0
+    },
+    {
+      "id": "Dust_Maze_04",
+      "width": 147.0,
+      "height": 57.0
+    },
+    {
+      "id": "Dust_Maze_05",
+      "width": 131.0,
+      "height": 79.0
+    },
+    {
+      "id": "Dust_Maze_06",
+      "width": 131.0,
+      "height": 42.0
+    },
+    {
+      "id": "Dust_Maze_07",
+      "width": 45.0,
+      "height": 70.0
+    },
+    {
+      "id": "Dust_Maze_08",
+      "width": 90.0,
+      "height": 90.0
+    },
+    {
+      "id": "Dust_Maze_08_completed",
+      "width": 90.0,
+      "height": 80.0
+    },
+    {
+      "id": "Dust_Maze_09_entrance",
+      "width": 70.0,
+      "height": 28.0
+    },
+    {
+      "id": "Dust_Maze_Last_Hall",
+      "width": 75.0,
+      "height": 18.0
+    },
+    {
+      "id": "Dust_Maze_crossing",
+      "width": 100.0,
+      "height": 24.0
+    },
+    {
+      "id": "Dust_Shack",
+      "width": 38.0,
+      "height": 30.0
+    },
+    {
+      "id": "Greymoor_01",
+      "width": 130.0,
+      "height": 52.0
+    },
+    {
+      "id": "Greymoor_02",
+      "width": 90.0,
+      "height": 150.0
+    },
+    {
+      "id": "Greymoor_03",
+      "width": 120.0,
+      "height": 140.0
+    },
+    {
+      "id": "Greymoor_04",
+      "width": 40.0,
+      "height": 170.0
+    },
+    {
+      "id": "Greymoor_05",
+      "width": 110.0,
+      "height": 75.0
+    },
+    {
+      "id": "Greymoor_05_boss",
+      "width": 110.0,
+      "height": 75.0
+    },
+    {
+      "id": "Greymoor_06",
+      "width": 40.0,
+      "height": 207.0
+    },
+    {
+      "id": "Greymoor_07",
+      "width": 75.0,
+      "height": 100.0
+    },
+    {
+      "id": "Greymoor_08",
+      "width": 161.0,
+      "height": 38.0
+    },
+    {
+      "id": "Greymoor_08_boss",
+      "width": 161.0,
+      "height": 38.0
+    },
+    {
+      "id": "Greymoor_08_caravan",
+      "width": 161.0,
+      "height": 38.0
+    },
+    {
+      "id": "Greymoor_08_mapper",
+      "width": 161.0,
+      "height": 38.0
+    },
+    {
+      "id": "Greymoor_10",
+      "width": 110.0,
+      "height": 25.0
+    },
+    {
+      "id": "Greymoor_11",
+      "width": 110.0,
+      "height": 70.0
+    },
+    {
+      "id": "Greymoor_12",
+      "width": 180.0,
+      "height": 35.0
+    },
+    {
+      "id": "Greymoor_13",
+      "width": 180.0,
+      "height": 23.0
+    },
+    {
+      "id": "Greymoor_15",
+      "width": 78.0,
+      "height": 84.0
+    },
+    {
+      "id": "Greymoor_15b",
+      "width": 220.0,
+      "height": 141.0
+    },
+    {
+      "id": "Greymoor_16",
+      "width": 171.0,
+      "height": 60.0
+    },
+    {
+      "id": "Greymoor_17",
+      "width": 57.0,
+      "height": 65.0
+    },
+    {
+      "id": "Greymoor_20b",
+      "width": 50.0,
+      "height": 20.0
+    },
+    {
+      "id": "Greymoor_20c",
+      "width": 52.0,
+      "height": 86.0
+    },
+    {
+      "id": "Greymoor_21",
+      "width": 80.0,
+      "height": 25.0
+    },
+    {
+      "id": "Greymoor_22",
+      "width": 110.0,
+      "height": 50.0
+    },
+    {
+      "id": "Greymoor_24",
+      "width": 84.0,
+      "height": 26.0
+    },
+    {
+      "id": "Halfway_01",
+      "width": 56.0,
+      "height": 32.0
+    },
+    {
+      "id": "Hang_01",
+      "width": 50.0,
+      "height": 100.0
+    },
+    {
+      "id": "Hang_02",
+      "width": 114.0,
+      "height": 48.0
+    },
+    {
+      "id": "Hang_03",
+      "width": 30.0,
+      "height": 98.0
+    },
+    {
+      "id": "Hang_03_top",
+      "width": 30.0,
+      "height": 170.0
+    },
+    {
+      "id": "Hang_04",
+      "width": 71.0,
+      "height": 26.0
+    },
+    {
+      "id": "Hang_04_boss",
+      "width": 183.0,
+      "height": 55.0
+    },
+    {
+      "id": "Hang_06",
+      "width": 86.0,
+      "height": 30.0
+    },
+    {
+      "id": "Hang_06_bank",
+      "width": 129.0,
+      "height": 60.0
+    },
+    {
+      "id": "Hang_06b",
+      "width": 62.0,
+      "height": 22.0
+    },
+    {
+      "id": "Hang_07",
+      "width": 148.0,
+      "height": 28.0
+    },
+    {
+      "id": "Hang_08",
+      "width": 30.0,
+      "height": 230.0
+    },
+    {
+      "id": "Hang_09",
+      "width": 114.0,
+      "height": 48.0
+    },
+    {
+      "id": "Hang_10",
+      "width": 92.0,
+      "height": 48.0
+    },
+    {
+      "id": "Hang_12",
+      "width": 64.0,
+      "height": 19.0
+    },
+    {
+      "id": "Hang_13",
+      "width": 92.0,
+      "height": 60.0
+    },
+    {
+      "id": "Hang_14",
+      "width": 105.0,
+      "height": 35.0
+    },
+    {
+      "id": "Hang_15",
+      "width": 93.0,
+      "height": 48.0
+    },
+    {
+      "id": "Hang_16",
+      "width": 104.0,
+      "height": 30.0
+    },
+    {
+      "id": "Hang_17b",
+      "width": 55.0,
+      "height": 21.0
+    },
+    {
+      "id": "Library_01",
+      "width": 60.0,
+      "height": 112.0
+    },
+    {
+      "id": "Library_02",
+      "width": 120.0,
+      "height": 64.0
+    },
+    {
+      "id": "Library_03",
+      "width": 117.0,
+      "height": 64.0
+    },
+    {
+      "id": "Library_04",
+      "width": 67.0,
+      "height": 220.0
+    },
+    {
+      "id": "Library_05",
+      "width": 49.0,
+      "height": 79.0
+    },
+    {
+      "id": "Library_06",
+      "width": 66.0,
+      "height": 78.0
+    },
+    {
+      "id": "Library_07",
+      "width": 79.0,
+      "height": 172.0
+    },
+    {
+      "id": "Library_08",
+      "width": 115.0,
+      "height": 40.0
+    },
+    {
+      "id": "Library_09",
+      "width": 160.0,
+      "height": 106.0
+    },
+    {
+      "id": "Library_10",
+      "width": 150.0,
+      "height": 30.0
+    },
+    {
+      "id": "Library_11",
+      "width": 45.0,
+      "height": 274.0
+    },
+    {
+      "id": "Library_11b",
+      "width": 115.0,
+      "height": 158.0
+    },
+    {
+      "id": "Library_12",
+      "width": 136.0,
+      "height": 116.0
+    },
+    {
+      "id": "Library_12b",
+      "width": 202.0,
+      "height": 100.0
+    },
+    {
+      "id": "Library_13",
+      "width": 124.0,
+      "height": 56.0
+    },
+    {
+      "id": "Library_13b",
+      "width": 73.0,
+      "height": 25.0
+    },
+    {
+      "id": "Library_14",
+      "width": 65.0,
+      "height": 30.0
+    },
+    {
+      "id": "Library_15",
+      "width": 90.0,
+      "height": 25.0
+    },
+    {
+      "id": "Library_16",
+      "width": 67.0,
+      "height": 20.0
+    },
+    {
+      "id": "Memory_Ant_Queen",
+      "width": 200.0,
+      "height": 47.0
+    },
+    {
+      "id": "Memory_Coral_Tower",
+      "width": 110.0,
+      "height": 566.0
+    },
+    {
+      "id": "Memory_First_Sinner",
+      "width": 205.0,
+      "height": 280.0
+    },
+    {
+      "id": "Memory_Needolin",
+      "width": 200.0,
+      "height": 210.0
+    },
+    {
+      "id": "Memory_Red",
+      "width": 950.0,
+      "height": 1024.0
+    },
+    {
+      "id": "Memory_Silk_Heart_BellBeast",
+      "width": 50.0,
+      "height": 130.0
+    },
+    {
+      "id": "Memory_Silk_Heart_LaceTower",
+      "width": 50.0,
+      "height": 130.0
+    },
+    {
+      "id": "Memory_Silk_Heart_WardBoss",
+      "width": 50.0,
+      "height": 130.0
+    },
+    {
+      "id": "Mosstown_01",
+      "width": 140.0,
+      "height": 30.0
+    },
+    {
+      "id": "Mosstown_02",
+      "width": 160.0,
+      "height": 65.0
+    },
+    {
+      "id": "Mosstown_02c",
+      "width": 55.0,
+      "height": 16.0
+    },
+    {
+      "id": "Mosstown_03",
+      "width": 34.0,
+      "height": 146.0
+    },
+    {
+      "id": "Organ_01",
+      "width": 160.0,
+      "height": 229.0
+    },
+    {
+      "id": "Peak_01",
+      "width": 100.0,
+      "height": 300.0
+    },
+    {
+      "id": "Peak_02",
+      "width": 100.0,
+      "height": 212.0
+    },
+    {
+      "id": "Peak_04",
+      "width": 352.0,
+      "height": 41.0
+    },
+    {
+      "id": "Peak_04c",
+      "width": 105.0,
+      "height": 48.0
+    },
+    {
+      "id": "Peak_04d",
+      "width": 115.0,
+      "height": 22.0
+    },
+    {
+      "id": "Peak_05",
+      "width": 232.0,
+      "height": 179.0
+    },
+    {
+      "id": "Peak_05c",
+      "width": 268.0,
+      "height": 125.0
+    },
+    {
+      "id": "Peak_05d",
+      "width": 366.0,
+      "height": 262.0
+    },
+    {
+      "id": "Peak_05e",
+      "width": 115.0,
+      "height": 64.0
+    },
+    {
+      "id": "Peak_06",
+      "width": 51.0,
+      "height": 233.0
+    },
+    {
+      "id": "Peak_06b",
+      "width": 46.0,
+      "height": 55.0
+    },
+    {
+      "id": "Peak_07",
+      "width": 115.0,
+      "height": 150.0
+    },
+    {
+      "id": "Peak_08",
+      "width": 343.0,
+      "height": 186.0
+    },
+    {
+      "id": "Peak_08b",
+      "width": 336.0,
+      "height": 138.0
+    },
+    {
+      "id": "Peak_10",
+      "width": 80.0,
+      "height": 50.0
+    },
+    {
+      "id": "Peak_12",
+      "width": 50.0,
+      "height": 22.0
+    },
+    {
+      "id": "Peak_Mask_Maker",
+      "width": 33.0,
+      "height": 30.0
+    },
+    {
+      "id": "Pre_Menu_Loader",
+      "width": 170.0,
+      "height": 26.0
+    },
+    {
+      "id": "Room_Caravan_Interior",
+      "width": 33.0,
+      "height": 30.0
+    },
+    {
+      "id": "Room_Caravan_Spa",
+      "width": 33.0,
+      "height": 30.0
+    },
+    {
+      "id": "Room_CrowCourt",
+      "width": 70.0,
+      "height": 80.0
+    },
+    {
+      "id": "Room_CrowCourt_02",
+      "width": 70.0,
+      "height": 92.0
+    },
+    {
+      "id": "Room_Diving_Bell",
+      "width": 50.0,
+      "height": 26.0
+    },
+    {
+      "id": "Room_Diving_Bell_Abyss",
+      "width": 50.0,
+      "height": 26.0
+    },
+    {
+      "id": "Room_Diving_Bell_Abyss_Fixed",
+      "width": 50.0,
+      "height": 26.0
+    },
+    {
+      "id": "Room_Forge",
+      "width": 140.0,
+      "height": 69.0
+    },
+    {
+      "id": "Room_Huntress",
+      "width": 35.0,
+      "height": 25.0
+    },
+    {
+      "id": "Room_Pinstress",
+      "width": 50.0,
+      "height": 26.0
+    },
+    {
+      "id": "Room_Witch",
+      "width": 33.0,
+      "height": 19.0
+    },
+    {
+      "id": "Shadow_01",
+      "width": 87.0,
+      "height": 177.0
+    },
+    {
+      "id": "Shadow_02",
+      "width": 70.0,
+      "height": 207.0
+    },
+    {
+      "id": "Shadow_03",
+      "width": 145.0,
+      "height": 43.0
+    },
+    {
+      "id": "Shadow_04",
+      "width": 78.0,
+      "height": 89.0
+    },
+    {
+      "id": "Shadow_04b",
+      "width": 185.0,
+      "height": 74.0
+    },
+    {
+      "id": "Shadow_05",
+      "width": 212.0,
+      "height": 55.0
+    },
+    {
+      "id": "Shadow_08",
+      "width": 100.0,
+      "height": 55.0
+    },
+    {
+      "id": "Shadow_09",
+      "width": 156.0,
+      "height": 136.0
+    },
+    {
+      "id": "Shadow_10",
+      "width": 210.0,
+      "height": 70.0
+    },
+    {
+      "id": "Shadow_11",
+      "width": 29.0,
+      "height": 112.0
+    },
+    {
+      "id": "Shadow_12",
+      "width": 210.0,
+      "height": 48.0
+    },
+    {
+      "id": "Shadow_13",
+      "width": 320.0,
+      "height": 74.0
+    },
+    {
+      "id": "Shadow_14",
+      "width": 29.0,
+      "height": 71.0
+    },
+    {
+      "id": "Shadow_15",
+      "width": 55.0,
+      "height": 66.0
+    },
+    {
+      "id": "Shadow_16",
+      "width": 122.0,
+      "height": 48.0
+    },
+    {
+      "id": "Shadow_18",
+      "width": 117.0,
+      "height": 45.0
+    },
+    {
+      "id": "Shadow_19",
+      "width": 80.0,
+      "height": 96.0
+    },
+    {
+      "id": "Shadow_20",
+      "width": 230.0,
+      "height": 65.0
+    },
+    {
+      "id": "Shadow_21",
+      "width": 110.0,
+      "height": 24.0
+    },
+    {
+      "id": "Shadow_22",
+      "width": 70.0,
+      "height": 95.0
+    },
+    {
+      "id": "Shadow_23",
+      "width": 52.0,
+      "height": 19.0
+    },
+    {
+      "id": "Shadow_24",
+      "width": 296.0,
+      "height": 34.0
+    },
+    {
+      "id": "Shadow_25",
+      "width": 29.0,
+      "height": 36.0
+    },
+    {
+      "id": "Shadow_26",
+      "width": 29.0,
+      "height": 113.0
+    },
+    {
+      "id": "Shadow_27",
+      "width": 205.0,
+      "height": 25.0
+    },
+    {
+      "id": "Shadow_28",
+      "width": 65.0,
+      "height": 34.0
+    },
+    {
+      "id": "Shadow_Bilehaven_Room",
+      "width": 40.0,
+      "height": 20.0
+    },
+    {
+      "id": "Shadow_Weavehome",
+      "width": 177.0,
+      "height": 68.0
+    },
+    {
+      "id": "Shellgrave",
+      "width": 138.0,
+      "height": 22.0
+    },
+    {
+      "id": "Shellwood_01",
+      "width": 132.0,
+      "height": 98.0
+    },
+    {
+      "id": "Shellwood_01b",
+      "width": 48.0,
+      "height": 109.0
+    },
+    {
+      "id": "Shellwood_02",
+      "width": 80.0,
+      "height": 102.0
+    },
+    {
+      "id": "Shellwood_03",
+      "width": 40.0,
+      "height": 135.0
+    },
+    {
+      "id": "Shellwood_04b",
+      "width": 230.0,
+      "height": 26.0
+    },
+    {
+      "id": "Shellwood_04c",
+      "width": 29.0,
+      "height": 80.0
+    },
+    {
+      "id": "Shellwood_08",
+      "width": 98.0,
+      "height": 19.0
+    },
+    {
+      "id": "Shellwood_08c",
+      "width": 42.0,
+      "height": 24.0
+    },
+    {
+      "id": "Shellwood_10",
+      "width": 79.0,
+      "height": 102.0
+    },
+    {
+      "id": "Shellwood_11",
+      "width": 102.0,
+      "height": 78.0
+    },
+    {
+      "id": "Shellwood_11b",
+      "width": 120.0,
+      "height": 170.0
+    },
+    {
+      "id": "Shellwood_11b_Memory",
+      "width": 120.0,
+      "height": 162.0
+    },
+    {
+      "id": "Shellwood_13",
+      "width": 141.0,
+      "height": 80.0
+    },
+    {
+      "id": "Shellwood_14",
+      "width": 135.0,
+      "height": 19.0
+    },
+    {
+      "id": "Shellwood_15",
+      "width": 135.0,
+      "height": 25.0
+    },
+    {
+      "id": "Shellwood_16",
+      "width": 85.0,
+      "height": 25.0
+    },
+    {
+      "id": "Shellwood_18",
+      "width": 140.0,
+      "height": 35.0
+    },
+    {
+      "id": "Shellwood_19",
+      "width": 127.0,
+      "height": 19.0
+    },
+    {
+      "id": "Shellwood_20",
+      "width": 95.0,
+      "height": 43.0
+    },
+    {
+      "id": "Shellwood_22",
+      "width": 182.0,
+      "height": 28.0
+    },
+    {
+      "id": "Shellwood_25",
+      "width": 290.0,
+      "height": 40.0
+    },
+    {
+      "id": "Shellwood_25b",
+      "width": 35.0,
+      "height": 20.0
+    },
+    {
+      "id": "Shellwood_26",
+      "width": 135.0,
+      "height": 130.0
+    },
+    {
+      "id": "Shellwood_Witch",
+      "width": 50.0,
+      "height": 30.0
+    },
+    {
+      "id": "Slab_01",
+      "width": 200.0,
+      "height": 38.0
+    },
+    {
+      "id": "Slab_02",
+      "width": 125.0,
+      "height": 31.0
+    },
+    {
+      "id": "Slab_03",
+      "width": 29.0,
+      "height": 285.0
+    },
+    {
+      "id": "Slab_04",
+      "width": 100.0,
+      "height": 37.0
+    },
+    {
+      "id": "Slab_05",
+      "width": 100.0,
+      "height": 36.0
+    },
+    {
+      "id": "Slab_06",
+      "width": 101.0,
+      "height": 35.0
+    },
+    {
+      "id": "Slab_07",
+      "width": 88.0,
+      "height": 40.0
+    },
+    {
+      "id": "Slab_08",
+      "width": 35.0,
+      "height": 40.0
+    },
+    {
+      "id": "Slab_10b",
+      "width": 60.0,
+      "height": 30.0
+    },
+    {
+      "id": "Slab_10c",
+      "width": 42.0,
+      "height": 65.0
+    },
+    {
+      "id": "Slab_12",
+      "width": 110.0,
+      "height": 40.0
+    },
+    {
+      "id": "Slab_13",
+      "width": 100.0,
+      "height": 25.0
+    },
+    {
+      "id": "Slab_14",
+      "width": 100.0,
+      "height": 29.0
+    },
+    {
+      "id": "Slab_15",
+      "width": 100.0,
+      "height": 25.0
+    },
+    {
+      "id": "Slab_16",
+      "width": 100.0,
+      "height": 80.0
+    },
+    {
+      "id": "Slab_16b",
+      "width": 80.0,
+      "height": 32.0
+    },
+    {
+      "id": "Slab_17",
+      "width": 81.0,
+      "height": 77.0
+    },
+    {
+      "id": "Slab_18",
+      "width": 100.0,
+      "height": 76.0
+    },
+    {
+      "id": "Slab_19b",
+      "width": 44.0,
+      "height": 36.0
+    },
+    {
+      "id": "Slab_20",
+      "width": 94.0,
+      "height": 24.0
+    },
+    {
+      "id": "Slab_21",
+      "width": 40.0,
+      "height": 163.0
+    },
+    {
+      "id": "Slab_22",
+      "width": 260.0,
+      "height": 50.0
+    },
+    {
+      "id": "Slab_23",
+      "width": 102.0,
+      "height": 22.0
+    },
+    {
+      "id": "Slab_Cell",
+      "width": 100.0,
+      "height": 28.0
+    },
+    {
+      "id": "Slab_Cell_Creature",
+      "width": 100.0,
+      "height": 28.0
+    },
+    {
+      "id": "Slab_Cell_Quiet",
+      "width": 53.0,
+      "height": 60.0
+    },
+    {
+      "id": "Song_01",
+      "width": 162.0,
+      "height": 150.0
+    },
+    {
+      "id": "Song_01b",
+      "width": 124.0,
+      "height": 19.0
+    },
+    {
+      "id": "Song_01c",
+      "width": 44.0,
+      "height": 35.0
+    },
+    {
+      "id": "Song_02",
+      "width": 188.0,
+      "height": 34.0
+    },
+    {
+      "id": "Song_03",
+      "width": 140.0,
+      "height": 40.0
+    },
+    {
+      "id": "Song_04",
+      "width": 143.0,
+      "height": 68.0
+    },
+    {
+      "id": "Song_05",
+      "width": 50.0,
+      "height": 118.0
+    },
+    {
+      "id": "Song_07",
+      "width": 80.0,
+      "height": 24.0
+    },
+    {
+      "id": "Song_08",
+      "width": 76.0,
+      "height": 17.0
+    },
+    {
+      "id": "Song_09",
+      "width": 50.0,
+      "height": 85.0
+    },
+    {
+      "id": "Song_09b",
+      "width": 165.0,
+      "height": 146.0
+    },
+    {
+      "id": "Song_10",
+      "width": 127.0,
+      "height": 70.0
+    },
+    {
+      "id": "Song_11",
+      "width": 60.0,
+      "height": 188.0
+    },
+    {
+      "id": "Song_12",
+      "width": 35.0,
+      "height": 113.0
+    },
+    {
+      "id": "Song_13",
+      "width": 85.0,
+      "height": 21.0
+    },
+    {
+      "id": "Song_14",
+      "width": 72.0,
+      "height": 21.0
+    },
+    {
+      "id": "Song_15",
+      "width": 85.0,
+      "height": 41.0
+    },
+    {
+      "id": "Song_17",
+      "width": 135.0,
+      "height": 115.0
+    },
+    {
+      "id": "Song_18",
+      "width": 110.0,
+      "height": 72.0
+    },
+    {
+      "id": "Song_19_entrance",
+      "width": 75.0,
+      "height": 109.0
+    },
+    {
+      "id": "Song_20",
+      "width": 50.0,
+      "height": 165.0
+    },
+    {
+      "id": "Song_20b",
+      "width": 50.0,
+      "height": 243.0
+    },
+    {
+      "id": "Song_24",
+      "width": 61.0,
+      "height": 55.0
+    },
+    {
+      "id": "Song_25",
+      "width": 252.0,
+      "height": 28.0
+    },
+    {
+      "id": "Song_26",
+      "width": 35.0,
+      "height": 30.0
+    },
+    {
+      "id": "Song_27",
+      "width": 215.0,
+      "height": 25.0
+    },
+    {
+      "id": "Song_28",
+      "width": 41.0,
+      "height": 21.0
+    },
+    {
+      "id": "Song_29",
+      "width": 41.0,
+      "height": 21.0
+    },
+    {
+      "id": "Song_Enclave",
+      "width": 120.0,
+      "height": 33.0
+    },
+    {
+      "id": "Song_Enclave_Tube",
+      "width": 52.0,
+      "height": 22.0
+    },
+    {
+      "id": "Song_Tower_01",
+      "width": 130.0,
+      "height": 140.0
+    },
+    {
+      "id": "Song_Tower_Destroyed",
+      "width": 130.0,
+      "height": 144.0
+    },
+    {
+      "id": "Sprintmaster_Cave",
+      "width": 236.0,
+      "height": 51.0
+    },
+    {
+      "id": "Tube_Hub",
+      "width": 135.0,
+      "height": 145.0
+    },
+    {
+      "id": "Tut_01",
+      "width": 120.0,
+      "height": 120.0
+    },
+    {
+      "id": "Tut_01b",
+      "width": 160.0,
+      "height": 99.0
+    },
+    {
+      "id": "Tut_02",
+      "width": 150.0,
+      "height": 59.0
+    },
+    {
+      "id": "Tut_03",
+      "width": 126.0,
+      "height": 35.0
+    },
+    {
+      "id": "Tut_04",
+      "width": 87.0,
+      "height": 36.0
+    },
+    {
+      "id": "Tut_05",
+      "width": 310.0,
+      "height": 147.0
+    },
+    {
+      "id": "Under_01",
+      "width": 54.0,
+      "height": 160.0
+    },
+    {
+      "id": "Under_01b",
+      "width": 48.0,
+      "height": 20.0
+    },
+    {
+      "id": "Under_02",
+      "width": 42.0,
+      "height": 230.0
+    },
+    {
+      "id": "Under_03",
+      "width": 60.0,
+      "height": 25.0
+    },
+    {
+      "id": "Under_03b",
+      "width": 95.0,
+      "height": 32.0
+    },
+    {
+      "id": "Under_03c",
+      "width": 29.0,
+      "height": 66.0
+    },
+    {
+      "id": "Under_03d",
+      "width": 65.0,
+      "height": 30.0
+    },
+    {
+      "id": "Under_04",
+      "width": 120.0,
+      "height": 32.0
+    },
+    {
+      "id": "Under_05",
+      "width": 29.0,
+      "height": 141.0
+    },
+    {
+      "id": "Under_06",
+      "width": 155.0,
+      "height": 24.0
+    },
+    {
+      "id": "Under_07",
+      "width": 85.0,
+      "height": 27.0
+    },
+    {
+      "id": "Under_07b",
+      "width": 105.0,
+      "height": 100.0
+    },
+    {
+      "id": "Under_07c",
+      "width": 85.0,
+      "height": 106.0
+    },
+    {
+      "id": "Under_08",
+      "width": 135.0,
+      "height": 58.0
+    },
+    {
+      "id": "Under_10",
+      "width": 80.0,
+      "height": 20.0
+    },
+    {
+      "id": "Under_11",
+      "width": 80.0,
+      "height": 19.0
+    },
+    {
+      "id": "Under_12",
+      "width": 40.0,
+      "height": 20.0
+    },
+    {
+      "id": "Under_13",
+      "width": 52.0,
+      "height": 130.0
+    },
+    {
+      "id": "Under_14",
+      "width": 115.0,
+      "height": 25.0
+    },
+    {
+      "id": "Under_16",
+      "width": 80.0,
+      "height": 60.0
+    },
+    {
+      "id": "Under_17",
+      "width": 164.0,
+      "height": 48.0
+    },
+    {
+      "id": "Under_18",
+      "width": 160.0,
+      "height": 50.0
+    },
+    {
+      "id": "Under_19",
+      "width": 170.0,
+      "height": 24.0
+    },
+    {
+      "id": "Under_19b",
+      "width": 135.0,
+      "height": 22.0
+    },
+    {
+      "id": "Under_19c",
+      "width": 30.0,
+      "height": 64.0
+    },
+    {
+      "id": "Under_20",
+      "width": 71.0,
+      "height": 28.0
+    },
+    {
+      "id": "Under_21",
+      "width": 87.0,
+      "height": 26.0
+    },
+    {
+      "id": "Under_22",
+      "width": 81.0,
+      "height": 20.0
+    },
+    {
+      "id": "Under_23",
+      "width": 160.0,
+      "height": 35.0
+    },
+    {
+      "id": "Under_27",
+      "width": 130.0,
+      "height": 90.0
+    },
+    {
+      "id": "Ward_01",
+      "width": 75.0,
+      "height": 111.0
+    },
+    {
+      "id": "Ward_02",
+      "width": 150.0,
+      "height": 90.0
+    },
+    {
+      "id": "Ward_02_boss",
+      "width": 130.0,
+      "height": 90.0
+    },
+    {
+      "id": "Ward_02b",
+      "width": 151.0,
+      "height": 31.0
+    },
+    {
+      "id": "Ward_03",
+      "width": 240.0,
+      "height": 52.0
+    },
+    {
+      "id": "Ward_04",
+      "width": 35.0,
+      "height": 28.0
+    },
+    {
+      "id": "Ward_05",
+      "width": 140.0,
+      "height": 23.0
+    },
+    {
+      "id": "Ward_06",
+      "width": 120.0,
+      "height": 60.0
+    },
+    {
+      "id": "Ward_07",
+      "width": 130.0,
+      "height": 20.0
+    },
+    {
+      "id": "Ward_09",
+      "width": 150.0,
+      "height": 18.0
+    },
+    {
+      "id": "Weave_02",
+      "width": 45.0,
+      "height": 217.0
+    },
+    {
+      "id": "Weave_03",
+      "width": 284.0,
+      "height": 35.0
+    },
+    {
+      "id": "Weave_04",
+      "width": 90.0,
+      "height": 127.0
+    },
+    {
+      "id": "Weave_05b",
+      "width": 221.0,
+      "height": 43.0
+    },
+    {
+      "id": "Weave_07",
+      "width": 60.0,
+      "height": 120.0
+    },
+    {
+      "id": "Weave_08",
+      "width": 77.0,
+      "height": 67.0
+    },
+    {
+      "id": "Weave_10",
+      "width": 100.0,
+      "height": 45.0
+    },
+    {
+      "id": "Weave_11",
+      "width": 130.0,
+      "height": 32.0
+    },
+    {
+      "id": "Weave_12",
+      "width": 55.0,
+      "height": 25.0
+    },
+    {
+      "id": "Weave_13",
+      "width": 60.0,
+      "height": 20.0
+    },
+    {
+      "id": "Weave_14",
+      "width": 76.0,
+      "height": 19.0
+    },
+    {
+      "id": "Wisp_02",
+      "width": 230.0,
+      "height": 46.0
+    },
+    {
+      "id": "Wisp_03",
+      "width": 179.0,
+      "height": 47.0
+    },
+    {
+      "id": "Wisp_04",
+      "width": 79.0,
+      "height": 30.0
+    },
+    {
+      "id": "Wisp_05",
+      "width": 57.0,
+      "height": 69.0
+    },
+    {
+      "id": "Wisp_06",
+      "width": 35.0,
+      "height": 19.0
+    },
+    {
+      "id": "Wisp_07",
+      "width": 290.0,
+      "height": 39.0
+    },
+    {
+      "id": "Wisp_08",
+      "width": 30.0,
+      "height": 125.0
+    },
+    {
+      "id": "Wisp_09",
+      "width": 100.0,
+      "height": 39.0
+    }
+  ],
+  "locations": [
+    {
+      "id": "Abyss_04|Ancient Egg Abyss Middle",
+      "sceneId": "Abyss_04",
+      "label": "Ancient Egg Abyss Middle",
+      "itemId": null,
+      "x": 98.2433548,
+      "y": 50.34
+    },
+    {
+      "id": "Abyss_08|Farsight",
+      "sceneId": "Abyss_08",
+      "label": "Farsight",
+      "itemId": null,
+      "x": 157.55,
+      "y": 90.38748
+    },
+    {
+      "id": "Abyss_08|ability_SuperJump",
+      "sceneId": "Abyss_08",
+      "label": "ability_SuperJump",
+      "itemId": null,
+      "x": 86.91002,
+      "y": 9.861683
+    },
+    {
+      "id": "Abyss_12|Abyss Map",
+      "sceneId": "Abyss_12",
+      "label": "Abyss Map",
+      "itemId": null,
+      "x": 13.9400005,
+      "y": 26.83
+    },
+    {
+      "id": "Aqueduct_01|Rosary_Set_Frayed",
+      "sceneId": "Aqueduct_01",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 256.19,
+      "y": 14.3014212
+    },
+    {
+      "id": "Aqueduct_06|Maggot Charm",
+      "sceneId": "Aqueduct_06",
+      "label": "Wreath of Purity",
+      "itemId": "item.tools.wreath-of-purity",
+      "x": 126.24,
+      "y": 8.177498
+    },
+    {
+      "id": "Aqueduct_07|Aqueduct Map",
+      "sceneId": "Aqueduct_07",
+      "label": "Aqueduct Map",
+      "itemId": null,
+      "x": 28.93,
+      "y": 28.98
+    },
+    {
+      "id": "Arborium_04|Mossberry",
+      "sceneId": "Arborium_04",
+      "label": "Mossberry",
+      "itemId": null,
+      "x": 71.2100143,
+      "y": 15.9252386
+    },
+    {
+      "id": "Arborium_05|Crest Socket Unlocker",
+      "sceneId": "Arborium_05",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 3.95,
+      "y": 7.27749872
+    },
+    {
+      "id": "Arborium_07|Materium",
+      "sceneId": "Arborium_07",
+      "label": "Materium",
+      "itemId": null,
+      "x": 103.38,
+      "y": 11.11
+    },
+    {
+      "id": "Arborium_11|Shard Pouch",
+      "sceneId": "Arborium_11",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 211.22,
+      "y": 10.2974987
+    },
+    {
+      "id": "Aspid_01|Seal Chit Aspid_01",
+      "sceneId": "Aspid_01",
+      "label": "Seal Chit Aspid_01",
+      "itemId": null,
+      "x": 63.31,
+      "y": 65.27748
+    },
+    {
+      "id": "Bellshrine_02|Bell_bellShrineGreymoor",
+      "sceneId": "Bellshrine_02",
+      "label": "Bell_bellShrineGreymoor",
+      "itemId": null,
+      "x": 20.5,
+      "y": 17.29
+    },
+    {
+      "id": "Bellshrine_03|Bell_bellShrineShellwood",
+      "sceneId": "Bellshrine_03",
+      "label": "Bell_bellShrineShellwood",
+      "itemId": null,
+      "x": 20.5,
+      "y": 17.29
+    },
+    {
+      "id": "Bellshrine_05|Bell_bellShrineWilds",
+      "sceneId": "Bellshrine_05",
+      "label": "Bell_bellShrineWilds",
+      "itemId": null,
+      "x": 20.5,
+      "y": 17.29
+    },
+    {
+      "id": "Bellshrine_Coral|Simple Key",
+      "sceneId": "Bellshrine_Coral",
+      "label": "Simple Key",
+      "itemId": null,
+      "x": 28.32,
+      "y": 16.54
+    },
+    {
+      "id": "Bellshrine|Bell_bellShrineBoneForest",
+      "sceneId": "Bellshrine",
+      "label": "Bell_bellShrineBoneForest",
+      "itemId": null,
+      "x": 20.5,
+      "y": 17.29
+    },
+    {
+      "id": "Belltown_08|Wisp Lantern",
+      "sceneId": "Belltown_08",
+      "label": "Wispfire Latern",
+      "itemId": "item.tools.wispfire-latern",
+      "x": 54.55,
+      "y": 11.31
+    },
+    {
+      "id": "Belltown_Room_shellwood|Harpoon",
+      "sceneId": "Belltown_Room_shellwood",
+      "label": "Longpin",
+      "itemId": "item.tools.longpin",
+      "x": 37.023,
+      "y": 7.07
+    },
+    {
+      "id": "Belltown_Shrine|Bell_bellShrineBellhart",
+      "sceneId": "Belltown_Shrine",
+      "label": "Bell_bellShrineBellhart",
+      "itemId": null,
+      "x": 54.09,
+      "y": 21.1
+    },
+    {
+      "id": "Belltown_Shrine|ability_Needolin",
+      "sceneId": "Belltown_Shrine",
+      "label": "ability_Needolin",
+      "itemId": null,
+      "x": 57.0097046,
+      "y": 52.0095825
+    },
+    {
+      "id": "Belltown|Crest Socket Unlocker",
+      "sceneId": "Belltown",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 59.1686859,
+      "y": 66.32154
+    },
+    {
+      "id": "Bellway_City|Crest Socket Unlocker",
+      "sceneId": "Bellway_City",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 67.57,
+      "y": 24.2774963
+    },
+    {
+      "id": "Bone_05b|Mossberry",
+      "sceneId": "Bone_05b",
+      "label": "Mossberry",
+      "itemId": null,
+      "x": 60.18,
+      "y": 25.08
+    },
+    {
+      "id": "Bone_10|Rosary_Set_Frayed",
+      "sceneId": "Bone_10",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 98.98495,
+      "y": 41.2774925
+    },
+    {
+      "id": "Bone_12|Straight Pin",
+      "sceneId": "Bone_12",
+      "label": "Straight Pin",
+      "itemId": "item.tools.straight-pin",
+      "x": 41.13,
+      "y": 27.81
+    },
+    {
+      "id": "Bone_17|Bone Necklace",
+      "sceneId": "Bone_17",
+      "label": "Shard Pendant",
+      "itemId": "item.tools.shard-pendant",
+      "x": 12.701,
+      "y": 6.477
+    },
+    {
+      "id": "Bone_East_04b|Rosary_Set_Frayed",
+      "sceneId": "Bone_East_04b",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 6.46195364,
+      "y": 87.27748
+    },
+    {
+      "id": "Bone_East_05|ability_Sprint",
+      "sceneId": "Bone_East_05",
+      "label": "ability_Sprint",
+      "itemId": null,
+      "x": 100.03,
+      "y": 13.27
+    },
+    {
+      "id": "Bone_East_14|Bone Record Bone_East_14",
+      "sceneId": "Bone_East_14",
+      "label": "Bone Record Bone_East_14",
+      "itemId": null,
+      "x": 42.2058868,
+      "y": 40.2774925
+    },
+    {
+      "id": "Bone_East_14|Rosary_Set_Small",
+      "sceneId": "Bone_East_14",
+      "label": "Rosary_Set_Small",
+      "itemId": null,
+      "x": 13.82,
+      "y": 7.27749872
+    },
+    {
+      "id": "Bone_East_25|Crest Socket Unlocker",
+      "sceneId": "Bone_East_25",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 151.952515,
+      "y": 6.27749872
+    },
+    {
+      "id": "Bone_East_Umbrella|Brolly",
+      "sceneId": "Bone_East_Umbrella",
+      "label": "Brolly",
+      "itemId": null,
+      "x": 27.63,
+      "y": 8.37
+    },
+    {
+      "id": "Bone_East_Weavehome|Sprintmaster",
+      "sceneId": "Bone_East_Weavehome",
+      "label": "Silkspeed Anklets",
+      "itemId": "item.tools.silkspeed-anklets",
+      "x": 124.243004,
+      "y": 90.5460052
+    },
+    {
+      "id": "Bone_East_Weavehome|Weaver Record Sprint_Challenge",
+      "sceneId": "Bone_East_Weavehome",
+      "label": "Weaver Record Sprint_Challenge",
+      "itemId": null,
+      "x": 51.32,
+      "y": 63.3246346
+    },
+    {
+      "id": "Bonegrave|Mossberry",
+      "sceneId": "Bonegrave",
+      "label": "Mossberry",
+      "itemId": null,
+      "x": 252.64,
+      "y": 42.33
+    },
+    {
+      "id": "Bonetown|Mossberry",
+      "sceneId": "Bonetown",
+      "label": "Mossberry",
+      "itemId": null,
+      "x": 282.34,
+      "y": 49.3
+    },
+    {
+      "id": "Bonetown|Weaver Totem Bonetown_upper_room",
+      "sceneId": "Bonetown",
+      "label": "Weaver Totem Bonetown_upper_room",
+      "itemId": null,
+      "x": 132.73,
+      "y": 62.52
+    },
+    {
+      "id": "Clover_20|Clover Map",
+      "sceneId": "Clover_20",
+      "label": "Clover Map",
+      "itemId": null,
+      "x": 133.55,
+      "y": 16.2774963
+    },
+    {
+      "id": "Cog_09|melody_Architect",
+      "sceneId": "Cog_09",
+      "label": "melody_Architect",
+      "itemId": null,
+      "x": 29.8558,
+      "y": 68.61611
+    },
+    {
+      "id": "Cog_10|Shard Pouch",
+      "sceneId": "Cog_10",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 6.78,
+      "y": 44.67
+    },
+    {
+      "id": "Coral_02|Crest Socket Unlocker",
+      "sceneId": "Coral_02",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 202.32,
+      "y": 43.56
+    },
+    {
+      "id": "Coral_03|Rosary_Set_Frayed",
+      "sceneId": "Coral_03",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 38.64,
+      "y": 5.27749872
+    },
+    {
+      "id": "Coral_23|Crest Socket Unlocker",
+      "sceneId": "Coral_23",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 90.7400055,
+      "y": 50.31117
+    },
+    {
+      "id": "Coral_33|Magnetite Dice",
+      "sceneId": "Coral_33",
+      "label": "Magnetite Dice",
+      "itemId": "item.tools.magnetite-dice",
+      "x": 20.2100067,
+      "y": 60.29
+    },
+    {
+      "id": "Coral_41|Coral Ingredient",
+      "sceneId": "Coral_41",
+      "label": "Coral Ingredient",
+      "itemId": null,
+      "x": 7.120407,
+      "y": 36.44
+    },
+    {
+      "id": "Coral_Tower_01|Conch Drill",
+      "sceneId": "Coral_Tower_01",
+      "label": "Conchcutter",
+      "itemId": "item.tools.conchcutter",
+      "x": 80.87,
+      "y": 7.31000376
+    },
+    {
+      "id": "Crawl_01|Dead Mans Purse",
+      "sceneId": "Crawl_01",
+      "label": "Dead Bug's Purse / Shell Satchel",
+      "itemId": "item.tools.dead-bug-s-purse-shell-satchel",
+      "x": 54.5,
+      "y": 85.1
+    },
+    {
+      "id": "Crawl_02|Rosary_Set_Frayed",
+      "sceneId": "Crawl_02",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 3.14,
+      "y": 142.2935
+    },
+    {
+      "id": "Crawl_05|ability_SilkDash",
+      "sceneId": "Crawl_05",
+      "label": "ability_SilkDash",
+      "itemId": null,
+      "x": 22.8500023,
+      "y": 16.25
+    },
+    {
+      "id": "Crawl_09|Crest Socket Unlocker",
+      "sceneId": "Crawl_09",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 130.49,
+      "y": 3.27749968
+    },
+    {
+      "id": "Dock_02b|Flintstone",
+      "sceneId": "Dock_02b",
+      "label": "Flintslate",
+      "itemId": "item.tools.flintslate",
+      "x": 26.57,
+      "y": 103.541954
+    },
+    {
+      "id": "Dock_02|Shard Pouch",
+      "sceneId": "Dock_02",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 38.79,
+      "y": 3.27752876
+    },
+    {
+      "id": "Dock_03b|Bell Bind",
+      "sceneId": "Dock_03b",
+      "label": "Warding Bell",
+      "itemId": "item.tools.warding-bell",
+      "x": 154.09,
+      "y": 107.277481
+    },
+    {
+      "id": "Dock_11|Great Shard",
+      "sceneId": "Dock_11",
+      "label": "Great Shard",
+      "itemId": null,
+      "x": 100.63,
+      "y": 6.28
+    },
+    {
+      "id": "Dock_13|Crest Socket Unlocker",
+      "sceneId": "Dock_13",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 15.26,
+      "y": 3.27749968
+    },
+    {
+      "id": "Dust_01|Rosary_Set_Frayed",
+      "sceneId": "Dust_01",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 76.43,
+      "y": 2.27749968
+    },
+    {
+      "id": "Dust_06|Shard Pouch",
+      "sceneId": "Dust_06",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 26.11,
+      "y": 96.27748
+    },
+    {
+      "id": "Dust_Barb|Barbed Wire",
+      "sceneId": "Dust_Barb",
+      "label": "Barbed Bracelet",
+      "itemId": "item.tools.barbed-bracelet",
+      "x": 28.95,
+      "y": 4.32
+    },
+    {
+      "id": "Greymoor_05|Shard Pouch",
+      "sceneId": "Greymoor_05",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 59.01,
+      "y": 62.74
+    },
+    {
+      "id": "Greymoor_12|Shard Pouch",
+      "sceneId": "Greymoor_12",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 61.29,
+      "y": 14.2774982
+    },
+    {
+      "id": "Greymoor_15b|Rosary_Set_Frayed",
+      "sceneId": "Greymoor_15b",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 91.86,
+      "y": 34.2774925
+    },
+    {
+      "id": "Greymoor_15b|Tri Pin",
+      "sceneId": "Greymoor_15b",
+      "label": "Threefold Pin",
+      "itemId": "item.tools.threefold-pin",
+      "x": 184.319992,
+      "y": 100.362526
+    },
+    {
+      "id": "Greymoor_15|Rosary_Set_Frayed",
+      "sceneId": "Greymoor_15",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 64.41,
+      "y": 24.2774963
+    },
+    {
+      "id": "Greymoor_16|Crest Socket Unlocker",
+      "sceneId": "Greymoor_16",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 130.9,
+      "y": 51.2774925
+    },
+    {
+      "id": "Greymoor_21|Bone Record Greymoor_flooded_corridor",
+      "sceneId": "Greymoor_21",
+      "label": "Bone Record Greymoor_flooded_corridor",
+      "itemId": null,
+      "x": 72.17,
+      "y": 8.28
+    },
+    {
+      "id": "Greymoor_22|ability_SilkSphere",
+      "sceneId": "Greymoor_22",
+      "label": "ability_SilkSphere",
+      "itemId": null,
+      "x": 39.82,
+      "y": 36.49
+    },
+    {
+      "id": "Halfway_01|Crest Socket Unlocker",
+      "sceneId": "Halfway_01",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 8.292786,
+      "y": 12.8676653
+    },
+    {
+      "id": "Hang_10|Psalm Cylinder Hang",
+      "sceneId": "Hang_10",
+      "label": "Psalm Cylinder Hang",
+      "itemId": null,
+      "x": 72.65701,
+      "y": 15.277503
+    },
+    {
+      "id": "Hang_12|melody_Conductor",
+      "sceneId": "Hang_12",
+      "label": "melody_Conductor",
+      "itemId": null,
+      "x": 12.1715126,
+      "y": 8.097562
+    },
+    {
+      "id": "Hang_16|Rosary_Set_Frayed",
+      "sceneId": "Hang_16",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 67.8100052,
+      "y": 6.389403
+    },
+    {
+      "id": "Library_03|Pale_Oil",
+      "sceneId": "Library_03",
+      "label": "Pale_Oil",
+      "itemId": null,
+      "x": 8.18,
+      "y": 41.53
+    },
+    {
+      "id": "Library_08|Crest Socket Unlocker",
+      "sceneId": "Library_08",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 105.34,
+      "y": 33.2774925
+    },
+    {
+      "id": "Library_08|Psalm Cylinder Librarian",
+      "sceneId": "Library_08",
+      "label": "Psalm Cylinder Librarian",
+      "itemId": null,
+      "x": 93.69,
+      "y": 30.2774963
+    },
+    {
+      "id": "Library_08|melody_Vault",
+      "sceneId": "Library_08",
+      "label": "melody_Vault",
+      "itemId": null,
+      "x": 29.4930458,
+      "y": 11.7311459
+    },
+    {
+      "id": "Library_09|Psalm Cylinder Library Roof",
+      "sceneId": "Library_09",
+      "label": "Psalm Cylinder Library Roof",
+      "itemId": null,
+      "x": 25.5419712,
+      "y": 12.2116928
+    },
+    {
+      "id": "Library_09|Rosary_Set_Large",
+      "sceneId": "Library_09",
+      "label": "Rosary_Set_Large",
+      "itemId": null,
+      "x": 14.08,
+      "y": 36.3136673
+    },
+    {
+      "id": "Library_10|Librarian Melody Cylinder",
+      "sceneId": "Library_10",
+      "label": "Librarian Melody Cylinder",
+      "itemId": null,
+      "x": 14.18,
+      "y": 3.87
+    },
+    {
+      "id": "Library_12|Shard Pouch",
+      "sceneId": "Library_12",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 126.39,
+      "y": 24.2774963
+    },
+    {
+      "id": "Library_13|Dazzle Bind",
+      "sceneId": "Library_13",
+      "label": "Claw Mirror / Claw Mirrors",
+      "itemId": "item.tools.claw-mirror-claw-mirrors",
+      "x": 73.61,
+      "y": 13.23
+    },
+    {
+      "id": "Library_13|Dazzle Bind Upgraded",
+      "sceneId": "Library_13",
+      "label": "Claw Mirror / Claw Mirrors",
+      "itemId": "item.tools.claw-mirror-claw-mirrors",
+      "x": 73.76,
+      "y": 13.23
+    },
+    {
+      "id": "Mosstown_02|Rosary_Set_Frayed",
+      "sceneId": "Mosstown_02",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 35.32,
+      "y": 40.2774925
+    },
+    {
+      "id": "Mosstown_02|ability_Silkspear",
+      "sceneId": "Mosstown_02",
+      "label": "ability_Silkspear",
+      "itemId": null,
+      "x": 86.94,
+      "y": 52.31
+    },
+    {
+      "id": "Peak_08b|Faydown",
+      "sceneId": "Peak_08b",
+      "label": "Faydown",
+      "itemId": null,
+      "x": 279.5,
+      "y": 105.53
+    },
+    {
+      "id": "Room_CrowCourt_02|Crawbell",
+      "sceneId": "Room_CrowCourt_02",
+      "label": "Crawbell",
+      "itemId": null,
+      "x": 19.41,
+      "y": 44.2774925
+    },
+    {
+      "id": "Room_Forge|Shard Pouch",
+      "sceneId": "Room_Forge",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 5.08,
+      "y": 37.2774925
+    },
+    {
+      "id": "Shadow_02|Rosary_Set_Frayed",
+      "sceneId": "Shadow_02",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 49.21,
+      "y": 161.277466
+    },
+    {
+      "id": "Shadow_11|Quick Sling",
+      "sceneId": "Shadow_11",
+      "label": "Quick Sling",
+      "itemId": "item.tools.quick-sling",
+      "x": 7.59999943,
+      "y": 84.27748
+    },
+    {
+      "id": "Shadow_20|Crest Socket Unlocker",
+      "sceneId": "Shadow_20",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 17.713,
+      "y": 23.86
+    },
+    {
+      "id": "Shadow_20|Wood Witch Item",
+      "sceneId": "Shadow_20",
+      "label": "Wood Witch Item",
+      "itemId": null,
+      "x": 107.983,
+      "y": 48.878
+    },
+    {
+      "id": "Shadow_Bilehaven_Room|Snare Soul Swamp Bug",
+      "sceneId": "Shadow_Bilehaven_Room",
+      "label": "Snare Soul Swamp Bug",
+      "itemId": null,
+      "x": 26.111969,
+      "y": 6.27749872
+    },
+    {
+      "id": "Shadow_Weavehome|Broken SilkShot",
+      "sceneId": "Shadow_Weavehome",
+      "label": "Broken SilkShot",
+      "itemId": null,
+      "x": 76.642,
+      "y": 54.577
+    },
+    {
+      "id": "Shellwood_01b|Rosary_Set_Small",
+      "sceneId": "Shellwood_01b",
+      "label": "Rosary_Set_Small",
+      "itemId": null,
+      "x": 33.13,
+      "y": 72.19613
+    },
+    {
+      "id": "Shellwood_01|Rosary_Set_Frayed",
+      "sceneId": "Shellwood_01",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 48.99,
+      "y": 23.2774963
+    },
+    {
+      "id": "Shellwood_01|Shell Flower",
+      "sceneId": "Shellwood_01",
+      "label": "Shell Flower",
+      "itemId": null,
+      "x": 92.61056,
+      "y": 83.33514
+    },
+    {
+      "id": "Shellwood_02|Shell Flower",
+      "sceneId": "Shellwood_02",
+      "label": "Shell Flower",
+      "itemId": null,
+      "x": 73.89078,
+      "y": 79.72273
+    },
+    {
+      "id": "Shellwood_10|Shell Flower",
+      "sceneId": "Shellwood_10",
+      "label": "Shell Flower",
+      "itemId": null,
+      "x": 9.938291,
+      "y": 27.4863243
+    },
+    {
+      "id": "Shellwood_10|ability_Walljump",
+      "sceneId": "Shellwood_10",
+      "label": "ability_Walljump",
+      "itemId": null,
+      "x": 40.59,
+      "y": 79.24
+    },
+    {
+      "id": "Shellwood_13|Shard Pouch",
+      "sceneId": "Shellwood_13",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 82.2927551,
+      "y": 67.27748
+    },
+    {
+      "id": "Shellwood_15|Shell Flower",
+      "sceneId": "Shellwood_15",
+      "label": "Shell Flower",
+      "itemId": null,
+      "x": 13.7014341,
+      "y": 6.525059
+    },
+    {
+      "id": "Shellwood_20|Shell Flower",
+      "sceneId": "Shellwood_20",
+      "label": "Shell Flower",
+      "itemId": null,
+      "x": 42.98813,
+      "y": 34.7398262
+    },
+    {
+      "id": "Shellwood_25|Rosary_Set_Small",
+      "sceneId": "Shellwood_25",
+      "label": "Rosary_Set_Small",
+      "itemId": null,
+      "x": 83.3,
+      "y": 25.2774963
+    },
+    {
+      "id": "Shellwood_25|Weaver Totem Witch",
+      "sceneId": "Shellwood_25",
+      "label": "Weaver Totem Witch",
+      "itemId": null,
+      "x": 281.47,
+      "y": 26.2774963
+    },
+    {
+      "id": "Shellwood_26|Shell Flower",
+      "sceneId": "Shellwood_26",
+      "label": "Shell Flower",
+      "itemId": null,
+      "x": 30.80285,
+      "y": 84.21512
+    },
+    {
+      "id": "Slab_12|Weaver Totem Slab_Bottom",
+      "sceneId": "Slab_12",
+      "label": "Weaver Totem Slab_Bottom",
+      "itemId": null,
+      "x": 98.51,
+      "y": 27.28058
+    },
+    {
+      "id": "Slab_18|Rosary_Set_Frayed",
+      "sceneId": "Slab_18",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 17.2343845,
+      "y": 21.2774963
+    },
+    {
+      "id": "Slab_20|Slab Map",
+      "sceneId": "Slab_20",
+      "label": "Slab Map",
+      "itemId": null,
+      "x": 86.57,
+      "y": 14.07
+    },
+    {
+      "id": "Slab_22|Rosary_Set_Frayed",
+      "sceneId": "Slab_22",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 28.3,
+      "y": 30.2774963
+    },
+    {
+      "id": "Slab_Cell_Quiet|Crest Socket Unlocker",
+      "sceneId": "Slab_Cell_Quiet",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 42.441864,
+      "y": 30.2774963
+    },
+    {
+      "id": "Song_04|Rosary_Set_Large",
+      "sceneId": "Song_04",
+      "label": "Rosary_Set_Large",
+      "itemId": null,
+      "x": 121.49,
+      "y": 37.2774925
+    },
+    {
+      "id": "Song_07|Rosary_Set_Medium",
+      "sceneId": "Song_07",
+      "label": "Rosary_Set_Medium",
+      "itemId": null,
+      "x": 3.83,
+      "y": 4.27749872
+    },
+    {
+      "id": "Song_09|Rosary_Set_Medium",
+      "sceneId": "Song_09",
+      "label": "Rosary_Set_Medium",
+      "itemId": null,
+      "x": 39.38,
+      "y": 8.277498
+    },
+    {
+      "id": "Song_Enclave|Ward Key",
+      "sceneId": "Song_Enclave",
+      "label": "Ward Key",
+      "itemId": null,
+      "x": 102.076004,
+      "y": 6.29
+    },
+    {
+      "id": "Tut_01b|Mossberry",
+      "sceneId": "Tut_01b",
+      "label": "Mossberry",
+      "itemId": null,
+      "x": 86.67112,
+      "y": 93.71008
+    },
+    {
+      "id": "Tut_01|Rosary_Set_Frayed",
+      "sceneId": "Tut_01",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 43.96,
+      "y": 20.2774963
+    },
+    {
+      "id": "Tut_02|Mossberry",
+      "sceneId": "Tut_02",
+      "label": "Mossberry",
+      "itemId": null,
+      "x": 138.168884,
+      "y": 53.0000763
+    },
+    {
+      "id": "Under_03|Shard Pouch",
+      "sceneId": "Under_03",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 4.587628,
+      "y": 6.27749872
+    },
+    {
+      "id": "Under_07c|Rosary_Set_Frayed",
+      "sceneId": "Under_07c",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 75.57,
+      "y": 75.28119
+    },
+    {
+      "id": "Under_08|Crest Socket Unlocker",
+      "sceneId": "Under_08",
+      "label": "Crest Socket Unlocker",
+      "itemId": null,
+      "x": 61.07,
+      "y": 16.2774963
+    },
+    {
+      "id": "Under_08|Psalm Cylinder Ward",
+      "sceneId": "Under_08",
+      "label": "Psalm Cylinder Ward",
+      "itemId": null,
+      "x": 67.42,
+      "y": 47.48
+    },
+    {
+      "id": "Under_12|Rosary_Set_Frayed",
+      "sceneId": "Under_12",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 33.13,
+      "y": 10.2774982
+    },
+    {
+      "id": "Under_14|Screw Attack",
+      "sceneId": "Under_14",
+      "label": "Delver's Drill",
+      "itemId": "item.tools.delver-s-drill",
+      "x": 72.1062851,
+      "y": 6.71430731
+    },
+    {
+      "id": "Under_16|Bone Record Understore_Map_Room",
+      "sceneId": "Under_16",
+      "label": "Bone Record Understore_Map_Room",
+      "itemId": null,
+      "x": 71.36,
+      "y": 15.2774982
+    },
+    {
+      "id": "Under_16|Understore Map",
+      "sceneId": "Under_16",
+      "label": "Understore Map",
+      "itemId": null,
+      "x": 65.09584,
+      "y": 35.32624
+    },
+    {
+      "id": "Under_17|Pristine Core",
+      "sceneId": "Under_17",
+      "label": "Pristine Core",
+      "itemId": null,
+      "x": 75.44,
+      "y": 23.2774963
+    },
+    {
+      "id": "Under_18|Shard Pouch",
+      "sceneId": "Under_18",
+      "label": "Shard Pouch",
+      "itemId": null,
+      "x": 34.14,
+      "y": 34.2774925
+    },
+    {
+      "id": "Under_18|ability_HarpoonDash",
+      "sceneId": "Under_18",
+      "label": "ability_HarpoonDash",
+      "itemId": null,
+      "x": 26.3499985,
+      "y": 13.23
+    },
+    {
+      "id": "Ward_02b|Seal Chit Ward Corpse",
+      "sceneId": "Ward_02b",
+      "label": "Seal Chit Ward Corpse",
+      "itemId": null,
+      "x": 51.1199722,
+      "y": 3.97160482
+    },
+    {
+      "id": "Ward_03|Quickbind",
+      "sceneId": "Ward_03",
+      "label": "Injector Band",
+      "itemId": "item.tools.injector-band",
+      "x": 96.49,
+      "y": 32.78
+    },
+    {
+      "id": "Ward_05|Seal Chit Silk Siphon",
+      "sceneId": "Ward_05",
+      "label": "Seal Chit Silk Siphon",
+      "itemId": null,
+      "x": 133.04,
+      "y": 4.27749872
+    },
+    {
+      "id": "Weave_03|Mossberry",
+      "sceneId": "Weave_03",
+      "label": "Mossberry",
+      "itemId": null,
+      "x": 164.047668,
+      "y": 30.4156818
+    },
+    {
+      "id": "Weave_08|Weaver Record Weave_08",
+      "sceneId": "Weave_08",
+      "label": "Weaver Record Weave_08",
+      "itemId": null,
+      "x": 41.6772652,
+      "y": 54.1253242
+    },
+    {
+      "id": "Weave_12|Weavehome Map",
+      "sceneId": "Weave_12",
+      "label": "Weavehome Map",
+      "itemId": null,
+      "x": 14.0180006,
+      "y": 11.054
+    },
+    {
+      "id": "Weave_14|Silk Snare",
+      "sceneId": "Weave_14",
+      "label": "Snare Setter",
+      "itemId": "item.tools.snare-setter",
+      "x": 66.53,
+      "y": 6.716298
+    },
+    {
+      "id": "Wisp_03|Rosary_Set_Frayed",
+      "sceneId": "Wisp_03",
+      "label": "Rosary_Set_Frayed",
+      "itemId": null,
+      "x": 62.89,
+      "y": 35.2774925
+    },
+    {
+      "id": "Wisp_08|Bone Record Wisp Top",
+      "sceneId": "Wisp_08",
+      "label": "Bone Record Wisp Top",
+      "itemId": null,
+      "x": 10.18,
+      "y": 114.573372
+    }
+  ]
+}

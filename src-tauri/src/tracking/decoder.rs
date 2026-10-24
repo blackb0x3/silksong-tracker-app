@@ -156,7 +156,7 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
             permadeath_mode: count(player, "permadeathMode")?,
         },
         items: super::catalog::project(value)?,
-        rooms: vec![],
+        rooms: super::catalog::rooms(&visited_scene_ids, player.contains_key("scenesVisited"))?,
         visited_scene_ids,
         visited_scenes_known: player.contains_key("scenesVisited"),
     })
@@ -174,7 +174,13 @@ mod tests {
         assert_eq!(progress.summary.rosaries, Some(12));
         assert_eq!(progress.summary.shell_shards, None);
         assert_eq!(progress.visited_scene_ids.len(), 1);
-        assert!(progress.rooms.is_empty());
+        assert_eq!(progress.rooms.len(), 565);
+        assert!(
+            progress
+                .rooms
+                .iter()
+                .all(|room| room.map_owned == super::super::model::Fact::Unknown)
+        );
         assert!(decode(&bytes[..bytes.len() - 1]).is_err());
         assert_eq!(decode(&[]), Err("invalid_save"));
         assert_eq!(decode(&bytes[..10]), Err("invalid_save"));

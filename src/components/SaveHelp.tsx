@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./ReferenceLinks";
 import { useState } from "react";
 
 const windowsTemplate = "%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong\\<Steam account>\\user<slot>.dat";
@@ -17,6 +18,7 @@ export function SaveHelp() {
     </select>
     {platform === "windows-steam" ? <><p>Choose your Steam account and slot once above. Change that choice here when switching slots in-game. Temporary and backup files are not selectable saves.</p><code className="save-path">{windowsTemplate}</code><p><button onClick={() => { void copy(); }}>Copy location template</button></p></> : <p>Automatic discovery for this configuration is not verified. Optional local import can inspect compatible files, but does not establish platform support or the loaded in-game slot.</p>}
     <p>Steam Cloud is optional. This app reads local files and needs no Steam login or network connection.</p>
+    <ReferenceLinks />
     {copyState === "copied" && <p role="status">Location template copied.</p>}
     {copyState === "failed" && <p role="alert">Clipboard unavailable. You can select the template text above.</p>}
   </section>;

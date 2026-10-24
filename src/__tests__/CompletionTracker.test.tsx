@@ -12,6 +12,6 @@ it("shows unknown catalog records and keeps concealed content out of search", ()
   expect(screen.getByRole("status")).toHaveTextContent("No records match");
   fireEvent.click(screen.getByLabelText("Reveal uncollected names"));
   expect(screen.getAllByText("Moss Mother").length).toBeGreaterThan(0);
-  fireEvent.click(screen.getByRole("button", { name: "None", exact: true }));
+  fireEvent.click(screen.getByRole("button", { name: "None" }));
   expect(screen.getByRole("status")).toHaveTextContent("No records match");
 });

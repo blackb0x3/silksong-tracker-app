@@ -64,3 +64,12 @@ it("accepts decimal completion while rejecting invalid completion and fractional
   }
   expect(savedProgressSchema.safeParse({ ...progress, summary: { ...progress.summary, rosaries: 1.5 } }).success).toBe(false);
 });
+
+it("validates journal discovery and active wishes while migrating old cached items", () => {
+  const base = { gameVersion: "1.0.30000", summary: { completionPercentage: 0, playTime: 0, rosaries: 0, shellShards: 0, permadeathMode: 0 }, visitedScenesKnown: false, visitedSceneIds: [], rooms: [], items: [{ id: "item.synthetic", acquired: "no", quantity: 2 }] };
+  const old = savedProgressSchema.parse(base);
+  expect(old.items[0]?.discovered).toBe("unknown");
+  const current = { ...base, items: [{ ...base.items[0], discovered: "yes", active: "no" }] };
+  expect(savedProgressSchema.parse(current).items[0]?.discovered).toBe("yes");
+  expect(savedProgressSchema.safeParse({ ...base, items: [{ ...base.items[0], active: true }] }).success).toBe(false);
+});

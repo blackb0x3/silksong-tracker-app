@@ -1,6 +1,6 @@
 //! Original projection of the attributed, bundled factual catalog.
 //! Missing records are unknown; inventory quantities never prove lifetime acquisition.
-use super::model::{Fact, Item};
+use super::model::{Fact, Item, Room};
 use serde::Deserialize;
 use serde_json::Value;
 use std::sync::OnceLock;
@@ -8,6 +8,13 @@ use std::sync::OnceLock;
 #[derive(Deserialize)]
 struct Catalog {
     entries: Vec<Entry>,
+    rooms: Vec<CatalogRoom>,
+}
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct CatalogRoom {
+    id: String,
+    scene_id: String,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -77,6 +84,26 @@ fn evaluate(root: &Value, rule: &Rule, target: Option<u64>) -> (Fact, Option<u64
     let Some(player) = root.get("playerData") else {
         return unknown;
     };
+    if rule.kind == "quillVariant" {
+        return (
+            match (
+                player.get("hasQuill").and_then(Value::as_bool),
+                player.get("QuillState").and_then(Value::as_u64),
+                rule.args.first().and_then(Value::as_u64),
+            ) {
+                (Some(false), _, _) => Fact::No,
+                (Some(true), Some(actual), Some(required)) => {
+                    if actual == required {
+                        Fact::Yes
+                    } else {
+                        Fact::No
+                    }
+                }
+                _ => Fact::Unknown,
+            },
+            None,
+        );
+    }
     let Some(id) = rule.args.first().and_then(Value::as_str) else {
         return unknown;
     };
@@ -162,7 +189,7 @@ fn evaluate(root: &Value, rule: &Rule, target: Option<u64>) -> (Fact, Option<u64
                 .and_then(safe_quantity);
             return (
                 match kills {
-                    Some(kills) if kills >= target.unwrap_or(0) => Fact::Yes,
+                    Some(kills) if kills >= target.unwrap_or(1) => Fact::Yes,
                     Some(_) => Fact::No,
                     None => Fact::Unknown,
                 },
@@ -216,11 +243,62 @@ pub fn project(root: &Value) -> Result<Vec<Item>, &'static str> {
                 .map(|rule| evaluate(root, rule, entry.kill_target))
                 .collect();
             let quantity = results.iter().find_map(|(_, quantity)| *quantity);
+            let discovered = if entry.rules.iter().any(|rule| rule.kind == "journal") {
+                if quantity.is_some_and(|count| count > 0) {
+                    Fact::Yes
+                } else {
+                    Fact::Unknown
+                }
+            } else {
+                Fact::Unknown
+            };
+            let active = any(entry
+                .rules
+                .iter()
+                .filter(|rule| rule.kind == "quest")
+                .map(|rule| {
+                    boolean(
+                        root.get("playerData")
+                            .and_then(|player| {
+                                rule.args
+                                    .first()
+                                    .and_then(Value::as_str)
+                                    .and_then(|id| collection(player, "QuestCompletionData", id))
+                            })
+                            .and_then(|data| data.get("IsAccepted")),
+                    )
+                }));
             Item {
                 id: entry.id.clone(),
+                discovered,
+                active,
                 acquired: any(results.into_iter().map(|(fact, _)| fact)),
                 quantity,
             }
+        })
+        .collect())
+}
+
+pub fn rooms(visited: &[String], known: bool) -> Result<Vec<Room>, &'static str> {
+    let catalog = CATALOG.get_or_init(|| {
+        serde_json::from_str(include_str!("../../../src/content/catalog.json"))
+            .map_err(|_| "invalid_catalog")
+    });
+    let catalog = catalog.as_ref().map_err(|error| *error)?;
+    Ok(catalog
+        .rooms
+        .iter()
+        .map(|room| Room {
+            id: room.id.clone(),
+            visited: if !known {
+                Fact::Unknown
+            } else if visited.contains(&room.scene_id) {
+                Fact::Yes
+            } else {
+                Fact::No
+            },
+            map_owned: Fact::Unknown,
+            revealed: Fact::Unknown,
         })
         .collect())
 }
@@ -230,6 +308,63 @@ mod tests {
     use super::*;
     use serde_json::json;
 
+    #[test]
+    fn quill_variants_require_owned_quill_and_exact_state() -> Result<(), Box<dyn std::error::Error>>
+    {
+        for state in [1, 2, 3] {
+            let root = json!({"playerData":{"hasQuill":true,"QuillState":state}});
+            assert_eq!(
+                check(&root, "quillVariant", json!([state]), None)?.0,
+                Fact::Yes
+            );
+            assert_eq!(
+                check(&root, "quillVariant", json!([state + 1]), None)?.0,
+                Fact::No
+            );
+        }
+        assert_eq!(
+            check(&json!({"playerData":{}}), "quillVariant", json!([1]), None)?.0,
+            Fact::Unknown
+        );
+        assert_eq!(
+            check(
+                &json!({"playerData":{"hasQuill":false,"QuillState":1}}),
+                "quillVariant",
+                json!([1]),
+                None
+            )?
+            .0,
+            Fact::No
+        );
+        Ok(())
+    }
+    #[test]
+    fn journal_encounter_and_accepted_wish_are_separate_from_completion()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let root = json!({"playerData": {"EnemyJournalKillData": {"list": [{"Name":"MossBone Crawler","Record":{"Kills":1}}]}, "QuestCompletionData":{"savedData":[{"Name":"Citadel Seeker", "Data":{"IsAccepted":true,"IsCompleted":false}}]}}});
+        let catalog = CATALOG
+            .get_or_init(|| {
+                serde_json::from_str(include_str!("../../../src/content/catalog.json"))
+                    .map_err(|_| "invalid_catalog")
+            })
+            .as_ref()
+            .map_err(|error| *error)?;
+        let projected = project(&root)?;
+        for entry in &catalog.entries {
+            if entry.rules.iter().any(|rule| {
+                rule.kind == "quest"
+                    && rule.args.first().and_then(Value::as_str) == Some("Citadel Seeker")
+            }) {
+                let item = projected
+                    .iter()
+                    .find(|item| item.id == entry.id)
+                    .ok_or("missing fixture item")?;
+                assert_eq!(item.active, Fact::Yes);
+                assert_eq!(item.acquired, Fact::No);
+            }
+        }
+        Ok(())
+    }
     fn check(
         root: &Value,
         kind: &str,
@@ -316,6 +451,19 @@ mod tests {
         assert_eq!(any([Fact::No, Fact::Unknown]), Fact::Unknown);
         assert_eq!(any([Fact::Unknown, Fact::Yes]), Fact::Yes);
         assert_eq!(any([Fact::No, Fact::No]), Fact::No);
+        Ok(())
+    }
+    #[test]
+    fn boss_journal_rules_require_a_recorded_defeat() -> Result<(), Box<dyn std::error::Error>> {
+        // Reference bosses.json specifies required:1 for these journal-backed bosses.
+        // The MIT parser's >=0 fallback would falsely finish a zero-kill record.
+        for kills in [0, 1] {
+            let root = json!({"playerData":{"EnemyJournalKillData":{"list":[{"Name":"Garmond_Zaza","Record":{"Kills":kills}}]}}});
+            assert_eq!(
+                check(&root, "journal", json!(["Garmond_Zaza"]), None)?.0,
+                if kills == 0 { Fact::No } else { Fact::Yes }
+            );
+        }
         Ok(())
     }
     #[test]

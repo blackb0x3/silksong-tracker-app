@@ -63,7 +63,7 @@ export const savedProgressSchema = z.strictObject({
   }),
   visitedScenesKnown: z.boolean(),
   visitedSceneIds: z.array(z.string().min(1).max(128)).max(10000),
-  items: z.array(z.strictObject({ id: contentIdSchema, acquired: factSchema, quantity: optionalCount })).max(10000),
+  items: z.array(z.strictObject({ id: contentIdSchema, acquired: factSchema, quantity: optionalCount, discovered: factSchema.default("unknown"), active: factSchema.default("unknown") })).max(10000),
   rooms: z.array(z.strictObject({ id: contentIdSchema, visited: factSchema, mapOwned: factSchema, revealed: factSchema })).max(10000),
 });
 export type SavedProgress = z.infer<typeof savedProgressSchema>;
@@ -140,4 +140,23 @@ export async function resetTracking(scope: z.infer<typeof resetScopeSchema>, exp
 
 export async function retryTracking(): Promise<TrackingSnapshot> {
   return trackingSnapshotSchema.parse(await invoke<unknown>("retry_tracking"));
+}
+
+export const uiPreferencesSchema = z.strictObject({
+  version: z.literal(1), section: z.string().min(1).max(64),
+  acts: z.array(z.enum(["1", "2", "3"])).max(3).refine(values => new Set(values).size === values.length),
+  status: z.enum(["all", "yes", "no", "unknown"]), spoilers: z.boolean(),
+  mapVisitedOnly: z.boolean(), mapCategories: z.array(contentIdSchema).max(100).refine(values => new Set(values).size === values.length),
+});
+export type UiPreferences = z.infer<typeof uiPreferencesSchema>;
+export async function getUiPreferences(): Promise<UiPreferences> {
+  return uiPreferencesSchema.parse(await invoke("get_ui_preferences"));
+}
+export async function setUiPreferences(value: UiPreferences): Promise<UiPreferences> {
+  return uiPreferencesSchema.parse(await invoke("set_ui_preferences", { value: uiPreferencesSchema.parse(value) }));
+}
+
+export const referenceIdSchema = z.enum(["project", "issues", "wiki", "catalog"]);
+export async function openReference(id: z.infer<typeof referenceIdSchema>): Promise<void> {
+  mutationResultSchema.parse(await invoke("open_reference", { id: referenceIdSchema.parse(id) }));
 }

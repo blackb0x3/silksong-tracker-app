@@ -1,0 +1,18 @@
+.room-atlas { padding: 1rem; }
+.room-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin-block:1rem; }
+.room-controls label { display:flex; gap:.4rem; align-items:center; }
+.room-controls fieldset { display:flex; gap:.5rem; }
+.room-atlas-layout { display:grid; grid-template-columns:minmax(160px, 230px) minmax(0, 1fr); gap:1rem; }
+.room-list { max-height:65vh; overflow:auto; }
+.room-list button { display:block; width:100%; text-align:left; margin-block:.2rem; overflow-wrap:anywhere; }
+.room-list button[aria-pressed=true] { outline:2px solid currentColor; }
+.room-canvas-panel { min-width:0; background:var(--bg, #161920); padding:1rem; color:var(--text, #eee); }
+.room-canvas-panel:fullscreen { overflow:auto; }
+.room-canvas { width:100%; height:50vh; background:#10141c; touch-action:none; cursor:grab; border:1px solid #677083; }
+.scene-bounds { fill:#242c3a; stroke:#a9b6cb; stroke-width:1; vector-effect:non-scaling-stroke; pointer-events:none; }
+.room-marker { fill:#acb7c9; stroke:#fff; stroke-width:1; vector-effect:non-scaling-stroke; cursor:pointer; }
+.room-marker.state-yes { fill:#57d59a; }
+.room-marker.state-no { fill:#e2af59; }
+.room-canvas g:focus circle { stroke:#fff; stroke-width:4; }
+@media(max-width:700px) { .room-atlas-layout { grid-template-columns:1fr; } .room-list { max-height:180px; } }
+.marker-glyph { fill: #11151b; pointer-events: none; font-weight: bold; }

@@ -1,3 +1,4 @@
+import { uiPreferenceStore } from "../lib/uiPreferences";
 import { useState } from "react";
 import type { SaveSelection } from "../lib/ipc";
 import { resetTracking } from "../lib/ipc";
@@ -13,7 +14,9 @@ export function TrackerReset({ clearInspection, selection, generation }: { clear
   const reset = async () => {
     setBusy(true); setFailed(false);
     try {
+      if (scope === "all") await uiPreferenceStore.flush();
       if (scope !== "inspection") trackingStore.accept(await resetTracking(scope, confirmedGeneration));
+      if (scope === "all") uiPreferenceStore.reset();
       if (scope !== "selected_cache") clearInspection();
       setConfirming(false);
     } catch { setFailed(true); }

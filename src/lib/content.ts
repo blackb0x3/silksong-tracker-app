@@ -13,15 +13,16 @@ export const contentPackSchema = z.strictObject({
   assets: z.array(z.strictObject({ id: contentIdSchema, path: assetPath, provenanceId: contentIdSchema })),
   categories: z.array(z.strictObject({ ...entity, section: label.default("Progress"), symbol: z.string().max(8).default("◇") })),
   regions: z.array(z.strictObject({ ...entity, geometryAssetId: contentIdSchema.optional() })),
-  rooms: z.array(z.strictObject({ ...entity, regionId: contentIdSchema, geometryAssetId: contentIdSchema.optional() })),
+  rooms: z.array(z.strictObject({ ...entity, regionId: contentIdSchema, sceneId: z.string().min(1).max(128).optional(), geometryAssetId: contentIdSchema.optional() })),
   entries: z.array(z.strictObject({
     ...entity, categoryId: contentIdSchema, acts: z.array(act).min(1),
     section: z.string().max(160).default(""), anyAct: z.boolean().default(false), spoiler: z.boolean().default(false),
-    rules: z.array(z.strictObject({ kind: z.enum(["tool", "sceneVisited", "flag", "collectable", "journal", "sceneDataGeo", "sceneDataBool", "sceneDataIntRosaries", "sceneDataIntShards", "crest", "flagAnyOf", "quill", "quest", "materium", "mementoDeposit", "relic", "flagMin", "flagReturn", "sceneDataInt"]), args: z.array(z.union([z.string(), z.number().finite()])) })).default([]),
+    rules: z.array(z.strictObject({ kind: z.enum(["quillVariant", "tool", "sceneVisited", "flag", "collectable", "journal", "sceneDataGeo", "sceneDataBool", "sceneDataIntRosaries", "sceneDataIntShards", "crest", "flagAnyOf", "quill", "quest", "materium", "mementoDeposit", "relic", "flagMin", "flagReturn", "sceneDataInt"]), args: z.array(z.union([z.string(), z.number().finite()])) })).default([]),
     prerequisites: z.array(z.string()).default([]), killTarget: z.number().nonnegative().nullable().default(null),
     completedBy: z.string().nullable().default(null), completes: z.array(z.string()).default([]),
     mode: z.enum(["all", "classic", "steel"]).default("all"),
     description: z.string().max(4096).optional(), iconAssetId: contentIdSchema.optional(),
+    missable: z.boolean().default(false), variants: z.array(contentIdSchema).default([]), variantOf: contentIdSchema.optional(),
     upgrades: z.array(contentIdSchema), exclusiveGroup: contentIdSchema.optional(), provenanceId: contentIdSchema,
   })),
   placements: z.array(z.strictObject({
@@ -50,6 +51,8 @@ export const contentPackSchema = z.strictObject({
     reference(entry.categoryId, pack.categories);
     reference(entry.provenanceId, pack.provenance);
     reference(entry.iconAssetId, pack.assets);
+    reference(entry.variantOf, pack.entries);
+    for (const variant of entry.variants) reference(variant, pack.entries);
     for (const upgrade of entry.upgrades) {
       reference(upgrade, pack.entries);
       if (upgrade === entry.id) issue("Self upgrade");

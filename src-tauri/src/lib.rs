@@ -1,4 +1,5 @@
 mod commands;
+mod reference_links;
 mod stored_variables;
 mod tracking;
 
@@ -33,6 +34,7 @@ pub fn run() -> Result<(), tauri::Error> {
         })
         .invoke_handler(tauri::generate_handler![
             commands::app_info,
+            reference_links::open_reference,
             tracking::tracking_snapshot,
             tracking::discover_saves,
             tracking::select_save,
@@ -41,6 +43,8 @@ pub fn run() -> Result<(), tauri::Error> {
             tracking::export::export_inspection,
             tracking::reset::reset_tracking,
             tracking::retry_tracking,
+            tracking::get_ui_preferences,
+            tracking::set_ui_preferences,
             stored_variables::get_stored_variable,
             stored_variables::set_stored_variable,
             stored_variables::delete_stored_variable,

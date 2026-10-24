@@ -71,3 +71,4 @@ h2, h3 { line-height: 1.3; }
 .act-filter button { padding: .1rem .3rem; }
 a { color: #e2c58f; }
 .category-jumps { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; font-size: .85rem; }
+.item-badges { color: #cbbf9f; font-size: .65rem; margin-top: .4rem; }

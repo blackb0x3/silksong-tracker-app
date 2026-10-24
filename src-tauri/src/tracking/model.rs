@@ -14,11 +14,12 @@ impl Selection {
             && (1..=4).contains(&self.slot)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Fact {
     Yes,
     No,
+    #[default]
     Unknown,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -36,6 +37,10 @@ pub struct Item {
     pub id: String,
     pub acquired: Fact,
     pub quantity: Option<u64>,
+    #[serde(default)]
+    pub discovered: Fact,
+    #[serde(default)]
+    pub active: Fact,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
