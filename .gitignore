@@ -27,3 +27,10 @@ coverage/
 *.njsproj
 *.sln
 *.sw?
+
+# Private map artwork generated read-only from the locally installed game.
+# Team Cherry artwork is not licensed under this repository’s MIT license.
+src/assets/maps/pharloom-pieces.webp
+
+# Python development helper bytecode.
+scripts/__pycache__/

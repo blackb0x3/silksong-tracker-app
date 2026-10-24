@@ -1,0 +1,39 @@
+# Individual scene maps
+
+The Room Atlas can render the installed game's map drawings for an individual scene, using the same sprite sheet and factual placements as the full Pharloom atlas. Room labels include a readable map-group name and the stable scene ID. A map-group label is not presented as an official name for an otherwise unnamed room.
+
+Fit/reset includes all mapped subparts, even when a drawing extends outside the compass box. The scene view preserves existing canonical markers and pan, zoom, reset, keyboard, fullscreen and bounds controls. Drawing placement is converted from map coordinates into the existing local scene coordinate system: X and downward map Y scale separately by the exact room map box. The marker layer still flips the game's upward Y. Missing map drawings and zero-size/unknown map boxes fall back explicitly to measured scene bounds; no room outline is invented.
+
+## Private artwork preparation
+
+**The map artwork is generated from the user's installed copy and is not committed or redistributed by this repository.** The generated `src/assets/maps/pharloom-pieces.webp` is gitignored. A local Vite build embeds that local sheet, so the resulting personal app works offline without fetching images. A fresh checkout without preparation has numerical bounds and markers but no game map drawings. Public CI builds must not be described as containing artwork merely because the personal development build does.
+
+Game files are only read: there are no hooks, mods, memory readers, save writes or game installation changes. Temporary extraction output stays in an isolated temporary directory. The helper only installs a sheet if the generated map registry has the exact checksum of the coordinate registry used by the application. It refuses to overwrite a different local sheet. An incompatible game update therefore fails rather than silently placing markers over the wrong geometry.
+
+Development preparation requires Python 3 and isolated `UnityPy==1.25.4`, `numpy==2.5.4`, and `Pillow==13.0.0`. For example, create a temporary virtual environment, install those dependencies there, and run its Python:
+
+```sh
+python -m pip install UnityPy==1.25.4 numpy==2.5.4 Pillow==13.0.0
+python scripts/prepare-local-map.py "<installed Hollow Knight Silksong directory>"
+```
+
+These commands are intended for that isolated environment, not the system Python. Preparation may download development tools and pinned source metadata. The app itself never performs these downloads. The helper recognises Windows and Linux asset-bundle layouts; the recorded extraction was a Windows installation read from WSL, not a native Linux game compatibility test. macOS layout has not been established.
+
+## Source and extraction evidence
+
+Pinned reference: [betorzdev/pharloom-calculator](https://github.com/betorzdev/pharloom-calculator/tree/ebcc2e9bda3c84ba3529d982d429a724b94597eb), commit `ebcc2e9bda3c84ba3529d982d429a724b94597eb`.
+
+- `tools/extract-map.py` is MIT-licensed code. The helper fetches it by revision and verifies SHA-256 `c7473d2264c9241ef261f89fd146dc3e960f933eac6127b2d7e12a702a097621` before execution. It adapts the asset-layout folder and removes only the unrelated upstream pin-edit migration step.
+- Its supplemental `kb/data/game/pickups.json` supplies factual scene/door measurements for a few pins. SHA-256: `ea7244eeec53129e548555ae19dff316fe45e3b0c2e0d5d79b85427e3b277386`.
+- Original renderer and local-coordinate transformation live in `src/components/SceneMapLayer.tsx` and `src/lib/sceneMap.ts`. Source drawing placement and compass mapping were checked against `js/map.js` and `js/rooms.js`. No upstream application renderer was copied.
+- [The upstream credits](https://github.com/betorzdev/pharloom-calculator/blob/ebcc2e9bda3c84ba3529d982d429a724b94597eb/README.md#credits) explicitly distinguish MIT code from Team Cherry game artwork. The latter is not covered by this project's MIT license. Source code notice is retained in `THIRD_PARTY_NOTICES.txt`.
+
+The read-only extraction on 24 October 2026 produced metadata byte-for-byte identical to the pinned source, not merely visually similar: SHA-256 `980a2bdd0832264c484f6414fc6adefae3e33f74c7cef449164975ec0dd2663d`. It contains 746 pieces, 1,047 sprite drawings, 827 map boxes, 32 groups and 104 source pins. These counts describe source metadata, not the app's verified collectible coverage. The private HD sprite sheet is 4,096 × 3,162 pixels, 2,628,746 bytes, SHA-256 `2a4eaa6fcff1efddc9d98488970f50c8eb8290e998208169031b66d6e9503ad2`. It is shared by both views, with no duplicated per-scene images.
+
+The existing 565 scene dimensions remain independent measured game-space bounds. The baseline atlas does not automatically simulate Act 3 variants, mapped subroom visibility, ownership or moving map groups. See [world atlas](world-atlas.md) for its display scope.
+
+## Verification
+
+- Four scene regressions cover exact crop transforms, fitting outlying map subparts, a real registered Moss Grotto scene/marker alignment, image-load error reporting, readable fallback labels and unavailable geometry. All content is synthetic or already attributed numeric metadata; tests do not access the real game.
+- Four preparation regressions use temporary synthetic files: matching-registry output, unchanged input game files, refusing mismatched geometry, preserving existing different artwork, and bounded platform adaptation.
+- Run `npx vitest run src/__tests__/sceneMap.test.tsx` and `python -m unittest discover -s scripts -p test_prepare_local_map.py`.
