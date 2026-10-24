@@ -34,6 +34,16 @@ Remaining R05 work: controlled synthetic partial-read/rollback checks, a measure
 
 The later [R03 Process Monitor trace](R03-prove-active-in-game-slot-identification.md) recorded writing user2.dat.new, renaming the previous user2.dat to user2.dat.bak1, and renaming the new file into user2.dat. This supports directory-level change observation with reopening and stable validation of the canonical slot path. Ignore backup/temp files as independent profiles, and handle temporary absence/replacement. Only the observed run is evidenced; no universal atomic-write guarantee is inferred.
 
+## Persisted MVP verification completed — 24 October 2026
+
+The user identified the observed installation as Windows Steam. The save reports version 1.0.30000; the executable build was not independently identified. This supports the nominated personal-MVP layout/version only, not all platforms or future versions. Temporary live observers are stopped.
+
+`node --test docs/R05/verify.mjs` passes four original deterministic checks: duplicate suppression, consumption and room replacement, rollback, missing/partial/corrupt reads retaining previous good state, selection-generation cancellation, and canonical-path reopening after `.new` replacement. A same-length byte change is detected. The temporary filesystem replacement-to-read measurement was 0.392 ms on this WSL host (one sample, immediate test reads); it is not a game-to-save measurement or production refresh percentile.
+
+Production handoff: poll the selected canonical path every second; reopen for two bounded identical reads separated by 150 ms, validate the whole payload, then replace state atomically. Retry at the next poll on transient failure, retain previous good data with stale health, never infer active-slot identity, and suppress unchanged content independently of timestamps. Production integration tests must verify that policy rather than import this research model. Expected scheduling delay is up to one polling interval plus stable-read delay and processing; no measured production latency claim is made.
+
+The observed real before/after visited-scene count plus user-validated summary establishes persisted feasibility. Exact pickup transitions, live event timing, independent executable identity and other platforms remain outside this narrow evidence claim. R05 is complete for this scoped decision; production correctness belongs to A06/A08/A09/A11.
+
 ## Historical research — superseded live freshness requirement
 
 Everything below describes the earlier stricter scope. Synthetic transcripts under R05 remain illustrative live-signal oracles, not persisted-MVP acceptance tests.

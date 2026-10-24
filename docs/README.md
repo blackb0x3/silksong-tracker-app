@@ -21,7 +21,7 @@ Create reports when results exist; this directory guide does not indicate that a
 | R02 | [Content provenance](R02-establish-content-provenance-and-reuse-permissions.md) | Complete; restricted permitted inputs, reference assets/data blocked |
 | R03 | [Active-slot identification](R03-prove-active-in-game-slot-identification.md) | Complete no-go; no supported runtime identity proof |
 | R04 | [Decoding boundaries](R04-establish-save-decoding-and-version-boundaries.md) | Complete; 21 synthetic checks plus user-validated real snapshot; store/build scope limited |
-| R05 | [Freshness](R05-prove-freshness-of-item-and-world-discovery-signals.md) | In progress; repeated real snapshots and user-confirmed summary; robustness/timing checks outstanding |
+| R05 | [Freshness](R05-prove-freshness-of-item-and-world-discovery-signals.md) | Complete for scoped persisted MVP; real snapshots plus four deterministic robustness checks, production timing unmeasured |
 | R06 | [Reference behavior](R06-verify-save-dependent-tracker-behavior.md) | Complete synthetic browser inspection; real game compatibility unproven |
 
 Negative research results do not satisfy positive downstream support prerequisites. No game integration, content pipeline or production parser was added.
