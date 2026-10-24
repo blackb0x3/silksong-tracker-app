@@ -1,0 +1,53 @@
+{
+  "playerData": {
+    "completionPercentage": 12,
+    "playTime": 3661,
+    "geo": 123,
+    "ShellShards": 45,
+    "scenesVisited": [],
+    "permadeathMode": 0,
+    "EnemyJournalKillData": {
+      "list": [
+        {
+          "Name": "MossBone Crawler",
+          "Record": {
+            "Kills": 1,
+            "HasBeenSeen": true
+          }
+        }
+      ]
+    },
+    "Collectables": {
+      "savedData": []
+    },
+    "MateriumCollected": {
+      "savedData": []
+    },
+    "MementosDeposited": {
+      "savedData": []
+    },
+    "QuestCompletionData": {
+      "savedData": []
+    },
+    "Relics": {
+      "savedData": []
+    },
+    "ToolEquips": {
+      "savedData": []
+    },
+    "Tools": {
+      "savedData": []
+    },
+    "PurchasedBonebottomFaithToken": true,
+    "CollectedDustCageKey": false,
+    "MerchantEnclaveSimpleKey": false,
+    "BallowGivenKey": false,
+    "collectedWardKey": false,
+    "collectedWardBossKey": false,
+    "HasSlabKeyC": false,
+    "HasSlabKeyA": false,
+    "HasSlabKeyB": false,
+    "PurchasedArchitectKey": false
+  },
+  "sceneData": {}
+}

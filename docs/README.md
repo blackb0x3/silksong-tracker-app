@@ -1,0 +1,27 @@
+# Research and spike results
+
+Store the results of every research or spike ticket in this repository-root directory, including inconclusive findings and no-go decisions.
+
+## Output convention
+
+- Write the main report as `docs/<ticket-id>-<topic>.md`, using the ticket filename where practical.
+- Put supporting research evidence (screenshots, measurements, sanitized transcripts and exploratory artifacts) in `docs/<ticket-id>/` and link it from the report.
+- Include the question, methods, sources, tested platform/game versions, findings, reproducible evidence, limitations, decision and follow-up work. Clearly separate observations from assumptions.
+- Link the report back to its task. Update the task with its status, a short outcome summary and a relative link to the report.
+- Keep reusable automated-test fixtures in the established test fixture locations and link them from the report; do not duplicate them just for documentation.
+- Do not include personal saves, credentials or sensitive raw logs. Record unavailable evidence honestly.
+
+Create reports when results exist; this directory guide does not indicate that any research ticket has been completed. Future research/spike tickets must follow the same convention.
+
+## Research results — 24 October 2026
+
+| Ticket | Report | Decision |
+| --- | --- | --- |
+| R01 | [Retired scope record](../tasks/00-research/R01-complete-the-blocked-mapgenie-feature-audit.md) | Remains retired; full-site audit not reopened |
+| R02 | [Content provenance](R02-establish-content-provenance-and-reuse-permissions.md) | Complete; restricted permitted inputs, reference assets/data blocked |
+| R03 | [Active-slot identification](R03-prove-active-in-game-slot-identification.md) | Complete no-go; no supported runtime identity proof |
+| R04 | [Decoding boundaries](R04-establish-save-decoding-and-version-boundaries.md) | Complete; 21 synthetic checks plus user-validated real snapshot; store/build scope limited |
+| R05 | [Freshness](R05-prove-freshness-of-item-and-world-discovery-signals.md) | In progress; repeated real snapshots and user-confirmed summary; robustness/timing checks outstanding |
+| R06 | [Reference behavior](R06-verify-save-dependent-tracker-behavior.md) | Complete synthetic browser inspection; real game compatibility unproven |
+
+Negative research results do not satisfy positive downstream support prerequisites. No game integration, content pipeline or production parser was added.

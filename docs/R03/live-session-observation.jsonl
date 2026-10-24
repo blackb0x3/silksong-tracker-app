@@ -1,0 +1,15 @@
+{"observedAt": "2026-10-24T16:19:16.616068+00:00", "event": "session-observer-start", "pollMs": 500, "userReportedState": "main-menu", "logSourceCount": 1, "presentSlots": [{"candidate": 2, "slot": 1}, {"candidate": 2, "slot": 2}], "maximumDurationMinutes": 60}
+{"observedAt": "2026-10-24T16:19:42.901552+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 33, "lineCount": 1, "signals": []}
+{"observedAt": "2026-10-24T16:19:44.990638+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 22, "lineCount": 1, "signals": [{"categories": ["menu"], "slotReferences": []}]}
+{"observedAt": "2026-10-24T16:19:45.524943+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 414, "lineCount": 3, "signals": []}
+{"observedAt": "2026-10-24T16:19:46.564140+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 294, "lineCount": 4, "signals": [{"categories": ["load"], "slotReferences": []}, {"categories": ["load"], "slotReferences": []}]}
+{"observedAt": "2026-10-24T16:19:59.475066+00:00", "event": "user-checkpoint", "checkpoint": "slot-2-loaded-control-returned", "slot": 2, "timing": "message-receipt-approximate"}
+{"observedAt": "2026-10-24T16:26:44.839718+00:00", "event": "save-metadata-changed", "candidate": 2, "slot": 2, "present": true, "encodedBytes": 56710}
+{"observedAt": "2026-10-24T16:26:44.866537+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 72, "lineCount": 1, "signals": [{"categories": ["load"], "slotReferences": []}]}
+{"observedAt": "2026-10-24T16:26:47.558634+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 544, "lineCount": 8, "signals": [{"categories": ["load"], "slotReferences": []}, {"categories": ["load"], "slotReferences": []}, {"categories": ["load"], "slotReferences": []}]}
+{"observedAt": "2026-10-24T16:26:48.094084+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 97, "lineCount": 2, "signals": [{"categories": ["load"], "slotReferences": []}]}
+{"observedAt": "2026-10-24T16:26:51.180556+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 575, "lineCount": 9, "signals": [{"categories": ["load", "save"], "slotReferences": []}, {"categories": ["load"], "slotReferences": []}, {"categories": ["load"], "slotReferences": []}, {"categories": ["load"], "slotReferences": []}]}
+{"observedAt": "2026-10-24T16:27:40.614171+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 33, "lineCount": 1, "signals": []}
+{"observedAt": "2026-10-24T16:27:43.282358+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 436, "lineCount": 4, "signals": [{"categories": ["menu"], "slotReferences": []}]}
+{"observedAt": "2026-10-24T16:27:44.363757+00:00", "event": "game-log-appended", "candidate": 1, "appendedBytes": 294, "lineCount": 4, "signals": [{"categories": ["load"], "slotReferences": []}, {"categories": ["load"], "slotReferences": []}]}
+{"observedAt": "2026-10-24T16:33:06.853929+00:00", "event": "observer-stopped", "reason": "research-pass-ended-for-mvp-implementation"}

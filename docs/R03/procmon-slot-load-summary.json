@@ -1,0 +1,90 @@
+{
+  "kind": "sanitized Process Monitor file-I/O evidence; no raw paths or account IDs",
+  "sourceSha256": "1c6806948b7ca1a4411d63678d2e124ce9e84f65d61bc769fce331c1cffe512d",
+  "sourceRows": 171,
+  "allRowsFromGame": true,
+  "firstMatchingEvent": "17:26:45.4860554",
+  "lastMatchingEvent": "17:26:49.1493223",
+  "clock": "CSV local time of day; no date/offset in export; not aligned precisely to WSL timestamps",
+  "captureStages": "user-reported save/quit, menu and slot screen, slot-2 load; no per-stage Procmon markers",
+  "operationCounts": {
+    "CreateFile": 46,
+    "QueryNetworkOpenInformationFile": 17,
+    "CloseFile": 37,
+    "WriteFile": 5,
+    "FlushBuffersFile": 1,
+    "QueryEAFile": 2,
+    "QueryBasicInformationFile": 13,
+    "SetBasicInformationFile": 2,
+    "QueryAttributeInformationVolume": 2,
+    "QueryRemoteProtocolInformation": 10,
+    "QuerySecurityFile": 12,
+    "QueryNameInformationFile": 2,
+    "SetSecurityFile": 2,
+    "QueryStreamInformationFile": 2,
+    "FileSystemControl": 6,
+    "SetRenameInformationEx": 4,
+    "QueryDirectory": 4,
+    "QueryStandardInformationFile": 2,
+    "ReadFile": 2
+  },
+  "slotDataOperations": [
+    {
+      "row": 65,
+      "timeOfDayAsExported": "17:26:45.5092033",
+      "operation": "WriteFile",
+      "slotFile": "user2.dat.new",
+      "result": "SUCCESS",
+      "offset": 0,
+      "length": 56710
+    },
+    {
+      "row": 103,
+      "timeOfDayAsExported": "17:26:45.5169927",
+      "operation": "SetRenameInformationEx",
+      "slotFile": "user2.dat",
+      "result": "SUCCESS",
+      "referencedSlotFiles": [
+        "user2.dat.bak1"
+      ]
+    },
+    {
+      "row": 107,
+      "timeOfDayAsExported": "17:26:45.5173449",
+      "operation": "SetRenameInformationEx",
+      "slotFile": "user2.dat.new",
+      "result": "SUCCESS",
+      "referencedSlotFiles": [
+        "user2.dat"
+      ]
+    },
+    {
+      "row": 111,
+      "timeOfDayAsExported": "17:26:45.5176620",
+      "operation": "WriteFile",
+      "slotFile": "user2.dat",
+      "result": "SUCCESS",
+      "offset": 0,
+      "length": 57344
+    },
+    {
+      "row": 154,
+      "timeOfDayAsExported": "17:26:49.1482877",
+      "operation": "ReadFile",
+      "slotFile": "user1.dat",
+      "result": "SUCCESS",
+      "offset": 0,
+      "length": 387398
+    },
+    {
+      "row": 170,
+      "timeOfDayAsExported": "17:26:49.1492975",
+      "operation": "ReadFile",
+      "slotFile": "user2.dat",
+      "result": "SUCCESS",
+      "offset": 0,
+      "length": 56710
+    }
+  ],
+  "interpretation": "Both existing slots read during menu sequence. No separate later slot-2 read present in filtered export. Caching is a hypothesis, not proven load identity."
+}

@@ -1,0 +1,11 @@
+{
+  "kind":"authored oracle transcripts, not measured game events; times are illustrative milliseconds",
+  "cases":[
+    {"id":"pickup-before-save","events":[[0,"session:A item:false persisted:false"],[100,"pickup:A item:true persisted:false"],[500,"duplicate pickup:A item:true persisted:false"],[10000,"save:A item:true persisted:true"]],"expected":"publish one acquisition from supported session signal before save; a disk observer cannot prove it at t=100"},
+    {"id":"consumption","events":[[0,"session:A quantity:1"],[100,"consume:A quantity:0"]],"expected":"quantity decreases; do not erase independently evidenced acquisition history or label a negative delta a pickup"},
+    {"id":"discovery","events":[[0,"session:A room-X:unknown map-R:false"],[100,"visit:A room-X:true"],[200,"purchase-map:A map-R:true"],[300,"reveal:A room-Y:true"]],"expected":"three distinct facts; visiting room-X never reveals all region-R or proves map purchase"},
+    {"id":"death-reload","events":[[0,"session:A generation:1 saved-item:false"],[100,"pickup:A generation:1 item:true"],[200,"death"],[300,"reload:A generation:2 item:false"],[400,"late pickup:A generation:1 item:true"]],"expected":"replace state from confirmed reload; reject stale generation-1 event; never union rollback history"},
+    {"id":"slot-switch","events":[[0,"session:A generation:1 item:true"],[100,"return-to-menu"],[200,"load:B generation:2 item:false"],[300,"late event:A generation:1"]],"expected":"clear active owner at return; replace with B only after confirmed load; discard A events"},
+    {"id":"signal-gap","events":[[0,"session:A signal:healthy"],[100,"signal:unreadable"],[5000,"signal:unreadable"]],"expected":"mark unavailable/stale within proposed health target; never synthesize false values"}
+  ]
+}

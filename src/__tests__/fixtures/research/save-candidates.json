@@ -1,0 +1,12 @@
+{
+  "provenance": "Original synthetic values authored for R04 on 2026-10-24. Field names are candidate facts from the pinned reference tracker. Not a captured or game-loadable save.",
+  "cases": [
+    {"id":"present-true","decoded":{"playerData":{"completionPercentage":12,"playTime":3661,"geo":123,"ShellShards":45,"PurchasedBonebottomFaithToken":true},"sceneData":{}},"expected":{"completionPercentage":12,"playTime":3661,"geo":123,"ShellShards":45,"item":"true"}},
+    {"id":"present-false","decoded":{"playerData":{"completionPercentage":0,"playTime":0,"geo":0,"ShellShards":0,"PurchasedBonebottomFaithToken":false},"sceneData":{}},"expected":{"completionPercentage":0,"playTime":0,"geo":0,"ShellShards":0,"item":"false"}},
+    {"id":"partial-absent","decoded":{"playerData":{},"sceneData":{}},"expected":{"completionPercentage":null,"playTime":null,"geo":null,"ShellShards":null,"item":"unknown"}},
+    {"id":"wrong-field-type","decoded":{"playerData":{"geo":"123"},"sceneData":{}},"expectedError":"schema"},
+    {"id":"wrong-item-type","decoded":{"playerData":{"PurchasedBonebottomFaithToken":0},"sceneData":{}},"expectedError":"schema"},
+    {"id":"wrong-root","decoded":[],"expectedError":"schema"},
+    {"id":"future-version","decoded":{"playerData":{"version":"future-unsupported"},"sceneData":{}},"expectedError":"unsupported-version"}
+  ]
+}

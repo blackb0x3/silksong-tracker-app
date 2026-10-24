@@ -1,0 +1,14 @@
+{
+  "kind": "authored counterexamples and required oracle; NOT captured game events",
+  "cases": [
+    {"id":"newer-inactive", "disk":{"A":10,"B":20}, "events":["menu.select:A","load.begin:A","load.complete:A","play:A"], "expected":"A only with confirmed load evidence; disk-only unknown"},
+    {"id":"identical-timestamps-A", "disk":{"A":20,"B":20}, "events":["load.complete:A","play:A"], "expected":"A with evidence; disk-only unknown"},
+    {"id":"identical-timestamps-B", "disk":{"A":20,"B":20}, "events":["load.complete:B","play:B"], "expected":"B with evidence; disk-only unknown"},
+    {"id":"selection-cancel", "disk":{"A":10,"B":20}, "events":["menu.select:B","menu.cancel"], "expected":"no active session"},
+    {"id":"load-fails", "disk":{"A":10}, "events":["menu.select:A","load.begin:A","load.failed","menu"], "expected":"no active session; never publish A"},
+    {"id":"switch-without-save", "disk":{"A":10,"B":20}, "events":["play:A","return.begin","menu","menu.select:B","load.begin:B","load.complete:B","play:B"], "expected":"invalidate A at return; publish B only after confirmation; disk remains unchanged"},
+    {"id":"multiple-profiles", "disk":{"profile-X/slot-1":10,"profile-Y/slot-1":10}, "events":["load.complete:profile-Y/slot-1"], "expected":"profile-Y plus slot-1; slot number alone insufficient"},
+    {"id":"late-attach", "disk":{"A":10,"B":20}, "events":["observer.attach-while-playing:A"], "expected":"unknown until coherent current identity and playing state read; no historical load event assumed"},
+    {"id":"process-restart", "disk":{"A":10}, "events":["play:A","process.exit","new-process.menu"], "expected":"invalidate prior process/session identity"}
+  ]
+}
