@@ -155,7 +155,7 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
             shell_shards: count(player, "ShellShards")?,
             permadeath_mode: count(player, "permadeathMode")?,
         },
-        items: vec![],
+        items: super::catalog::project(value)?,
         rooms: vec![],
         visited_scene_ids,
         visited_scenes_known: player.contains_key("scenesVisited"),

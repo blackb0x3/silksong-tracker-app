@@ -1,0 +1,386 @@
+//! Original projection of the attributed, bundled factual catalog.
+//! Missing records are unknown; inventory quantities never prove lifetime acquisition.
+use super::model::{Fact, Item};
+use serde::Deserialize;
+use serde_json::Value;
+use std::sync::OnceLock;
+
+#[derive(Deserialize)]
+struct Catalog {
+    entries: Vec<Entry>,
+}
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Entry {
+    id: String,
+    rules: Vec<Rule>,
+    kill_target: Option<u64>,
+}
+#[derive(Deserialize)]
+struct Rule {
+    kind: String,
+    args: Vec<Value>,
+}
+static CATALOG: OnceLock<Result<Catalog, &'static str>> = OnceLock::new();
+
+fn safe_quantity(value: &Value) -> Option<u64> {
+    value
+        .as_u64()
+        .filter(|quantity| *quantity <= 9_007_199_254_740_991)
+}
+
+fn boolean(value: Option<&Value>) -> Fact {
+    match value.and_then(Value::as_bool) {
+        Some(true) => Fact::Yes,
+        Some(false) => Fact::No,
+        None => Fact::Unknown,
+    }
+}
+fn any(facts: impl IntoIterator<Item = Fact>) -> Fact {
+    let mut result = Fact::No;
+    let mut seen = false;
+    for fact in facts {
+        seen = true;
+        match fact {
+            Fact::Yes => return Fact::Yes,
+            Fact::Unknown => result = Fact::Unknown,
+            Fact::No => {}
+        }
+    }
+    if seen { result } else { Fact::Unknown }
+}
+fn collection<'a>(player: &'a Value, name: &str, id: &str) -> Option<&'a Value> {
+    player
+        .get(name)?
+        .get("savedData")?
+        .as_array()?
+        .iter()
+        .find(|entry| entry.get("Name").and_then(Value::as_str) == Some(id))?
+        .get("Data")
+}
+fn scene<'a>(root: &'a Value, name: &str, rule: &Rule) -> Option<&'a Value> {
+    let room = rule.args.first()?.as_str()?;
+    let id = rule.args.get(1)?.as_str()?;
+    root.get("sceneData")?
+        .get(name)?
+        .get("serializedList")?
+        .as_array()?
+        .iter()
+        .find(|entry| {
+            entry.get("SceneName").and_then(Value::as_str) == Some(room)
+                && entry.get("ID").and_then(Value::as_str) == Some(id)
+        })?
+        .get("Value")
+}
+fn evaluate(root: &Value, rule: &Rule, target: Option<u64>) -> (Fact, Option<u64>) {
+    let unknown = (Fact::Unknown, None);
+    let Some(player) = root.get("playerData") else {
+        return unknown;
+    };
+    let Some(id) = rule.args.first().and_then(Value::as_str) else {
+        return unknown;
+    };
+    let field = player.get(id);
+    let fact = match rule.kind.as_str() {
+        "flag" => boolean(field),
+        "flagAnyOf" => any(rule
+            .args
+            .iter()
+            .map(|arg| boolean(arg.as_str().and_then(|key| player.get(key))))),
+        "flagMin" => match (
+            field.and_then(Value::as_f64),
+            rule.args.get(1).and_then(Value::as_f64),
+        ) {
+            (Some(actual), Some(required)) => {
+                if actual >= required {
+                    Fact::Yes
+                } else {
+                    Fact::No
+                }
+            }
+            _ => Fact::Unknown,
+        },
+        "flagReturn" => return (Fact::Unknown, field.and_then(safe_quantity)),
+        "tool" => any(rule.args.iter().map(|arg| {
+            boolean(
+                arg.as_str()
+                    .and_then(|key| collection(player, "Tools", key))
+                    .and_then(|data| data.get("IsUnlocked")),
+            )
+        })),
+        "crest" => {
+            boolean(collection(player, "ToolEquips", id).and_then(|data| data.get("IsUnlocked")))
+        }
+        "collectable" => {
+            return (
+                Fact::Unknown,
+                collection(player, "Collectables", id)
+                    .and_then(|data| data.get("Amount"))
+                    .and_then(safe_quantity),
+            );
+        }
+        "relic" => any([
+            boolean(collection(player, "Relics", id).and_then(|data| data.get("IsCollected"))),
+            boolean(
+                collection(player, "Relics", id).and_then(|data| data.get("HasSeenInRelicBoard")),
+            ),
+        ]),
+        "materium" => any([
+            boolean(
+                collection(player, "MateriumCollected", id)
+                    .and_then(|data| data.get("IsCollected")),
+            ),
+            boolean(
+                collection(player, "MateriumCollected", id)
+                    .and_then(|data| data.get("HasSeenInRelicBoard")),
+            ),
+        ]),
+        "mementoDeposit" => boolean(
+            collection(player, "MementosDeposited", id).and_then(|data| data.get("IsDeposited")),
+        ),
+        "quest" => boolean(
+            collection(player, "QuestCompletionData", id).and_then(|data| data.get("IsCompleted")),
+        ),
+        "quill" => {
+            return (
+                boolean(field),
+                player.get("QuillState").and_then(safe_quantity),
+            );
+        }
+        "journal" => {
+            let kills = player
+                .get("EnemyJournalKillData")
+                .and_then(|data| data.get("list"))
+                .and_then(Value::as_array)
+                .and_then(|entries| {
+                    entries
+                        .iter()
+                        .find(|entry| entry.get("Name").and_then(Value::as_str) == Some(id))
+                })
+                .and_then(|entry| entry.get("Record"))
+                .and_then(|record| record.get("Kills"))
+                .and_then(safe_quantity);
+            return (
+                match kills {
+                    Some(kills) if kills >= target.unwrap_or(0) => Fact::Yes,
+                    Some(_) => Fact::No,
+                    None => Fact::Unknown,
+                },
+                kills,
+            );
+        }
+        "sceneVisited" => match player.get("scenesVisited").and_then(Value::as_array) {
+            Some(rooms) if rooms.iter().all(Value::is_string) => {
+                if rooms.iter().any(|room| room.as_str() == Some(id)) {
+                    Fact::Yes
+                } else {
+                    Fact::No
+                }
+            }
+            _ => Fact::Unknown,
+        },
+        "sceneDataBool" => boolean(scene(root, "persistentBools", rule)),
+        "sceneDataInt" => match (
+            scene(root, "persistentInts", rule).and_then(Value::as_i64),
+            rule.args.get(2).and_then(Value::as_i64),
+        ) {
+            (Some(actual), Some(required)) => {
+                if actual == required {
+                    Fact::Yes
+                } else {
+                    Fact::No
+                }
+            }
+            _ => Fact::Unknown,
+        },
+        // Upstream labels cache/rock zero and sentinel semantics provisional.
+        // Unsupported rules remain visible without fabricated completion.
+        _ => Fact::Unknown,
+    };
+    (fact, None)
+}
+
+pub fn project(root: &Value) -> Result<Vec<Item>, &'static str> {
+    let catalog = CATALOG.get_or_init(|| {
+        serde_json::from_str(include_str!("../../../src/content/catalog.json"))
+            .map_err(|_| "invalid_catalog")
+    });
+    let catalog = catalog.as_ref().map_err(|error| *error)?;
+    Ok(catalog
+        .entries
+        .iter()
+        .map(|entry| {
+            let results: Vec<_> = entry
+                .rules
+                .iter()
+                .map(|rule| evaluate(root, rule, entry.kill_target))
+                .collect();
+            let quantity = results.iter().find_map(|(_, quantity)| *quantity);
+            Item {
+                id: entry.id.clone(),
+                acquired: any(results.into_iter().map(|(fact, _)| fact)),
+                quantity,
+            }
+        })
+        .collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn check(
+        root: &Value,
+        kind: &str,
+        args: Value,
+        target: Option<u64>,
+    ) -> Result<(Fact, Option<u64>), Box<dyn std::error::Error>> {
+        let rule: Rule = serde_json::from_value(json!({"kind":kind,"args":args}))?;
+        Ok(evaluate(root, &rule, target))
+    }
+    #[test]
+    fn families_preserve_positive_negative_and_unknown() -> Result<(), Box<dyn std::error::Error>> {
+        let root = json!({"playerData":{
+            "yes":true,"no":false,"bad":"true","level":2,"hasQuill":true,"QuillState":3,"scenesVisited":["Room"],
+            "Tools":{"savedData":[{"Name":"Tool","Data":{"IsUnlocked":true}}]},
+            "ToolEquips":{"savedData":[{"Name":"Crest","Data":{"IsUnlocked":false}}]},
+            "QuestCompletionData":{"savedData":[{"Name":"Quest","Data":{"IsCompleted":false,"IsAccepted":true}}]},
+            "Relics":{"savedData":[{"Name":"Relic","Data":{"IsCollected":true}}]},
+            "MateriumCollected":{"savedData":[{"Name":"Material","Data":{"HasSeenInRelicBoard":true}}]},
+            "MementosDeposited":{"savedData":[{"Name":"Memory","Data":{"IsDeposited":true}}]},
+            "EnemyJournalKillData":{"list":[{"Name":"Enemy","Record":{"Kills":3}}]}
+        },"sceneData":{"persistentBools":{"serializedList":[{"SceneName":"Room","ID":"Pickup","Value":true}]},"persistentInts":{"serializedList":[{"SceneName":"Room","ID":"Mimic","Value":-1}]}}});
+        for (kind, args, expected) in [
+            ("flag", json!(["yes"]), Fact::Yes),
+            ("flag", json!(["no"]), Fact::No),
+            ("flag", json!(["bad"]), Fact::Unknown),
+            ("flagAnyOf", json!(["no", "missing"]), Fact::Unknown),
+            ("flagAnyOf", json!(["missing", "yes"]), Fact::Yes),
+            ("flagMin", json!(["level", 2]), Fact::Yes),
+            ("flagMin", json!(["level", 3]), Fact::No),
+            ("tool", json!(["Tool"]), Fact::Yes),
+            ("crest", json!(["Crest"]), Fact::No),
+            ("quest", json!(["Quest"]), Fact::No),
+            ("relic", json!(["Relic"]), Fact::Yes),
+            ("materium", json!(["Material"]), Fact::Yes),
+            ("mementoDeposit", json!(["Memory"]), Fact::Yes),
+            ("quill", json!(["hasQuill"]), Fact::Yes),
+            ("sceneVisited", json!(["Room"]), Fact::Yes),
+            ("sceneVisited", json!(["Elsewhere"]), Fact::No),
+            ("sceneDataBool", json!(["Room", "Pickup"]), Fact::Yes),
+            ("sceneDataInt", json!(["Room", "Mimic", -1]), Fact::Yes),
+        ] {
+            assert_eq!(
+                check(&root, kind, args.clone(), None)?.0,
+                expected,
+                "{kind}"
+            );
+            assert_eq!(check(&json!({}), kind, args, None)?.0, Fact::Unknown);
+        }
+        assert_eq!(
+            check(&root, "journal", json!(["Enemy"]), Some(5))?,
+            (Fact::No, Some(3))
+        );
+        assert_eq!(
+            check(&root, "journal", json!(["Enemy"]), Some(3))?,
+            (Fact::Yes, Some(3))
+        );
+        for kind in ["sceneDataGeo", "sceneDataIntShards", "sceneDataIntRosaries"] {
+            assert_eq!(
+                check(&root, kind, json!(["Room", "Mimic"]), None)?.0,
+                Fact::Unknown
+            );
+        }
+        Ok(())
+    }
+    #[test]
+    fn malformed_records_and_wrong_rooms_do_not_become_false()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let root = json!({"playerData": {
+            "Tools": {"savedData": [{"Name":"Tool","Data":{"IsUnlocked":1}}]},
+            "Collectables": {"savedData": [{"Name":"Resource","Data":{"Amount":-1}}]},
+            "scenesVisited": ["Room", 42]
+        }, "sceneData": {"persistentBools":{"serializedList":[
+            {"SceneName":"Other","ID":"Pickup","Value":true},
+            {"SceneName":"Room","ID":"Pickup","Value":"false"}
+        ]}}});
+        for (kind, args) in [
+            ("tool", json!(["Tool"])),
+            ("collectable", json!(["Resource"])),
+            ("sceneVisited", json!(["Room"])),
+            ("sceneDataBool", json!(["Room", "Pickup"])),
+        ] {
+            assert_eq!(check(&root, kind, args, None)?, (Fact::Unknown, None));
+        }
+        assert_eq!(any([Fact::No, Fact::Unknown]), Fact::Unknown);
+        assert_eq!(any([Fact::Unknown, Fact::Yes]), Fact::Yes);
+        assert_eq!(any([Fact::No, Fact::No]), Fact::No);
+        Ok(())
+    }
+    #[test]
+    fn quantities_respect_the_ipc_safe_integer_boundary() -> Result<(), Box<dyn std::error::Error>>
+    {
+        for (value, expected) in [
+            (9_007_199_254_740_991_u64, Some(9_007_199_254_740_991_u64)),
+            (9_007_199_254_740_992_u64, None),
+            (u64::MAX, None),
+        ] {
+            let root = json!({"playerData":{
+                "counter":value,"hasQuill":true,"QuillState":value,
+                "Collectables":{"savedData":[{"Name":"Resource","Data":{"Amount":value}}]},
+                "EnemyJournalKillData":{"list":[{"Name":"Enemy","Record":{"Kills":value}}]}
+            }});
+            for (kind, args) in [
+                ("flagReturn", json!(["counter"])),
+                ("quill", json!(["hasQuill"])),
+                ("collectable", json!(["Resource"])),
+                ("journal", json!(["Enemy"])),
+            ] {
+                assert_eq!(check(&root, kind, args, None)?.1, expected, "{kind}");
+            }
+            if expected.is_none() {
+                assert_eq!(
+                    check(&root, "journal", json!(["Enemy"]), Some(1))?.0,
+                    Fact::Unknown
+                );
+            }
+        }
+        Ok(())
+    }
+    #[test]
+    fn consumed_quantity_does_not_erase_location_and_rollback_replaces_it()
+    -> Result<(), Box<dyn std::error::Error>> {
+        for amount in [3, 0] {
+            let root = json!({"playerData":{"Collectables":{"savedData":[{"Name":"Mossberry","Data":{"Amount":amount}}]}},"sceneData":{"persistentBools":{"serializedList":[{"SceneName":"Tut_02","ID":"moss_berry_fruit","Value":true}]}}});
+            let items = project(&root)?;
+            let berry = items
+                .iter()
+                .find(|item| item.id == "item.mossberries.mossberry-1")
+                .ok_or("missing berry catalog entry")?;
+            assert_eq!(berry.acquired, Fact::Yes);
+            assert_eq!(
+                check(&root, "collectable", json!(["Mossberry"]), None)?,
+                (Fact::Unknown, Some(amount))
+            );
+        }
+        let rolled_back = project(
+            &json!({"playerData":{},"sceneData":{"persistentBools":{"serializedList":[{"SceneName":"Tut_02","ID":"moss_berry_fruit","Value":false}]}}}),
+        )?;
+        assert_eq!(
+            rolled_back
+                .iter()
+                .find(|item| item.id == "item.mossberries.mossberry-1")
+                .ok_or("missing berry")?
+                .acquired,
+            Fact::No
+        );
+        assert!(project(&json!({}))?.len() > 1400);
+        assert!(
+            project(&json!({}))?
+                .iter()
+                .all(|item| item.acquired == Fact::Unknown)
+        );
+        Ok(())
+    }
+}

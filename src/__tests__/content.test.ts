@@ -22,3 +22,13 @@ describe("canonical content", () => {
     expect(() => validateContentPack(contentFixture, new Set())).toThrow("Missing bundled");
   });
 });
+
+describe("bundled completion catalog", () => {
+  it("validates all bundled identities, rules and relationships", async () => {
+    const { catalog } = await import("../lib/catalog");
+    expect(catalog.entries).toHaveLength(1455);
+    expect(catalog.categories).toHaveLength(26);
+    expect(catalog.entries.every(entry => entry.rules.length > 0)).toBe(true);
+    expect(catalog.entries.filter(entry => entry.categoryId === "category.mossberries")).toHaveLength(7);
+  });
+});

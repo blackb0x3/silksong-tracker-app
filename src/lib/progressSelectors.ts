@@ -1,0 +1,22 @@
+import type { CatalogEntry } from "./catalog";
+import type { SavedProgress } from "./ipc";
+export type ItemState = SavedProgress["items"][number];
+export type ProgressFilters = { acts: string[]; status: string; query: string; spoilers: boolean };
+/** Only evidenced numeric values are labelled; future values stay unknown. */
+export function gameMode(value: number | null | undefined): "classic" | "steel" | "unknown" {
+  return value === 0 ? "classic" : value === 1 ? "steel" : "unknown";
+}
+export function concealed(entry: CatalogEntry, state: ItemState | undefined, spoilers: boolean) {
+  return entry.spoiler && !spoilers && state?.acquired !== "yes";
+}
+export function matchesFilters(entry: CatalogEntry, state: ItemState | undefined, filters: ProgressFilters) {
+  if (!entry.acts.some(act => filters.acts.includes(act))) return false;
+  if (filters.status !== "all" && (state?.acquired ?? "unknown") !== filters.status) return false;
+  if (!filters.query.trim()) return true;
+  if (concealed(entry, state, filters.spoilers)) return false;
+  return `${entry.label} ${entry.section}`.toLowerCase().includes(filters.query.trim().toLowerCase());
+}
+export function formatPlayTime(seconds: number | null) {
+  if (seconds === null) return "Unknown";
+  return `${Math.floor(seconds / 3600).toLocaleString()}h ${Math.floor(seconds % 3600 / 60)}m`;
+}

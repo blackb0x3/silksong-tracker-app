@@ -1,7 +1,7 @@
-import type { ContentPack } from "../../lib/content";
+import { contentPackSchema } from "../../lib/content";
 
 // Original synthetic relationships. These are not Pharloom locations or game facts.
-export const contentFixture: ContentPack = {
+export const contentFixture = contentPackSchema.parse({
   version: 1,
   provenance: [{ id: "source.synthetic", author: "Project", license: "MIT", evidence: "Original test fixture" }],
   assets: [{ id: "asset.region", path: "test/region.svg", provenanceId: "source.synthetic" }],
@@ -13,4 +13,4 @@ export const contentFixture: ContentPack = {
     { id: "placement.a", entryId: "item.test", roomId: "room.a", acts: ["1"], point: { x: 1, y: 2 }, provenanceId: "source.synthetic" },
     { id: "placement.b", entryId: "item.test", roomId: "room.b", acts: ["2"], point: { x: 3, y: 4 }, provenanceId: "source.synthetic" },
   ],
-};
+});

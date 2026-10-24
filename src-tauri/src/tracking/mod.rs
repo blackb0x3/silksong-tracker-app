@@ -1,5 +1,6 @@
 mod acquisition;
 mod cache;
+mod catalog;
 mod decoder;
 pub mod discovery;
 pub mod export;

@@ -24,3 +24,50 @@ button:disabled { opacity: .55; cursor: default; }
 
 textarea { width: 100%; box-sizing: border-box; color: inherit; background: #11151b; font: .875rem monospace; resize: vertical; }
 .save-path { overflow-wrap: anywhere; }
+
+.app-shell { max-width: 96rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 3rem); }
+h1 { margin: .3rem 0 1.5rem; font-family: Georgia, serif; letter-spacing: -.03em; }
+h2, h3 { line-height: 1.3; }
+.main-tabs { display: flex; gap: .5rem; border-bottom: 1px solid #414854; padding-bottom: .5rem; }
+.main-tabs button { border: 0; padding: .65rem 1.2rem; background: transparent; }
+.main-tabs [aria-current], .section-nav [aria-pressed="true"] { background: #3a3831; color: #efcf91; }
+.completion-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; padding-top: 1rem; }
+.section-nav { position: sticky; top: 1rem; align-self: start; }
+.section-nav button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: .7rem .8rem; }
+.section-nav button:hover { background: #303743; }
+.tracker-heading, .category-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.tracker-heading h2 { font: 2rem Georgia, serif; margin: .25rem 0 1rem; }
+.mode-badge { padding: .3rem .8rem; border: 1px solid #7a6b51; border-radius: 2rem; white-space: nowrap; color: #e6cc9b; }
+.stat-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.stat-cards > div { padding: 1rem; border: 1px solid #424a55; border-radius: .6rem; background: #222832; }
+.stat-cards strong { display: block; font: 2rem Georgia, serif; color: #e8cf9c; }
+.stat-cards span, .coverage-note { font-size: .85rem; color: #b7bec9; }
+.tracker-filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; background: #222832; padding: 1rem; border-radius: .6rem; }
+.tracker-filters label { display: flex; flex-direction: column; font-size: .85rem; }
+.tracker-filters label:first-child { flex: 1; min-width: 12rem; }
+.tracker-filters .check-label { flex-direction: row; gap: .4rem; align-items: center; padding-bottom: .5rem; }
+.collection-category { margin-block: 1rem 2rem; border: 0; }
+.category-heading h3 { margin: 0; }
+.category-heading span { color: #b7bec9; }
+.collection-category progress { width: 100%; height: .3rem; accent-color: #d6b77a; margin: .75rem 0 1rem; }
+.item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .7rem; }
+.item-card { display: flex; flex-direction: column; align-items: center; padding: 1rem .7rem; min-height: 9rem; margin: 0; border: 1px solid #46505d; background: #222832; text-align: center; transition: border-color .15s, background .15s; }
+.item-card:hover { background: #303843; border-color: #dfc18b; }
+.item-card.state-yes { border-color: #688b72; background: #23332e; }
+.item-symbol { font-size: 1.8rem; color: #d6b77a; line-height: 1.6; }
+.item-name { font-size: .9rem; flex: 1; }
+.item-status { font-size: .75rem; color: #b7bec9; margin-top: .5rem; }
+.item-dialog { background: #222832; color: #eeeae2; border: 1px solid #907d5d; border-radius: .75rem; padding: 2rem; max-width: min(36rem, calc(100vw - 6rem)); max-height: 80vh; overflow-y: auto; }
+.item-dialog::backdrop { background: #080c12cc; }
+.dialog-close { float: right; font-size: 1.5rem; line-height: 1; }
+.item-dialog dd { margin: 0 0 .7rem; color: #c5cdd8; }
+.item-dialog code { overflow-wrap: anywhere; }
+.item-state { color: #d6b77a; }
+.item-state.state-yes { color: #a4d5b1; }
+@media (max-width: 800px) { .completion-layout { grid-template-columns: 1fr; gap: .5rem; } .section-nav { position: static; display: flex; flex-wrap: wrap; gap: .25rem; } .section-nav p { width: 100%; } .section-nav button { width: auto; } .stat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .item-card { transition: none; } }
+.act-filter { display: flex; align-items: center; gap: .4rem; border: 1px solid #414854; padding: .2rem .5rem; border-radius: .3rem; }
+.tracker-filters .act-filter label { flex-direction: row; min-width: 0; gap: .2rem; }
+.act-filter button { padding: .1rem .3rem; }
+a { color: #e2c58f; }
+.category-jumps { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; font-size: .85rem; }

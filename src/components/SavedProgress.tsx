@@ -1,3 +1,4 @@
+import { formatPlayTime } from "../lib/progressSelectors";
 import { useState } from "react";
 import { retryTracking } from "../lib/ipc";
 import { trackingStore } from "../lib/trackingStore";
@@ -36,11 +37,11 @@ export function SavedProgress() {
       <dl className="progress-summary">
         <div><dt>Rosaries</dt><dd>{value(progress.summary.rosaries)}</dd></div>
         <div><dt>Shell Shards</dt><dd>{value(progress.summary.shellShards)}</dd></div>
-        <div><dt>Saved play time (seconds)</dt><dd>{value(progress.summary.playTime)}</dd></div>
+        <div><dt>Saved play time</dt><dd>{formatPlayTime(progress.summary.playTime)}</dd></div>
         <div><dt>Save-reported completion (%)</dt><dd>{value(progress.summary.completionPercentage)}</dd></div>
         <div><dt>Visited scene records</dt><dd>{progress.visitedScenesKnown ? progress.visitedSceneIds.length : "Unknown"}</dd></div>
       </dl>
-      <p className="muted">Scene visits do not establish map ownership or revealed map geometry. Full item and map coverage is not available yet.</p>
+      <p className="muted">Completion records below use persisted save evidence. Scene visits do not establish map ownership.</p>
     </>}
   </section>;
 }
