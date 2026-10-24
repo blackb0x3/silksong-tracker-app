@@ -8,7 +8,41 @@ export function MapViewport({ extent, label, view, setView, children, onReset }:
   const panel = useRef<HTMLDivElement>(null);
   const canvas = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
-  const [fullscreenError, setFullscreenError] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [fullscreenPending, setFullscreenPending] = useState(false);
+  const fullscreenRequest = useRef(false);
+  const [fullscreenError, setFullscreenError] = useState<string | null>(null);
+  useEffect(() => {
+    const element = panel.current;
+    if (!element) return;
+    const owner = element.ownerDocument;
+    const synchronize = () => setFullscreen(owner.fullscreenElement === element);
+    owner.addEventListener("fullscreenchange", synchronize);
+    return () => owner.removeEventListener("fullscreenchange", synchronize);
+  }, []);
+  const toggleFullscreen = async () => {
+    const element = panel.current;
+    if (!element || fullscreenRequest.current) return;
+    const owner = element.ownerDocument;
+    const exiting = owner.fullscreenElement === element;
+    setFullscreenError(null);
+    if (exiting ? !owner.exitFullscreen : !element.requestFullscreen) {
+      setFullscreenError("Fullscreen is unavailable in this window.");
+      return;
+    }
+    fullscreenRequest.current = true;
+    setFullscreenPending(true);
+    try {
+      if (exiting) await owner.exitFullscreen();
+      else await element.requestFullscreen();
+    } catch {
+      setFullscreenError("Could not change fullscreen mode. Try again.");
+    } finally {
+      setFullscreen(owner.fullscreenElement === element);
+      fullscreenRequest.current = false;
+      setFullscreenPending(false);
+    }
+  };
   useEffect(() => {
     const element = canvas.current;
     if (!element) return;
@@ -29,9 +63,9 @@ export function MapViewport({ extent, label, view, setView, children, onReset }:
       <button onClick={reset}>Fit / reset</button>
       <button onClick={() => pan(-.1, 0)} aria-label="Pan left">←</button><button onClick={() => pan(.1, 0)} aria-label="Pan right">→</button>
       <button onClick={() => pan(0, -.1)} aria-label="Pan up">↑</button><button onClick={() => pan(0, .1)} aria-label="Pan down">↓</button>
-      <button onClick={() => { const result = panel.current?.requestFullscreen?.(); if (result) void result.catch(() => setFullscreenError(true)); else setFullscreenError(true); }}>Fullscreen</button>
+      <button aria-pressed={fullscreen} disabled={fullscreenPending} onClick={() => { void toggleFullscreen(); }}>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</button>
     </div>
-    {fullscreenError && <p role="status">Fullscreen is unavailable in this window.</p>}
+    {fullscreenError && <p role="status">{fullscreenError}</p>}
     <svg ref={canvas} className="room-canvas" viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} tabIndex={0} role="group" aria-label={label}
       onKeyDown={event => {
         if (event.target !== event.currentTarget) return;
