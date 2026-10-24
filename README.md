@@ -1,8 +1,39 @@
 # silksong-tracker-app
 
 An offline Silksong desktop companion built with Tauri 2, React, TypeScript, and
-Rust. This repository is the initial scaffold: a minimal app shell, validated IPC,
-safe logging, keychain storage infrastructure, tests, and build automation.
+Rust. The first persisted-save workflow now supports choosing and remembering a
+Windows Steam account/slot, automatically rereading its saved progress, and
+inspecting saves locally. Full item coverage and the Pharloom map remain blocked
+on permitted content and evidenced field/location mappings.
+
+## Current tracking scope
+
+- Choose a discovered account/slot once; the choice is restored on relaunch.
+  Switching slots in-game does not change the tracker selection automatically.
+- The decoder recognizes the observed save envelope and save-reported version
+  `1.0.30000`. Unknown formats/versions are reported explicitly. This is observed
+  schema compatibility, not independent certification of an executable build.
+- Saved Rosaries, Shell Shards, play time, completion percentage and visited-scene
+  records refresh automatically. Missing fields remain unknown. Raw scene names
+  are not treated as canonical room geometry, map ownership or revelation.
+- Reads are bounded and require two matching reads. Partial/unavailable saves
+  retain the previous valid progress with a visible status. Cached progress from
+  a prior launch is labelled separately from a fresh read.
+- Optional binary/JSON inspection is read-only and isolated from tracking.
+  Copy/export requires an explicit action. Export creates a new JSON file outside
+  the known save folder; it cannot overwrite an existing file.
+- Reset affects only selected app-owned caches/preferences or the current
+  inspection. Actual saves and OS Stored Variables are not changed.
+
+Discovery is implemented for native Windows Steam only. Linux/WSL and macOS
+report automatic discovery as unsupported; compatible files can still be
+inspected explicitly. Native Windows integration and desktop dialog execution
+have not been exercised by this Linux/WSL unit-test run. Automatic active-slot
+identification and live position are deferred. See
+[implementation status](docs/implementation-status.md) for evidence and blockers.
+
+Only one tracker instance can hold its app-data storage lock at a time. Close the
+existing instance before starting another against the same application directory.
 
 ## Development
 
@@ -50,6 +81,7 @@ src-tauri/
     main.rs                   Binary entrypoint
     commands.rs               App metadata IPC
     stored_variables.rs       OS keychain IPC and validation tests
+    tracking/                 Discovery, decoding, snapshots, storage and inspection
   capabilities/               Local main-window permissions
   icons/                      Local Tabler-based source and generated app icons
   Cargo.toml                  Backend dependencies and lint policy
@@ -62,8 +94,8 @@ RELEASING.md                  Explicitly authorized release procedure
 ```
 
 Frontend services validate every successful IPC response with Zod. Commands use
-explicit main-window capabilities; no remote content, filesystem, shell, or opener
-permissions are granted. Production CSP restricts connections to local IPC.
+explicit main-window capabilities; no remote content or general-purpose frontend
+filesystem, shell, or opener permissions are granted. Production CSP restricts connections to local IPC.
 
 Stored Variables are small named strings in the OS credential store (Windows
 Credential Manager, macOS Keychain, Linux Secret Service). Names are 1–64 ASCII
@@ -129,7 +161,8 @@ Check the generated icon at small sizes when editing the source.
 The app must load game content and track items/progress without Internet access.
 All required maps, item icons, descriptions, and other game content must ship
 locally; no CDN, remote API, or first-run content download may be needed for these
-workflows. Game data and tracking logic are not implemented in this scaffold yet.
+workflows. The current saved-summary/inspection workflow is local; full game
+content and map coverage are not implemented yet.
 
 Keep the eventual content bundle as small as practical: include only needed
 assets, remove duplicate content, use suitable compressed image/data formats,
@@ -145,15 +178,15 @@ No offline WebView2 installer or fixed runtime is added for this requirement.
 Combine the workflows of the
 [Silksong Tracker](https://th3r3dfox.github.io/silksong-tracker/) and
 [MapGenie's Pharloom map](https://mapgenie.io/hollow-knight-silksong/maps/pharloom)
-into one local source of truth. The eventual backend will own the active-save
-session and normalized tracker state; map and progress views will consume the
-same validated snapshots/events instead of maintaining independent copies.
+into one local source of truth. The backend now owns the selected account/slot,
+tracking generation and normalized saved progress. Future map and category views
+must consume those same snapshots.
 
-Save detection, save decoding, item events, map rendering, datasets, and tracking
-logic are intentionally unimplemented. The future detector must establish which
-slot was actually loaded from the in-game menu without a file picker. Choosing
-the newest modified save is not an accepted substitute. The mechanism and game
-integration requirements still need investigation and fixtures before design.
+The remembered-slot workflow is the personal MVP adaptation. A future detector
+must establish which slot was actually loaded from the in-game menu. Choosing
+the newest modified save remains an invalid substitute. Full catalog, canonical
+room mapping, accurate permitted geometry and per-location completion evidence
+are still needed before the combined tracker/map can be completed.
 
 No code, maps, or game data from the reference tools are bundled. Review reuse
 permissions and attribution before importing any assets or datasets. Development
