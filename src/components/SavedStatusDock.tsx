@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTrackingSnapshot } from "../hooks/useTrackingSnapshot";
 import { catalog } from "../lib/catalog";
 import { formatPlayTime, gameMode, goalCounts } from "../lib/progressSelectors";
@@ -15,16 +15,23 @@ export function SavedStatusDock({ active, navigate, openSettings, onHeightChange
   active: AppTab; navigate: (tab: AppTab) => void; openSettings: () => void; onHeightChange: (height: number) => void;
 }) {
   const footer = useRef<HTMLElement>(null);
+  const [inFlow, setInFlow] = useState(false);
   useEffect(() => {
     const node = footer.current;
     if (!node || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => {
+    const measure = () => {
       const height = node.getBoundingClientRect().height;
-      onHeightChange(height);
-      document.documentElement.style.setProperty("--dock-reserve", `${height + 24}px`);
-    });
+      const flow = height > window.innerHeight * .3;
+      setInFlow(flow);
+      const occlusion = flow ? 0 : height;
+      onHeightChange(occlusion);
+      document.documentElement.style.setProperty("--dock-reserve", `${occlusion + 24}px`);
+    };
+    const observer = new ResizeObserver(measure);
     observer.observe(node);
-    return () => { observer.disconnect(); document.documentElement.style.removeProperty("--dock-reserve"); };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => { window.removeEventListener("resize", measure); observer.disconnect(); document.documentElement.style.removeProperty("--dock-reserve"); };
   }, [onHeightChange]);
   const { snapshot, unavailable } = useTrackingSnapshot();
   const progress = snapshot?.progress;
@@ -32,7 +39,7 @@ export function SavedStatusDock({ active, navigate, openSettings, onHeightChange
   const counts = useMemo(() => goalCounts(catalog.entries.filter(entry => entry.mode === "all" || mode === "unknown" || entry.mode === mode), new Map(progress?.items.map(item => [item.id, item]))), [progress, mode]);
   const status = unavailable ? "Tracker connection unavailable" : snapshot ? labels[snapshot.health] : "Connecting to saved progress";
   const number = (value: number | null | undefined) => value == null ? "Unknown" : value.toLocaleString();
-  return <footer ref={footer} className="saved-status-dock">
+  return <footer ref={footer} className={`saved-status-dock${inFlow ? " saved-status-dock-in-flow" : ""}`}>
     <div className="saved-status-line"><p role="status">{snapshot?.selection ? `Slot ${snapshot.selection.slot} · ` : ""}{status}{snapshot?.freshness === "cached" ? " · Cached progress" : ""}</p><button onClick={openSettings}>Save settings</button></div>
     <div className="dock-instruments">
       <dl className="dock-stats"><div><dt>Game</dt><dd>{progress?.summary.completionPercentage == null ? "Unknown" : `${number(progress.summary.completionPercentage)}%`}</dd></div><div><dt>Saved play</dt><dd>{formatPlayTime(progress?.summary.playTime ?? null)}</dd></div><div><dt>Rosaries</dt><dd>{number(progress?.summary.rosaries)}</dd></div></dl>

@@ -1,5 +1,5 @@
 import { RoomMap } from "./RoomMap";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState, type CSSProperties } from "react";
 import { CompletionTracker } from "./CompletionTracker";
 import { SaveInspection } from "./SaveInspection";
 import { SaveHelp } from "./SaveHelp";
@@ -29,7 +29,8 @@ export function AppMainLayout() {
   const clearProgressTarget = useCallback(() => setProgressTarget(null), []);
   const navigation = useMemo(() => ({ showLocation, showProgress, progressTarget, clearProgressTarget }), [showLocation, showProgress, progressTarget, clearProgressTarget]);
   return <AppNavigationContext value={navigation}><HeaderActionsContext value={actionsHost}>
-    <main className={`app-shell app-view-${tab.replaceAll(" ", "-").toLowerCase()}`} style={{ paddingBottom: dockHeight + 32 }}>
+    <SavedStatusDock onHeightChange={setDockHeight} active={tab} navigate={setTab} openSettings={() => setSettingsOpen(true)} />
+    <main className={`app-shell app-view-${tab.replaceAll(" ", "-").toLowerCase()}`} style={{ paddingBottom: dockHeight + 32, "--app-dock-height": `${dockHeight}px` } as CSSProperties}>
       <PageHeader title={titles[tab]} subtitle={tab === "Room atlas" ? "Offline companion" : "Silksong Tracker · Offline companion"} actionsRef={setActionsHost} />
       <div className="tab-content" aria-labelledby="app-page-title">
         {!snapshot?.selection && <TrackingPanel />}
@@ -39,7 +40,6 @@ export function AppMainLayout() {
         {tab === "Help" && <SaveHelp />}
       </div>
     </main>
-    <SavedStatusDock onHeightChange={setDockHeight} active={tab} navigate={setTab} openSettings={() => setSettingsOpen(true)} />
     {settingsOpen && <DetailsDialog title="Save settings" closeLabel="Close save settings" close={() => setSettingsOpen(false)}><SaveSelection /><SavedProgress /></DetailsDialog>}
   </HeaderActionsContext></AppNavigationContext>;
 }

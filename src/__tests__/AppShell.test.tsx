@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { AppMainLayout } from "../components/AppMainLayout";
 import { HeaderActions } from "../components/PageHeader";
@@ -63,4 +63,33 @@ it("retains cached labelling while saved summary values change", () => {
   view.rerender(<AppMainLayout />);
   expect(screen.getByRole("status")).not.toHaveTextContent("Cached");
   expect(screen.getByRole("status")).toHaveTextContent("Watching saved progress");
+});
+
+it("moves an oversized dock into document flow and restores fixed space after resizing", () => {
+  vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot: trackingSnapshotSchema.parse(empty), unavailable: false });
+  let measure = () => {};
+  const disconnect = vi.fn();
+  vi.stubGlobal("ResizeObserver", class {
+    constructor(callback: () => void) { measure = callback; }
+    observe() {}
+    disconnect = disconnect;
+  });
+  let height = 424;
+  const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(() => ({ height, width: 1100, top: 0, left: 0, right: 1100, bottom: height, x: 0, y: 0, toJSON() {} }));
+  const view = render(<AppMainLayout />);
+  expect(screen.getByRole("contentinfo")).toHaveClass("saved-status-dock-in-flow");
+  expect(screen.getByRole("contentinfo").nextElementSibling).toBe(screen.getByRole("main"));
+  expect(screen.getByRole("main").style.getPropertyValue("--app-dock-height")).toBe("0px");
+  expect(screen.getByRole("navigation")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Save settings" })).toBeInTheDocument();
+  height = 96;
+  act(() => measure());
+  expect(screen.getByRole("contentinfo")).not.toHaveClass("saved-status-dock-in-flow");
+  expect(screen.getByRole("main").style.getPropertyValue("--app-dock-height")).toBe("96px");
+  expect(document.documentElement.style.getPropertyValue("--dock-reserve")).toBe("120px");
+  view.unmount();
+  expect(disconnect).toHaveBeenCalled();
+  expect(document.documentElement.style.getPropertyValue("--dock-reserve")).toBe("");
+  bounds.mockRestore();
+  vi.unstubAllGlobals();
 });
