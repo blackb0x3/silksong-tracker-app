@@ -1,0 +1,102 @@
+[
+  {
+    "label": "baseline",
+    "run": 0,
+    "progressMs": 248.32956199999995,
+    "atlasMs": 252.10980800000004,
+    "heapBytes": 13597124,
+    "domNodes": 17602,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  },
+  {
+    "label": "redesign",
+    "run": 0,
+    "progressMs": 242.68801299999984,
+    "atlasMs": 290.38975200000004,
+    "heapBytes": 13682464,
+    "domNodes": 17628,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  },
+  {
+    "label": "baseline",
+    "run": 1,
+    "progressMs": 255.19357999999988,
+    "atlasMs": 311.8193170000002,
+    "heapBytes": 13599024,
+    "domNodes": 17602,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  },
+  {
+    "label": "redesign",
+    "run": 1,
+    "progressMs": 235.2869179999998,
+    "atlasMs": 291.83190300000024,
+    "heapBytes": 13681808,
+    "domNodes": 17628,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  },
+  {
+    "label": "baseline",
+    "run": 2,
+    "progressMs": 245.78318200000012,
+    "atlasMs": 305.12472300000036,
+    "heapBytes": 13598612,
+    "domNodes": 17602,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  },
+  {
+    "label": "redesign",
+    "run": 2,
+    "progressMs": 239.38212199999998,
+    "atlasMs": 378.1995230000002,
+    "heapBytes": 13682148,
+    "domNodes": 17628,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  },
+  {
+    "label": "baseline",
+    "run": 3,
+    "progressMs": 236.7548139999999,
+    "atlasMs": 322.5453100000004,
+    "heapBytes": 13597708,
+    "domNodes": 17602,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  },
+  {
+    "label": "redesign",
+    "run": 3,
+    "progressMs": 242.53132900000037,
+    "atlasMs": 356.5750229999994,
+    "heapBytes": 13681200,
+    "domNodes": 17628,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  },
+  {
+    "label": "baseline",
+    "run": 4,
+    "progressMs": 250.28418899999997,
+    "atlasMs": 316.33435199999985,
+    "heapBytes": 13598320,
+    "domNodes": 17602,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  },
+  {
+    "label": "redesign",
+    "run": 4,
+    "progressMs": 236.6483189999999,
+    "atlasMs": 368.38171499999953,
+    "heapBytes": 13682416,
+    "domNodes": 17628,
+    "errors": [],
+    "interactiveSvgGroups": 3733
+  }
+]

@@ -1,0 +1,245 @@
+{
+  "errors": [],
+  "sizing": [
+    {
+      "tab": "Progress",
+      "width": 1920,
+      "height": 1080,
+      "zoom": 1,
+      "scrollWidth": 1920,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 2211
+    },
+    {
+      "tab": "Atlas",
+      "width": 1920,
+      "height": 1080,
+      "zoom": 1,
+      "scrollWidth": 1920,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 1218
+    },
+    {
+      "tab": "Save data",
+      "width": 1920,
+      "height": 1080,
+      "zoom": 1,
+      "scrollWidth": 1920,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 1080
+    },
+    {
+      "tab": "Help",
+      "width": 1920,
+      "height": 1080,
+      "zoom": 1,
+      "scrollWidth": 1920,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 1246
+    },
+    {
+      "tab": "Progress",
+      "width": 2560,
+      "height": 1440,
+      "zoom": 1,
+      "scrollWidth": 2560,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 2080
+    },
+    {
+      "tab": "Atlas",
+      "width": 2560,
+      "height": 1440,
+      "zoom": 1,
+      "scrollWidth": 2560,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 1578
+    },
+    {
+      "tab": "Save data",
+      "width": 2560,
+      "height": 1440,
+      "zoom": 1,
+      "scrollWidth": 2560,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 1440
+    },
+    {
+      "tab": "Help",
+      "width": 2560,
+      "height": 1440,
+      "zoom": 1,
+      "scrollWidth": 2560,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 1440
+    },
+    {
+      "tab": "Progress",
+      "width": 1100,
+      "height": 760,
+      "zoom": 1,
+      "scrollWidth": 1100,
+      "padding": 129.969,
+      "footer": 97.96875,
+      "docHeight": 3051
+    },
+    {
+      "tab": "Atlas",
+      "width": 1100,
+      "height": 760,
+      "zoom": 1,
+      "scrollWidth": 1100,
+      "padding": 129.969,
+      "footer": 97.96875,
+      "docHeight": 922
+    },
+    {
+      "tab": "Save data",
+      "width": 1100,
+      "height": 760,
+      "zoom": 1,
+      "scrollWidth": 1100,
+      "padding": 129.969,
+      "footer": 97.96875,
+      "docHeight": 892
+    },
+    {
+      "tab": "Help",
+      "width": 1100,
+      "height": 760,
+      "zoom": 1,
+      "scrollWidth": 1100,
+      "padding": 129.969,
+      "footer": 97.96875,
+      "docHeight": 1362
+    },
+    {
+      "tab": "Progress",
+      "width": 640,
+      "height": 480,
+      "zoom": 1,
+      "scrollWidth": 640,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 4128
+    },
+    {
+      "tab": "Atlas",
+      "width": 640,
+      "height": 480,
+      "zoom": 1,
+      "scrollWidth": 640,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 931
+    },
+    {
+      "tab": "Save data",
+      "width": 640,
+      "height": 480,
+      "zoom": 1,
+      "scrollWidth": 640,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 1543
+    },
+    {
+      "tab": "Help",
+      "width": 640,
+      "height": 480,
+      "zoom": 1,
+      "scrollWidth": 640,
+      "padding": 126.781,
+      "footer": 94.78125,
+      "docHeight": 2138
+    },
+    {
+      "tab": "Progress",
+      "width": 1100,
+      "height": 760,
+      "zoom": 2,
+      "scrollWidth": 1100,
+      "padding": 32,
+      "footer": 424.3125,
+      "docHeight": 21038
+    },
+    {
+      "tab": "Atlas",
+      "width": 1100,
+      "height": 760,
+      "zoom": 2,
+      "scrollWidth": 1100,
+      "padding": 32,
+      "footer": 424.3125,
+      "docHeight": 1874
+    },
+    {
+      "tab": "Save data",
+      "width": 1100,
+      "height": 760,
+      "zoom": 2,
+      "scrollWidth": 1100,
+      "padding": 32,
+      "footer": 424.3125,
+      "docHeight": 2683
+    },
+    {
+      "tab": "Help",
+      "width": 1100,
+      "height": 760,
+      "zoom": 2,
+      "scrollWidth": 1100,
+      "padding": 32,
+      "footer": 424.3125,
+      "docHeight": 4814
+    },
+    {
+      "tab": "Progress",
+      "width": 640,
+      "height": 480,
+      "zoom": 2,
+      "scrollWidth": 640,
+      "padding": 32,
+      "footer": 317.5,
+      "docHeight": 14465
+    },
+    {
+      "tab": "Atlas",
+      "width": 640,
+      "height": 480,
+      "zoom": 2,
+      "scrollWidth": 640,
+      "padding": 32,
+      "footer": 317.5,
+      "docHeight": 2282
+    },
+    {
+      "tab": "Save data",
+      "width": 640,
+      "height": 480,
+      "zoom": 2,
+      "scrollWidth": 640,
+      "padding": 32,
+      "footer": 317.5,
+      "docHeight": 3494
+    },
+    {
+      "tab": "Help",
+      "width": 640,
+      "height": 480,
+      "zoom": 2,
+      "scrollWidth": 640,
+      "padding": 32,
+      "footer": 317.5,
+      "docHeight": 7126
+    }
+  ]
+}
