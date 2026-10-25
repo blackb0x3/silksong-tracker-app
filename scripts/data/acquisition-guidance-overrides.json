@@ -1,0 +1,1044 @@
+[
+  {
+    "itemId": "item.abilities.silkspear",
+    "coverage": "location-only",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Moss Grotto — Mosshome.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.thread-storm",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Greymoor — Craw Lake.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Look at the top of Craw Lake.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.cross-stitch",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bilewater — Exhaust Organ.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Defeat Phantom.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.sharpdart",
+    "coverage": "location-only",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Wormways — Weavernest.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.rune-rage",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "The Slab.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Defeat First Sinner.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.pale-nails",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "The Cradle.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Look at the top of the area.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Silk Soar",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed",
+        "relatedItemIds": [
+          "item.abilities.silk-soar-super-jump"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.silk-heart-1",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "The Marrow.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Defeat Bell Beast.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Silkspear",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed",
+        "relatedItemIds": [
+          "item.abilities.silkspear"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.silk-heart-2",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Whiteward, beneath a locked trapdoor.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Surgeon's Key.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Defeat The Unravelled.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.silk-heart-3",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "The Cradle.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Defeat Lace.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.drifter-s-cloak-glide",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Far Fields.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Complete the Flexile Spines wish for the Seamstress.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.faydown-cloak-double-jump",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Mount Fay summit.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Reach the summit of Mount Fay.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Needolin",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed",
+        "relatedItemIds": [
+          "item.abilities.needolin"
+        ]
+      },
+      {
+        "kind": "requirement",
+        "text": "Clawline",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed",
+        "relatedItemIds": [
+          "item.abilities.clawline-needle-harpoon"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.swift-step-dash-sprint",
+    "coverage": "location-only",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Deep Docks.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.clawline-needle-harpoon",
+    "coverage": "location-only",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Underworks — The Cauldron.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.cling-grip-wall-jump",
+    "coverage": "location-only",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Shellwood.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.needolin",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bellhart.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Defeat Widow.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.sylphsong",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Weavenest Atla.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Unlock 32 tool slots through Memory Lockets and new Crests; Hunter Crest slots are excluded.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Bind Eva once that slot requirement is met.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.silk-soar-super-jump",
+    "coverage": "location-only",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "The Abyss.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.needle-strike",
+    "coverage": "location-only",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Blasted Steps — Pinstress' Home.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.everbloom",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "step",
+        "text": "Complete The Old Hearts wish.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/abilities.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.craftmetals.craftmetal-1",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bone Bottom / Blasted Steps.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Purchase the Craftmetal from Pebb.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "cost",
+        "text": "Pebb purchase",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed",
+        "amount": 60,
+        "currency": "Rosaries"
+      },
+      {
+        "kind": "alternative",
+        "text": "If not purchased from Pebb, Grindle sells it in Act 3.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed",
+        "amount": 120,
+        "currency": "Rosaries",
+        "acts": [
+          "3"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.craftmetals.craftmetal-2",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "The Marrow, in a secret room.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Reach the end of the booby-trapped tunnel.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.craftmetals.craftmetal-3",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Deep Docks, in a chest behind a blockade.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Break the blockade by hitting it or using a nearby enemy’s explosive projectile.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Open the chest behind the blockade.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.craftmetals.craftmetal-4",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Blasted Steps.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Reach the end of the passage with worms and falling rocks.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.craftmetals.craftmetal-5",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Underworks.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Reach the end of the lava-filled tunnel.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "caveat",
+        "text": "Taking the Craftmetal triggers an Undercrank ambush.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.craftmetals.craftmetal-6",
+    "coverage": "location-only",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Putrified Ducts — far-right of Pale Lake, in a crevice above the water.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Faydown Cloak",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed",
+        "relatedItemIds": [
+          "item.abilities.faydown-cloak-double-jump"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.craftmetals.craftmetal-7",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Wisp Thicket, in the top-left of the area with fire Wisp spawners.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Follow the hidden path to its end.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.craftmetals.craftmetal-8",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Songclave.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Complete The Lost Merchant wish.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Purchase the Craftmetal from Jubilana.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "cost",
+        "text": "Jubilana purchase",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/craftmetals.ts",
+        "review": "reviewed",
+        "amount": 180,
+        "currency": "Rosaries"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.sharpened-needle",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bellhart.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Defeat Widow.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Speak to Plinney.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.shining-needle",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bellhart.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Acquire one Pale Oil.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Speak to Plinney after acquiring the Pale Oil.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.hivesteel-needle",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bellhart.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Complete Great Taste of Pharloom.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Speak to Plinney and provide the listed materials.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "cost",
+        "text": "Plinney payment",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "amount": 450,
+        "currency": "Rosaries"
+      },
+      {
+        "kind": "cost",
+        "text": "Plinney material",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "amount": 1,
+        "currency": "Pale Oil"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.pale-steel-needle",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bellhart.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Find every Lost Flea; Ecstasy of the End then appears on the Bellhart Wishwall in Act 3.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Complete Ecstasy of the End.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Speak to Plinney and provide the listed materials.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "cost",
+        "text": "Plinney payment",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "amount": 680,
+        "currency": "Rosaries"
+      },
+      {
+        "kind": "cost",
+        "text": "Plinney material",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "amount": 1,
+        "currency": "Pale Oil"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.tool-pouch-upgrade-1",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Far Fields — Pilgrim's Rest / Blasted Steps.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Purchase the upgrade from Mort.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "cost",
+        "text": "Mort purchase",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "amount": 220,
+        "currency": "Rosaries"
+      },
+      {
+        "kind": "alternative",
+        "text": "If not purchased from Mort, Grindle sells it in Act 3.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "amount": 220,
+        "currency": "Rosaries",
+        "acts": [
+          "3"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.tool-pouch-upgrade-2",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "The Marrow.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Complete Loddie's first pin challenge by hitting the target 15 times.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "alternative",
+        "text": "In Act 3, pick up the upgrade at the same location.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "acts": [
+          "3"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.tool-pouch-upgrade-3",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Greymoor — Halfway Home.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Complete Bugs of Pharloom by defeating 100 unique enemies.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.tool-pouch-upgrade-4",
+    "coverage": "location-only",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Putrified Ducts — Fleatopia.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "requirement",
+        "text": "Find 20 Lost Fleas in Pharloom.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.crafting-kit-upgrade-1",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Deep Docks.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Purchase the upgrade from Forge Daughter.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "cost",
+        "text": "Forge Daughter purchase",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "amount": 180,
+        "currency": "Rosaries"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.crafting-kit-upgrade-2",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bellhart.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Complete Crawbug Clearing.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.crafting-kit-upgrade-3",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Blasted Steps.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Purchase the upgrade from Grindle.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "cost",
+        "text": "Grindle purchase",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "amount": 700,
+        "currency": "Rosaries"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.crafting-kit-upgrade-4",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Underworks.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Purchase the upgrade from Twelfth Architect.",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed"
+      },
+      {
+        "kind": "cost",
+        "text": "Twelfth Architect purchase",
+        "sourceId": "source.completionist",
+        "sourcePath": "src/dictionary/categories/upgrades.ts",
+        "review": "reviewed",
+        "amount": 450,
+        "currency": "Rosaries"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.base-needle",
+    "coverage": "missing",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "caveat",
+        "text": "This is a baseline tier used by the tracker, not a separately evidenced pickup route. No acquisition steps are supplied.",
+        "sourceId": "source.project",
+        "sourcePath": "src/content/catalog.json",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.base-tool-pouch",
+    "coverage": "missing",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "caveat",
+        "text": "This is a baseline tier used by the tracker, not a separately evidenced pickup route. No acquisition steps are supplied.",
+        "sourceId": "source.project",
+        "sourcePath": "src/content/catalog.json",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.upgrades.base-crafting-kit",
+    "coverage": "missing",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "caveat",
+        "text": "This is a baseline tier used by the tracker, not a separately evidenced pickup route. No acquisition steps are supplied.",
+        "sourceId": "source.project",
+        "sourcePath": "src/content/catalog.json",
+        "review": "reviewed"
+      }
+    ]
+  }
+]
