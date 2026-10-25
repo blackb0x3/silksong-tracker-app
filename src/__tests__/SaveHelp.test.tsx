@@ -12,3 +12,15 @@ it("copies only an explicitly requested template and distinguishes unsupported p
   fireEvent.change(screen.getByLabelText("Platform and store"), { target: { value: "linux" } });
   expect(screen.getByText(/Automatic discovery for this configuration is not verified/)).toBeInTheDocument();
 });
+it("explains current map coverage and leaves a selectable template after clipboard failure", async () => {
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: vi.fn().mockRejectedValue(new Error("unavailable")) } });
+  render(<SaveHelp />);
+  expect(screen.getByText(/Unlocked sections uses saved map purchases/)).toBeInTheDocument();
+  expect(screen.getByText(/Select any icon/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Copy location template" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Clipboard unavailable");
+  expect(screen.getByText(/%USERPROFILE%/)).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Platform and store"), { target: { value: "macos" } });
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Copy location template" })).not.toBeInTheDocument();
+});

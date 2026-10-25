@@ -1,0 +1,25 @@
+.help-page { margin: 0; padding: 0; border: 0; }
+.help-page .help-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }
+.help-page .help-layout > section { padding: 1.35rem; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-panel); border-radius: var(--radius); }
+.help-page h2 { margin: 0 0 1.15rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border-subtle); font-size: clamp(1.2rem, 1.7vw, 1.75rem); }
+.help-page h3 { font-family: var(--font-label); font-size: 1.1rem; text-transform: uppercase; margin: 1.3rem 0 .45rem; }
+.help-page p { max-width: 75ch; margin: .5rem 0 .8rem; font-size: .95rem; line-height: 1.65; }
+.help-steps { padding-left: 1.3rem; margin-block: 1rem; }
+.help-steps li { margin-block: .65rem; padding-left: .2rem; font-size: .95rem; }
+.help-steps li::marker { color: var(--accent); }
+.help-steps strong { display: block; color: var(--accent); font-weight: 500; }
+.help-steps span { color: var(--text-muted); }
+.help-instructions > label { margin-right: .75rem; }
+.help-page .save-path { display: block; padding: .7rem; background: var(--surface-inset); border: 1px solid var(--border-subtle); border-radius: var(--radius-small); font-size: .8rem; }
+.help-page .help-instructions > p > button { width: 100%; background: var(--selected); border-color: var(--accent); }
+.help-page .help-reference-grid { display: block; }
+.help-reference-grid > div { margin-top: 1.5rem; }
+.help-reference-grid > div > p:has(button) { display: flex; flex-wrap: wrap; gap: .6rem; max-width: none; }
+.help-reference-grid button { flex: 1 1 12rem; font-family: var(--font-label); text-transform: uppercase; }
+.help-reference-grid > div:last-child p { font-size: .85rem; color: var(--text-muted); }
+@media (max-width: 1000px) { .help-page .help-layout { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .help-page .help-layout > section { padding: 1rem; } .help-page h2 { font-size: 1.2rem; } }
+.help-page p { font-size: .9rem; line-height: 1.5; margin: .4rem 0 .65rem; }
+.help-page h3 { margin-top: 1.05rem; }
+.help-steps li { font-size: .9rem; margin-block: .5rem; }
+.help-page .help-reference-grid > div { margin-top: 1.2rem; }
