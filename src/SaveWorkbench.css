@@ -30,3 +30,19 @@
   .inspection-preview textarea { min-height: 16rem; }
 }
 .save-workbench .inspection-preview textarea { min-height: min(20rem, 45vh); height: clamp(16rem, 40vh, 32rem); }
+
+.inspection-header-workspace { padding: .8rem; }
+.inspection-header-title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin-bottom: .65rem; }
+.inspection-header-title h2 { font-size: 1.05rem; margin: 0; }
+.inspection-header-workspace .inspection-input-panel { display: grid; grid-template-columns: minmax(11rem, .8fr) minmax(9rem, .6fr) minmax(14rem, 1.2fr); gap: .4rem .8rem; padding: 0; align-items: center; }
+.inspection-header-workspace .inspect-primary { grid-row: 1 / 3; margin: 0; min-height: 3.5rem; font-size: .95rem; }
+.inspection-header-workspace label[for="import-format"] { grid-column: 2; margin: 0; font-size: .8rem; }
+.inspection-header-workspace #import-format { grid-column: 2; grid-row: 2; width: 100%; min-width: 0; }
+.inspection-header-workspace .inspection-import { grid-column: 3; grid-row: 1 / 3; min-width: 0; margin: 0; padding: .5rem; border: 1px dashed var(--border); display: flex; flex-direction: column; gap: .35rem; }
+.inspection-header-workspace .inspection-import label { font-size: .8rem; }
+.inspection-header-workspace .inspection-input-panel > p { grid-column: 1 / -1; margin: .25rem 0; }
+.save-workbench .tracker-reset { margin-top: 0; }
+@media (max-width: 640px) {
+  .inspection-header-workspace .inspection-input-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .inspection-header-workspace .inspection-import { grid-column: 1 / -1; grid-row: 3; }
+}

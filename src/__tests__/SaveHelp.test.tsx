@@ -1,3 +1,4 @@
+import { HeaderActionsContext } from "../lib/headerActions";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { SaveHelp } from "../components/SaveHelp";
@@ -23,4 +24,19 @@ it("explains current map coverage and leaves a selectable template after clipboa
   fireEvent.change(screen.getByLabelText("Platform and store"), { target: { value: "macos" } });
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Copy location template" })).not.toBeInTheDocument();
+});
+
+it("provides header topic links to focusable headings", () => {
+  const header = document.createElement("header");
+  document.body.append(header);
+  const view = render(<HeaderActionsContext value={header}><SaveHelp /></HeaderActionsContext>);
+  const topics = screen.getByRole("navigation", { name: "Help topics" });
+  expect(header).toContainElement(topics);
+  for (const link of topics.querySelectorAll("a")) {
+    const target = document.querySelector(link.hash);
+    expect(target).toBeInTheDocument();
+    expect(target).toHaveAttribute("tabindex", "-1");
+  }
+  view.unmount();
+  header.remove();
 });

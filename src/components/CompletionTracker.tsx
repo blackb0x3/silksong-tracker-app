@@ -1,5 +1,5 @@
 import { useUiPreferences } from "../hooks/useUiPreferences";
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { catalog, catalogSections, type CatalogEntry } from "../lib/catalog";
 import { useTrackingSnapshot } from "../hooks/useTrackingSnapshot";
 import { useWideInspector } from "../hooks/useWideInspector";
@@ -9,7 +9,6 @@ import { ProgressCategory } from "./ProgressCategory";
 import { RecentItems } from "./RecentItems";
 import { ProgressSidebar } from "./ProgressSidebar";
 import { HeaderActions } from "./PageHeader";
-import { HeaderActionsContext } from "../lib/headerActions";
 import { useAppNavigation } from "../lib/appNavigation";
 import "../Progress.css";
 
@@ -28,7 +27,6 @@ export function CompletionTracker({ showLocation }: { showLocation?: (sceneId: s
   if (targetOrigin.requestId !== requested?.requestId) setTargetOrigin({ requestId: requested?.requestId, generation });
   const staleTarget = requested && targetOrigin.requestId === requested.requestId && targetOrigin.generation !== generation;
   useEffect(() => { if (staleTarget) navigation?.clearProgressTarget(); }, [staleTarget, navigation]);
-  const headerHost = useContext(HeaderActionsContext);
   const wide = useWideInspector();
   const states = useMemo(() => new Map(progress?.items.map(item => [item.id, item])), [progress]);
   const mode = gameMode(progress?.summary.permadeathMode);
@@ -53,13 +51,14 @@ export function CompletionTracker({ showLocation }: { showLocation?: (sceneId: s
   </div>;
   const inspector = selected && wide ? <ItemDetailsPanel key={`${generation}:${selected.id}`} entry={selected} progress={progress} close={() => setSelection(null)} showLocation={goToLocation} /> : null;
   return <div className="progress-overview" id="collection-top">
-    {headerHost ? <HeaderActions>{filters}</HeaderActions> : filters}
-    {preferenceError && <p role="status">Display preferences could not be loaded or saved. Your current view still works.</p>}
+    <HeaderActions inlineFallback><div className="progress-header-workspace">{filters}
     <section className="progress-summary-band instrument-toolbar" aria-label="Summary and stats"><h2>Summary & stats</h2>
       <p><span>Records</span> <strong>{counts.yes.toLocaleString()}</strong> completed / <strong>{counts.no.toLocaleString()}</strong> missing / <strong>{counts.unknown.toLocaleString()}</strong> unknown</p>
       <dl><div><dt>Game completion</dt><dd>{progress?.summary.completionPercentage == null ? "Unknown" : `${progress.summary.completionPercentage.toLocaleString()}%`}</dd></div><div><dt>Rosaries</dt><dd>{progress?.summary.rosaries?.toLocaleString() ?? "Unknown"}</dd></div><div><dt>Shell Shards</dt><dd>{progress?.summary.shellShards?.toLocaleString() ?? "Unknown"}</dd></div><div><dt>Saved play time</dt><dd>{formatPlayTime(progress?.summary.playTime ?? null)}</dd></div></dl>
     </section>
     <p className="progress-summary-note">Catalog goal counts are separate from the game’s completion percentage. {snapshot?.freshness === "cached" ? "Showing cached progress." : progress ? "Values reflect the last successfully read save." : "Choose a supported save to establish progress; unknown does not mean missing."}</p>
+    </div></HeaderActions>
+    {preferenceError && <p role="status">Display preferences could not be loaded or saved. Your current view still works.</p>}
     {target && requested && <section className="progress-target instrument-panel" aria-label="Linked atlas record"><p>{hiddenTarget ? "This linked record is concealed by your Progress spoiler settings. Enable Reveal uncollected names to inspect it." : `Atlas location links to ${target.label}.`}</p>{!hiddenTarget && <button onClick={() => { const category = catalog.categories.find(category => category.id === target.categoryId); update({ section: category?.section ?? section, acts: target.acts, status: "all" }); setQuery(""); select(target); setDismissedTarget(requested.requestId); navigation?.clearProgressTarget(); }}>Show linked record and clear act/status filters</button>}<button onClick={() => { setDismissedTarget(requested.requestId); navigation?.clearProgressTarget(); }}>Dismiss linked record</button></section>}
     <div className="progress-section-bar"><nav aria-label="Progress sections">{catalogSections.map(name => <button key={name} aria-pressed={section === name && !query.trim()} onClick={() => setSection(name)}>{name}</button>)}</nav></div>
     <div className="progress-workspace"><div className="progress-categories"><div className="progress-categories-title"><h2 className="instrument-heading">{query.trim() ? "Search results" : section === "Main Progress" ? "Categories" : section}</h2><nav aria-label="Jump to category">{categories.map(category => <a key={category.id} href={`#${category.id}`}>{category.label}</a>)}</nav></div>

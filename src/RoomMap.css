@@ -78,3 +78,7 @@
 .atlas-callout-actions { display: flex; flex-wrap: wrap; gap: .4rem; padding-top: .4rem; }
 .atlas-callout-actions button { font-size: .8rem; padding: .35rem .5rem; }
 @media(max-width:720px) { .atlas-location-callout { width: calc(100% - 1.5rem); max-height: min(22rem, calc(100% - 1.5rem)); } }
+
+.page-header-actions > .atlas-toolbar { border: 1px solid var(--border); border-radius: var(--radius-panel, .3rem); padding: .8rem; gap: .75rem; }
+.page-header-actions .atlas-primary-controls { flex-basis: 100%; }
+.page-header-actions .atlas-view-controls { padding-top: .5rem; border-top: 1px solid var(--border-subtle); width: 100%; }

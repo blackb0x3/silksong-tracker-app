@@ -26,10 +26,9 @@ export function SaveInspection() {
   };
   const importFile = (file: File | undefined) => { if (file && !busy) void run(() => inspectFile(file, format)); };
   return <section className="save-workbench" aria-label="Local save inspection">
-    <HeaderActions><span className="instrument-badge">Read-only · On this device</span></HeaderActions>
-    <div className="inspection-layout"><div className="inspection-controls">
-    <h2 id="inspection-heading" className="instrument-heading">Inspect a save locally</h2>
-    <div className="inspection-input-panel instrument-panel" aria-labelledby="inspection-heading">
+    <HeaderActions inlineFallback><div className="inspection-header-workspace instrument-panel">
+    <div className="inspection-header-title"><h2 id="inspection-heading" className="instrument-heading">Inspect a save locally</h2><span className="instrument-badge">Read-only · On this device</span></div>
+    <div className="inspection-input-panel" aria-labelledby="inspection-heading">
     <button className="button-primary inspect-primary" disabled={busy || !snapshot?.selection} onClick={() => { void run(inspectSelected); }}>Inspect tracked save</button>{" "}
     <label htmlFor="import-format">Import format</label>{" "}
     <select id="import-format" value={format} disabled={busy} onChange={event => { setFormat(event.target.value === "json" ? "json" : "binary"); }}>
@@ -41,7 +40,8 @@ export function SaveInspection() {
     </div>
     {busy && <p role="status">Reading the inspection file…</p>}
     {error && <p role="alert">Could not inspect this file. Check the selected format and size (8 MiB for saves, 4 MiB for JSON). The previous valid inspection is retained.</p>}
-    </div>
+    </div></div></HeaderActions>
+    <div className="inspection-layout"><div className="inspection-controls">
     <TrackerReset selection={snapshot?.selection ?? null} generation={snapshot?.generation ?? 0} clearInspection={() => { sequence.current++; setInspection(null); setBusy(false); setError(false); }} />
     </div>
     <div className={`inspection-preview instrument-panel${visible ? "" : " inspection-empty"}`}>

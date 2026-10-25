@@ -1,3 +1,4 @@
+import { HeaderActionsContext } from "../lib/headerActions";
 import { TrackedModeIdentity } from "../components/TrackedModeIdentity";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
@@ -59,4 +60,21 @@ it("keeps tracked Steel Soul identity when an imported file describes Classic mo
   fireEvent.drop(screen.getByLabelText("Choose or drop a file to inspect"), { dataTransfer: { files: [new File([json], "synthetic.json")] } });
   expect(await screen.findByLabelText("Decoded save JSON")).toHaveValue(json);
   expect(screen.getByLabelText("Tracked save mode")).toHaveTextContent("Steel SoulTracked save · Slot 2");
+});
+
+it("places the same inspection controls in the header without losing import selection on updates", () => {
+  const header = document.createElement("header");
+  document.body.append(header);
+  const tree = <HeaderActionsContext value={header}><SaveInspection /></HeaderActionsContext>;
+  const view = render(tree);
+  const format = screen.getByLabelText("Import format");
+  expect(header).toContainElement(format);
+  expect(header).toContainElement(screen.getByRole("button", { name: "Inspect tracked save" }));
+  fireEvent.change(format, { target: { value: "json" } });
+  view.rerender(tree);
+  expect(screen.getByLabelText("Import format")).toBe(format);
+  expect(format).toHaveValue("json");
+  expect(screen.getByLabelText("Choose or drop a file to inspect")).toHaveAttribute("accept", ".json");
+  view.unmount();
+  header.remove();
 });

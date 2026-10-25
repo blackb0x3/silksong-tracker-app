@@ -5,9 +5,9 @@ import { TrackedModeIdentity } from "./TrackedModeIdentity";
 import { HeaderActionsContext } from "../lib/headerActions";
 
 /** Active tabs can place their own controls beside the shared title. */
-export function HeaderActions({ children }: { children: ReactNode }) {
+export function HeaderActions({ children, inlineFallback = false }: { children: ReactNode; inlineFallback?: boolean }) {
   const host = useContext(HeaderActionsContext);
-  return host ? createPortal(children, host) : null;
+  return host ? createPortal(children, host) : inlineFallback ? children : null;
 }
 
 export function PageHeader({ title, subtitle, actionsRef }: {

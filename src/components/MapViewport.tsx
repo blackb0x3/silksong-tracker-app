@@ -1,3 +1,4 @@
+import { HeaderActions } from "./PageHeader";
 import { TrackedModeIdentity } from "./TrackedModeIdentity";
 import { MapViewportContext } from "../lib/mapViewportContext";
 import { useMapMarkerSize } from "../hooks/useMapMarkerSize";
@@ -30,6 +31,8 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
     resize?.observe(element);
     const shell = element.closest(".app-shell");
+    const header = shell?.querySelector(".page-header");
+    if (header) resize?.observe(header);
     const changes = new MutationObserver(measure);
     if (shell) changes.observe(shell, { attributes: true, attributeFilter: ["style"] });
     window.addEventListener("resize", measure);
@@ -83,14 +86,15 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
   const zoom = (factor: number) => setView(current => zoomViewport(current, factor, extent));
   const pan = (x: number, y: number) => setView(current => ({ ...current, x: Math.max(-1000000, Math.min(1000000, current.x + current.width * x)), y: Math.max(-1000000, Math.min(1000000, current.y + current.height * y)) }));
   const reset = () => onReset ? onReset() : setView(fitRoom(extent));
-  return <div ref={panel} className="map-viewport-panel">
-    <div className="atlas-toolbar instrument-toolbar">{fullscreen && <TrackedModeIdentity compact />}{toolbar}<div className="room-controls atlas-view-controls" aria-label="Map view controls">
+  const controls = <div className="atlas-toolbar instrument-toolbar">{fullscreen && <TrackedModeIdentity compact />}{toolbar}<div className="room-controls atlas-view-controls" aria-label="Map view controls">
       <button onClick={() => zoom(.8)} aria-label="Zoom in">+</button><button onClick={() => zoom(1.25)} aria-label="Zoom out">−</button>
       <button onClick={reset}>Fit / reset</button>
       <button onClick={() => pan(-.1, 0)} aria-label="Pan left">←</button><button onClick={() => pan(.1, 0)} aria-label="Pan right">→</button>
       <button onClick={() => pan(0, -.1)} aria-label="Pan up">↑</button><button onClick={() => pan(0, .1)} aria-label="Pan down">↓</button>
       <button aria-pressed={fullscreen} disabled={fullscreenPending} onClick={() => { void toggleFullscreen(); }}>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</button>
-    </div></div>
+    </div></div>;
+  return <div ref={panel} className="map-viewport-panel">
+    {fullscreen ? controls : <HeaderActions inlineFallback>{controls}</HeaderActions>}
     {fullscreenError && <p role="status">{fullscreenError}</p>}
     <div ref={stage} className="atlas-map-stage">
     <svg ref={canvas} className="room-canvas" style={{ height: fullscreen ? "100%" : canvasHeight }} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} tabIndex={0} role="group" aria-label={label}

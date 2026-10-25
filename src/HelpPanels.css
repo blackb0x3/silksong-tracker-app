@@ -23,3 +23,9 @@
 .help-page h3 { margin-top: 1.05rem; }
 .help-steps li { font-size: .9rem; margin-block: .5rem; }
 .help-page .help-reference-grid > div { margin-top: 1.2rem; }
+
+.help-header-navigation { padding: .8rem 1rem; }
+.help-header-navigation > p { margin: .4rem 0; color: var(--accent); font-family: var(--font-label); text-transform: uppercase; font-size: .85rem; }
+.help-header-navigation > div { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.help-header-navigation a { display: inline-block; padding-block: .35rem; }
+.help-page [tabindex="-1"] { scroll-margin-top: 1rem; }

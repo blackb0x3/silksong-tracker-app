@@ -12,7 +12,7 @@ export function ReferenceLinks() {
     finally { setPending(false); }
   };
   return <section className="help-references instrument-panel" aria-labelledby="reference-heading">
-    <h2 id="reference-heading" className="instrument-heading"><span aria-hidden="true">02 / </span>About & references</h2>
+    <h2 id="reference-heading" tabIndex={-1} className="instrument-heading"><span aria-hidden="true">02 / </span>About & references</h2>
     <h3>About the Pharloom atlas</h3>
     <p>This independent companion reads the selected persisted save. It updates when the game saves to disk; it does not identify the slot loaded in-game or track live movement.</p>
     <p>Collection records, factual map placements and reveal rules are bundled locally. The atlas displays geographic and individual-scene maps using locally prepared artwork. Approximate room-level locations are labelled; a location marker does not always establish current character presence or item acquisition. Current consumable quantities may decrease after use.</p>

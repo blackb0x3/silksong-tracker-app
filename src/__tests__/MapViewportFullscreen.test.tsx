@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { HeaderActionsContext } from "../lib/headerActions";
 import { MapViewport } from "../components/MapViewport";
 
 const fullscreenElementDescriptor = Object.getOwnPropertyDescriptor(document, "fullscreenElement");
@@ -98,4 +99,21 @@ describe("atlas fullscreen toggle", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Fullscreen is unavailable");
     expect(screen.getByRole("button", { name: "Fullscreen" })).toHaveAttribute("aria-pressed", "false");
   });
+});
+
+it("keeps header controls usable inside fullscreen and restores their header location on exit", async () => {
+  const header = document.createElement("header");
+  document.body.append(header);
+  const view = render(<HeaderActionsContext value={header}><View /></HeaderActionsContext>);
+  const api = fullscreenApi();
+  expect(header).toContainElement(screen.getByRole("button", { name: "Fullscreen" }));
+  fireEvent.click(screen.getByRole("button", { name: "Fullscreen" }));
+  await waitFor(() => expect(screen.getByRole("button", { name: "Exit fullscreen" })).toBeEnabled());
+  expect(api.panel).toContainElement(screen.getByRole("button", { name: "Zoom in" }));
+  expect(header).toBeEmptyDOMElement();
+  fireEvent.click(screen.getByRole("button", { name: "Exit fullscreen" }));
+  await waitFor(() => expect(screen.getByRole("button", { name: "Fullscreen" })).toBeEnabled());
+  expect(header).toContainElement(screen.getByRole("button", { name: "Zoom in" }));
+  view.unmount();
+  header.remove();
 });
