@@ -15,6 +15,7 @@ export function DetailsPanel({ title, closeLabel, close, children }: {
     };
   }, []);
   return <section className="detail-panel instrument-panel" aria-labelledby={titleId} onKeyDown={event => {
+    if (event.target instanceof Element && event.target.closest("dialog")) return;
     if (event.key === "Escape") { event.stopPropagation(); close(); }
   }}>
     <div className="detail-panel-heading"><h3 id={titleId} ref={heading} tabIndex={-1}>{title}</h3><button onClick={close} aria-label={closeLabel}>×</button></div>

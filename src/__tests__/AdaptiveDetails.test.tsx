@@ -49,8 +49,11 @@ it("opens full details from the embedded inspector and masks data after acquisit
   const view = render(<ItemDetailsPanel entry={entry} progress={progress} close={vi.fn()} />);
   fireEvent.click(screen.getByRole("button", { name: "Open full item details" }));
   expect(screen.getByRole("dialog", { name: entry.label })).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Close item details" }));
+  const dialog = screen.getByRole("dialog", { name: entry.label });
+  fireEvent.keyDown(dialog, { key: "Escape" });
+  fireEvent(dialog, new Event("cancel", { cancelable: true }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getByRole("region", { name: entry.label })).toBeInTheDocument();
   view.rerender(<ItemDetailsPanel entry={entry} progress={null} close={vi.fn()} />);
   expect(screen.queryByText(entry.label)).not.toBeInTheDocument();
   expect(screen.getByText("Undiscovered")).toBeInTheDocument();
