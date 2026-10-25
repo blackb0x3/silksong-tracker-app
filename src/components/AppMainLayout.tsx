@@ -1,23 +1,43 @@
 import { RoomMap } from "./RoomMap";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { CompletionTracker } from "./CompletionTracker";
 import { SaveInspection } from "./SaveInspection";
 import { SaveHelp } from "./SaveHelp";
 import { TrackingPanel } from "./TrackingPanel";
+import { DetailsDialog } from "./DetailsDialog";
+import { SaveSelection } from "./SaveSelection";
+import { SavedProgress } from "./SavedProgress";
+import { SavedStatusDock } from "./SavedStatusDock";
+import { PageHeader } from "./PageHeader";
+import { HeaderActionsContext } from "../lib/headerActions";
+import { AppNavigationContext, type AppTab, type ProgressTarget } from "../lib/appNavigation";
+import { useTrackingSnapshot } from "../hooks/useTrackingSnapshot";
+import "../AppShell.css";
 
+const titles: Record<AppTab, string> = { Progress: "Progress overview", "Room atlas": "Silksong Tracker", "Save data": "Save data", Help: "Help & references" };
 export function AppMainLayout() {
-  const [tab, setTab] = useState("Progress");
+  const [tab, setTab] = useState<AppTab>("Progress");
   const [mapTarget, setMapTarget] = useState<{ sceneId: string; itemId: string } | null>(null);
-  const showLocation = (sceneId: string, itemId: string) => { setMapTarget({ sceneId, itemId }); setTab("Room atlas"); };
-  return (
-    <main className="app-shell">
-      <p className="eyebrow">Offline companion</p>
-      <h1>Silksong Tracker</h1>
-      <nav className="main-tabs" aria-label="Main navigation">{["Progress", "Room atlas", "Save data", "Help"].map(name => <button key={name} aria-current={tab === name ? "page" : undefined} onClick={() => setTab(name)}>{name}</button>)}</nav>
-      {tab === "Progress" && <><TrackingPanel /><CompletionTracker showLocation={showLocation} /></>}
-      {tab === "Room atlas" && <RoomMap key={mapTarget?.sceneId ?? "atlas"} target={mapTarget} />}
-      {tab === "Save data" && <SaveInspection />}
-      {tab === "Help" && <SaveHelp />}
+  const [progressTarget, setProgressTarget] = useState<ProgressTarget | null>(null);
+  const [actionsHost, setActionsHost] = useState<HTMLDivElement | null>(null);
+  const [dockHeight, setDockHeight] = useState(112);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const { snapshot } = useTrackingSnapshot();
+  const showLocation = useCallback((sceneId: string, itemId: string) => { setMapTarget({ sceneId, itemId }); setTab("Room atlas"); }, []);
+  const showProgress = useCallback((itemId: string) => { setProgressTarget(previous => ({ itemId, requestId: (previous?.requestId ?? 0) + 1 })); setTab("Progress"); }, []);
+  const navigation = useMemo(() => ({ showLocation, showProgress, progressTarget }), [showLocation, showProgress, progressTarget]);
+  return <AppNavigationContext value={navigation}><HeaderActionsContext value={actionsHost}>
+    <main className={`app-shell app-view-${tab.replaceAll(" ", "-").toLowerCase()}`} style={{ paddingBottom: dockHeight + 32 }}>
+      <PageHeader title={titles[tab]} subtitle={tab === "Room atlas" ? "Offline companion" : "Silksong Tracker · Offline companion"} actionsRef={setActionsHost} />
+      <div className="tab-content" aria-labelledby="app-page-title">
+        {!snapshot?.selection && <TrackingPanel />}
+        {tab === "Progress" && <CompletionTracker showLocation={showLocation} />}
+        {tab === "Room atlas" && <RoomMap key={mapTarget?.sceneId ?? "atlas"} target={mapTarget} />}
+        {tab === "Save data" && <SaveInspection />}
+        {tab === "Help" && <SaveHelp />}
+      </div>
     </main>
-  );
+    <SavedStatusDock onHeightChange={setDockHeight} active={tab} navigate={setTab} openSettings={() => setSettingsOpen(true)} />
+    {settingsOpen && <DetailsDialog title="Save settings" closeLabel="Close save settings" close={() => setSettingsOpen(false)}><SaveSelection /><SavedProgress /></DetailsDialog>}
+  </HeaderActionsContext></AppNavigationContext>;
 }
