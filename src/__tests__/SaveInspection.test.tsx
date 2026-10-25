@@ -33,3 +33,19 @@ it("keeps explicit JSON drop inspection separate and cancelled selection is a no
   expect(await screen.findByRole("heading", { name: "Imported inspection" })).toBeInTheDocument();
   expect(inspectFile).toHaveBeenCalledWith(file, "json");
 });
+
+it("keeps the workbench keyboard actions disabled while reading and bounds only the preview", async () => {
+  let finish: ((value: Awaited<ReturnType<typeof inspectSelected>>) => void) | undefined;
+  vi.mocked(inspectSelected).mockReturnValue(new Promise(resolve => { finish = resolve; }));
+  render(<SaveInspection />);
+  expect(screen.getByRole("heading", { name: /Save preview/ })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Inspect tracked save" }));
+  expect(screen.getByLabelText("Import format")).toBeDisabled();
+  expect(screen.getByLabelText("Choose or drop a file to inspect")).toBeDisabled();
+  const json = JSON.stringify({ fixture: "x".repeat(70000) });
+  finish?.({ selection: null, generation: null, supported: false, progress: null, json });
+  expect(await screen.findByLabelText("Decoded save JSON")).toHaveValue(json.slice(0, 65536));
+  expect(screen.getByText(/Preview limited to/)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Copy inspected JSON" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Clear inspection" })).toBeEnabled();
+});

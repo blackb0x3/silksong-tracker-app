@@ -1,0 +1,32 @@
+.save-workbench { margin: 0; padding: 0; border: 0; }
+.save-workbench .inspection-layout { grid-template-columns: minmax(19rem, 1fr) minmax(0, 1.75fr); gap: 1.5rem; }
+.save-workbench h2 { font-size: clamp(1.15rem, 1.7vw, 1.65rem); margin: 0 0 .65rem; }
+.save-workbench .inspection-controls { min-width: 0; }
+.inspection-input-panel { padding: 1.2rem; }
+.inspect-primary { display: block; width: 100%; min-height: 3.5rem; font-family: var(--font-label); text-transform: uppercase; font-size: 1.1rem; margin-bottom: 1.2rem; }
+.inspection-input-panel > label, .reset-panel > label { display: block; margin-bottom: .35rem; color: var(--accent); font-family: var(--font-label); text-transform: uppercase; }
+.inspection-input-panel > select, .reset-panel > select { width: 100%; }
+.save-workbench .inspection-import { padding: 1.5rem 1rem; margin-top: 1.25rem; margin-bottom: 0; min-height: 11rem; display: flex; flex-direction: column; justify-content: center; gap: .75rem; background: #d0a57608; border: 1px dashed var(--accent); border-radius: var(--radius); }
+.inspection-import > label { font-family: var(--font-label); text-transform: uppercase; color: var(--accent); }
+.inspection-import input { width: 100%; font-size: .875rem; }
+.inspection-import input::file-selector-button { color: var(--text); background: var(--selected); border: 1px solid var(--border); padding: .4rem .6rem; margin-right: .5rem; border-radius: var(--radius-small); }
+.tracker-reset { margin-top: 1.25rem; }
+.reset-panel { padding: 1.2rem; }
+.reset-action { display: block; width: 100%; margin-top: 1rem; min-height: 3rem; }
+.reset-panel [role="group"] { margin-top: 1rem; }
+.reset-panel [role="group"] p { color: var(--text-muted); font-size: .875rem; }
+.save-workbench .inspection-preview { min-width: 0; min-height: min(44rem, 72vh); padding: 1.2rem; background: var(--surface); }
+.inspection-preview.inspection-empty { display: block; text-align: left; }
+.inspection-empty > h3 { margin-top: 5rem; color: var(--text-muted); }
+.inspection-preview .inspection-privacy { color: var(--text-muted); margin: .2rem 0 1rem; max-width: 75ch; }
+.preview-readonly { font-size: .8em; }
+.inspection-preview textarea { background: var(--surface-inset); color: var(--text); font-size: .95rem; line-height: 1.6; min-height: 25rem; height: 48vh; white-space: pre; overflow: auto; resize: vertical; }
+.inspection-preview h3 { overflow-wrap: anywhere; font-size: 1rem; }
+.inspection-export { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .75rem; }
+.inspection-export p { width: 100%; margin: .3rem 0; }
+@media (max-width: 1000px) {
+  .save-workbench .inspection-layout { grid-template-columns: 1fr; }
+  .save-workbench .inspection-preview { min-height: 20rem; }
+  .inspection-preview textarea { min-height: 16rem; }
+}
+.save-workbench .inspection-preview textarea { min-height: min(20rem, 45vh); height: clamp(16rem, 40vh, 32rem); }

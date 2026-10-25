@@ -16,7 +16,7 @@ export function InspectionExport({ json }: { json: string }) {
     catch { setMessage("Export failed. Choose a new .json file outside the game save folder."); }
     finally { setBusy(false); }
   };
-  return <div>
+  return <div className="inspection-export" aria-label="Inspection export actions">
     <button disabled={busy} onClick={() => { void copy(); }}>Copy inspected JSON</button>{" "}
     <button disabled={busy} onClick={() => { void save(); }}>Export inspected JSON…</button>
     {message && <p role="status">{message}</p>}

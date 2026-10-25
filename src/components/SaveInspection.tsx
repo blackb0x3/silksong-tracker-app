@@ -1,3 +1,5 @@
+import { HeaderActions } from "./PageHeader";
+import "../SaveWorkbench.css";
 import { TrackerReset } from "./TrackerReset";
 import { InspectionExport } from "./InspectionExport";
 import { useRef, useState } from "react";
@@ -23,11 +25,12 @@ export function SaveInspection() {
     finally { if (token === sequence.current) setBusy(false); }
   };
   const importFile = (file: File | undefined) => { if (file && !busy) void run(() => inspectFile(file, format)); };
-  return <section aria-labelledby="inspection-heading">
-    <h2 id="inspection-heading">Inspect a save locally</h2>
-    <p>Inspection is read-only and stays on this device. Imports do not change your tracked slot.</p>
+  return <section className="save-workbench" aria-label="Local save inspection">
+    <HeaderActions><span className="instrument-badge">Read-only · On this device</span></HeaderActions>
     <div className="inspection-layout"><div className="inspection-controls">
-    <button disabled={busy || !snapshot?.selection} onClick={() => { void run(inspectSelected); }}>Inspect tracked save</button>{" "}
+    <h2 id="inspection-heading" className="instrument-heading">Inspect a save locally</h2>
+    <div className="inspection-input-panel instrument-panel" aria-labelledby="inspection-heading">
+    <button className="button-primary inspect-primary" disabled={busy || !snapshot?.selection} onClick={() => { void run(inspectSelected); }}>Inspect tracked save</button>{" "}
     <label htmlFor="import-format">Import format</label>{" "}
     <select id="import-format" value={format} disabled={busy} onChange={event => { setFormat(event.target.value === "json" ? "json" : "binary"); }}>
       <option value="binary">Game save (.dat)</option><option value="json">Decoded JSON (.json)</option>
@@ -38,9 +41,12 @@ export function SaveInspection() {
     </div>
     {busy && <p role="status">Reading the inspection file…</p>}
     {error && <p role="alert">Could not inspect this file. Check the selected format and size (8 MiB for saves, 4 MiB for JSON). The previous valid inspection is retained.</p>}
+    </div>
     <TrackerReset selection={snapshot?.selection ?? null} generation={snapshot?.generation ?? 0} clearInspection={() => { sequence.current++; setInspection(null); setBusy(false); setError(false); }} />
     </div>
-    <div className={`inspection-preview${visible ? "" : " inspection-empty"}`}>
+    <div className={`inspection-preview instrument-panel${visible ? "" : " inspection-empty"}`}>
+    <h2 className="instrument-heading">Save preview <span className="preview-readonly">(read-only)</span></h2>
+    <p className="inspection-privacy">Inspection stays on this device. Imports do not change your tracked slot.</p>
     {visible ? <>
       <h3>{visible.selection ? `Tracked Steam ${visible.selection.account}, slot ${String(visible.selection.slot)}` : "Imported inspection"}</h3>
       {!visible.supported && <p>This version is unsupported. Raw data is available for inspection; no progress interpretation is supplied.</p>}
@@ -48,7 +54,7 @@ export function SaveInspection() {
       {visible.json.length > 65536 && <p>Preview limited to the first 65,536 characters.</p>}
       <InspectionExport key={inspectionRevision} json={visible.json} />
       <button onClick={() => { sequence.current++; setInspection(null); setBusy(false); setError(false); }}>Clear inspection</button>
-    </> : <><h3>Save preview</h3><p>Inspect your tracked save or choose a file to view its decoded contents here.</p></>}
+    </> : <><h3>No inspection yet</h3><p>Inspect your tracked save or choose a file to view its decoded contents here.</p></>}
     </div></div>
   </section>;
 }

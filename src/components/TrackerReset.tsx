@@ -22,17 +22,18 @@ export function TrackerReset({ clearInspection, selection, generation }: { clear
     } catch { setFailed(true); }
     finally { setBusy(false); }
   };
-  return <div>
-    <h3>Reset tracker data</h3>
+  return <section className="tracker-reset" aria-labelledby="tracker-reset-heading">
+    <h2 id="tracker-reset-heading" className="instrument-heading">Reset tracker data</h2>
+    <div className="reset-panel instrument-panel">
     <label htmlFor="reset-scope">Reset scope</label>{" "}
     <select id="reset-scope" disabled={busy || confirming} value={scope} onChange={event => { const value = event.target.value; if (value === "inspection" || value === "selected_cache" || value === "all") setScope(value); }}>
       <option value="inspection">Current inspection only</option><option value="selected_cache" disabled={!selection}>Selected profile cache</option><option value="all">All tracker preferences and caches</option>
     </select>{" "}
-    {!confirming && <button onClick={() => { setConfirmedGeneration(generation); setConfirmedLabel(selection ? `Steam ${selection.account}, slot ${String(selection.slot)}` : "No selected profile"); setConfirming(true); }}>Reset…</button>}
+    {!confirming && <button className="button-danger reset-action" onClick={() => { setConfirmedGeneration(generation); setConfirmedLabel(selection ? `Steam ${selection.account}, slot ${String(selection.slot)}` : "No selected profile"); setConfirming(true); }}>Reset…</button>}
     {confirming && <div role="group" aria-label="Confirm tracker reset">
       <p>{scope === "selected_cache" ? `Selected profile: ${confirmedLabel}. ` : ""}This removes only the chosen app-owned data. Game saves and Stored Variables are untouched. A selected profile cache repopulates from its save; resetting all data forgets the selected slot.</p>
-      <button disabled={busy} onClick={() => { void reset(); }}>Confirm reset</button>{" "}<button disabled={busy} onClick={() => { setConfirming(false); }}>Cancel</button>
+      <button className="button-danger" disabled={busy} onClick={() => { void reset(); }}>Confirm reset</button>{" "}<button disabled={busy} onClick={() => { setConfirming(false); }}>Cancel</button>
     </div>}
     {failed && <p role="alert">Reset could not finish. Some app-owned files may remain; retry when they are accessible.</p>}
-  </div>;
+  </div></section>;
 }
