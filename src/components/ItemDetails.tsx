@@ -1,5 +1,8 @@
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { roomAtlas } from "../lib/roomAtlas";
+import { sceneDisplayName } from "../lib/sceneMap";
+import { guidanceForItem } from "../lib/acquisitionGuidance";
+import { AcquisitionGuidance } from "./AcquisitionGuidance";
 import { useState } from "react";
 import { DetailsPanel } from "./DetailsPanel";
 import { DetailsDialog } from "./DetailsDialog";
@@ -24,30 +27,31 @@ export function ItemDetailsContent({ entry, progress, spoilers, showLocation, pr
   const compact = presentation === "compact";
   const locations = roomAtlas.locations.filter(location => location.itemId === entry.id);
   const firstLocation = locations[0];
+  const guide = guidanceForItem(entry.id);
+  const brief = guide?.blocks.find(block => block.kind === "summary" || block.kind === "location")?.text;
   return <div className={`detail-content detail-content-${presentation}`}>
     <p className="eyebrow">{catalog.categories.find(category => category.id === entry.categoryId)?.label}</p>
     <p className={`item-state state-${item?.acquired ?? "unknown"}`}>{statusLabels[item?.acquired ?? "unknown"]}</p>
     {entry.section && <p>{entry.section}</p>}
-    {spoilers ? (entry.guidance || entry.description ? <p className="detail-guidance">{entry.guidance ?? entry.description}</p> : <p className="muted">Detailed acquisition requirements have not been verified for this record.</p>) : <p className="muted">Enable uncollected-name visibility to read acquisition guidance and related upgrade names.</p>}
+    {spoilers ? (compact ? (brief ? <p className="detail-guidance">{brief}</p> : <p className="muted">Detailed acquisition requirements have not been verified for this record.</p>) : <AcquisitionGuidance itemId={entry.id} progress={progress} />) : <p className="muted">Enable uncollected-name visibility to read acquisition guidance and related upgrade names.</p>}
     {!compact && entry.missable && <p>This entry may be missable. The save does not establish whether its opportunity has permanently passed.</p>}
     {!compact && entry.exclusiveGroup && <p>This is one of several alternatives. An unavailable alternative does not count as a required missing goal.</p>}
     {!compact && spoilers && entry.upgrades.length > 0 && <p>Upgrade progression: {entry.upgrades.map(id => catalog.entries.find(entry => entry.id === id)?.label ?? "Unknown upgrade").join(", ")}</p>}
     {!compact && spoilers && entry.variantOf && <p>Variant of {catalog.entries.find(candidate => candidate.id === entry.variantOf)?.label}. Counted once under its shared goal.</p>}
     {entry.rules.some(rule => rule.kind === "quest") && <p>Wish: {item?.acquired === "yes" ? "Completed" : item?.active === "yes" ? "Active" : item?.active === "no" && item?.acquired === "no" ? "Not started" : "Unknown"}</p>}
     {entry.rules.some(rule => rule.kind === "journal") && <p>Journal: {item?.acquired === "yes" ? "Research complete" : item?.discovered === "yes" ? "Encountered · research incomplete" : "Discovery unknown"}</p>}
-    {!compact && <dl><dt>Availability</dt><dd>{entry.anyAct ? "Across acts" : entry.acts.map(act => `Act ${act}`).join(", ")}</dd>
+    {!compact && <dl><dt>Listed acts</dt><dd>{entry.anyAct ? "Across acts" : entry.acts.map(act => `Act ${act}`).join(", ")}{spoilers && guide?.blocks.some(block => block.kind === "alternative") && <p className="muted">Alternative acquisition options may apply in other acts.</p>}</dd>
       <dt>Game mode</dt><dd>{entry.mode === "all" ? "Classic and Steel Soul" : entry.mode === "steel" ? "Steel Soul" : "Classic"}</dd>
       {item?.quantity !== null && item?.quantity !== undefined && <><dt>Saved quantity / count</dt><dd>{item.quantity.toLocaleString()}</dd></>}
       {entry.killTarget !== null && <><dt>Journal target</dt><dd>{entry.killTarget} kills</dd></>}
     </dl>}
-    {!compact && spoilers && entry.prerequisites.length > 0 && <><h3>Requirements</h3><ul>{entry.prerequisites.map((text, i) => <li key={i}>{text}</li>)}</ul></>}
     {!compact && spoilers && entry.completedBy && <p>Related progression: {entry.completedBy}</p>}
     {!compact && spoilers && entry.completes.length > 0 && <p>Also affects: {entry.completes.join(", ")}</p>}
     {!compact && item?.acquired !== "yes" && <p className="muted">Unknown means the saved data does not establish completion. Current inventory quantities can decrease after spending or turning in items.</p>}
-    {compact ? (firstLocation && showLocation && <button onClick={() => showLocation(firstLocation.sceneId, entry.id)}>View on map</button>) : <>
-      <h3>Known locations</h3>
-      {locations.length ? <ul>{locations.map(location => <li key={location.id}>{location.sceneId}{showLocation && <button onClick={() => showLocation(location.sceneId, entry.id)}>Show on room atlas</button>}</li>)}</ul> : <p className="muted">No verified map coordinate is available for this entry.</p>}
-      <details><summary>Save evidence</summary><p>Uses persisted save records; updates after the game writes its save.</p><ul>{entry.rules.map((rule, i) => <li key={i}><code>{rule.kind}: {rule.args.join(" / ")}</code></li>)}</ul></details>
+    {compact ? (spoilers && firstLocation && showLocation && <button onClick={() => showLocation(firstLocation.sceneId, entry.id)}>View on map</button>) : <>
+      {spoilers && <><h3>Known locations</h3>
+      {locations.length ? <ul>{locations.map(location => <li key={location.id}>{sceneDisplayName(location.sceneId)}{location.precision === "scene" && <span className="muted"> — scene-level position, not an exact object coordinate</span>}{showLocation && <button onClick={() => showLocation(location.sceneId, entry.id)}>Show on room atlas</button>}</li>)}</ul> : <p className="muted">No verified map coordinate is available for this entry.</p>}</>}
+      <details><summary>Save evidence</summary>{spoilers && entry.description && <p>{entry.description}</p>}<p>Uses persisted save records; updates after the game writes its save.</p><ul>{entry.rules.map((rule, i) => <li key={i}><code>{rule.kind}: {rule.args.join(" / ")}</code></li>)}</ul></details>
     </>}
   </div>;
 }

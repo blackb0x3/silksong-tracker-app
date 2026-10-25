@@ -21,3 +21,13 @@
 .detail-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
 .detail-actions button { flex: 1 1 auto; }
 @media (max-width: 700px) { .detail-content dl { grid-template-columns: 1fr; gap: .15rem; } .detail-content dd { margin-bottom: .5rem; } }
+
+.acquisition-guidance h4 { margin: 1rem 0 .35rem; color: var(--accent); font-size: .95rem; }
+.acquisition-guidance li p { margin-block: .25rem; }
+.acquisition-guidance .guidance-coverage { font-size: .85rem; }
+.acquisition-guidance .guidance-cost { font-weight: 600; }
+.acquisition-guidance .guidance-availability, .acquisition-guidance .guidance-requirement-state { font-size: .85rem; }
+.acquisition-guidance ol { padding-left: 1.4rem; }
+.guidance-sources { margin-block: 1rem; font-size: .85rem; }
+.detail-content-full > details { margin-block: 1rem; }
+.detail-content-full > ul button { margin-left: .5rem; }
