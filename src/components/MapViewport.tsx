@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fitRoom, zoomViewport, type AtlasRoom, type Viewport } from "../lib/roomAtlas";
 
-export function MapViewport({ extent, label, view, setView, children, onReset }: {
+export function MapViewport({ extent, label, view, setView, children, onReset, overlay }: {
   extent: AtlasRoom; label: string; view: Viewport; setView: (next: Viewport | ((current: Viewport) => Viewport)) => void;
-  children: ReactNode; onReset?: () => void;
+  children: ReactNode; overlay?: ReactNode; onReset?: () => void;
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const canvas = useRef<SVGSVGElement>(null);
@@ -83,5 +83,6 @@ export function MapViewport({ extent, label, view, setView, children, onReset }:
       }} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}>
       {children}
     </svg>
+    {overlay}
   </div>;
 }

@@ -1,0 +1,114 @@
+import { createContext, useContext } from "react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { RoomMap } from "../components/RoomMap";
+import { LocationDetails } from "../components/LocationDetails";
+import empty from "./fixtures/tracking-empty.json";
+import { catalog } from "../lib/catalog";
+import { roomAtlas } from "../lib/roomAtlas";
+import { uiPreferencesSchema, trackingSnapshotSchema, savedProgressSchema, type TrackingSnapshot } from "../lib/ipc";
+
+const defaults = uiPreferencesSchema.parse({ version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: false, mapViewport: null, mapVisitedOnly: false, mapCategories: [] });
+const preferences = createContext(defaults);
+const tracking = createContext<TrackingSnapshot | null>(null);
+vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => ({ value: useContext(preferences), update: vi.fn(), loaded: false }) }));
+vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: useContext(tracking), unavailable: false }) }));
+
+const showModal = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, "showModal");
+const closeDialog = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, "close");
+beforeEach(() => {
+  Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true, value: function (this: HTMLDialogElement) { this.setAttribute("open", ""); } });
+  Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value: function (this: HTMLDialogElement) { this.removeAttribute("open"); } });
+});
+afterEach(() => {
+  cleanup();
+  if (showModal) Object.defineProperty(HTMLDialogElement.prototype, "showModal", showModal); else Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
+  if (closeDialog) Object.defineProperty(HTMLDialogElement.prototype, "close", closeDialog); else Reflect.deleteProperty(HTMLDialogElement.prototype, "close");
+});
+
+const unlinked = roomAtlas.locations.find(marker => marker.sceneId === "Tut_02" && marker.label === "Hidden corner" && !marker.itemId && marker.localPosition !== false)!;
+const linked = roomAtlas.locations.find(marker => marker.sceneId === "Tut_02" && marker.itemId === "item.mossberries.mossberry-1")!;
+const target = { sceneId: "Tut_02", itemId: linked.itemId! };
+
+describe("map location details", () => {
+  it.each(["scene", "world"])("opens both linked and unlinked %s icons directly, restoring SVG focus", mode => {
+    render(<RoomMap target={target} />);
+    fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Tut_02" } });
+    if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
+    const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
+    for (const marker of [unlinked, linked]) {
+      const icon = within(canvas).getByRole("button", { name: `${marker.label}: unknown` });
+      icon.focus();
+      fireEvent.click(icon);
+      const dialog = screen.getByRole("dialog", { name: marker.label });
+      expect(canvas.closest(".map-viewport-panel")).toContainElement(dialog);
+      expect(within(dialog).getByText("Scene")).toBeInTheDocument();
+      expect(within(dialog).queryByText("Undiscovered")).not.toBeInTheDocument();
+      if (marker.itemId) {
+        const entry = catalog.entries.find(entry => entry.id === marker.itemId)!;
+        expect(within(dialog).getByText(entry.guidance ?? entry.description!, { selector: "p" })).toBeInTheDocument();
+      } else {
+        expect(within(dialog).getByText("Completion tracking is not available for this location.")).toBeInTheDocument();
+      }
+      fireEvent.click(within(dialog).getByRole("button", { name: "Close location details" }));
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(icon).toHaveFocus();
+    }
+  }, 20000);
+  it.each(["scene", "world"])("opens %s keyboard icons and accessible list entries without navigating away", mode => {
+    render(<RoomMap target={target} />);
+    fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Tut_02" } });
+    if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
+    const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
+    const icon = within(canvas).getByRole("button", { name: `${unlinked.label}: unknown` });
+    icon.focus();
+    fireEvent.keyDown(icon, { key: " " });
+    const dialog = screen.getByRole("dialog", { name: unlinked.label });
+    fireEvent(dialog, new Event("cancel", { cancelable: true }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(icon).toHaveFocus();
+    const summary = screen.getByText(mode === "world" ? "Accessible atlas marker list" : "Accessible marker list");
+    const list = summary.closest("details")!;
+    list.open = true;
+    fireEvent(list, new Event("toggle"));
+    const button = within(list).getByRole("button", { name: mode === "world" ? new RegExp(`^${unlinked.label} —`) : unlinked.label });
+    button.focus();
+    fireEvent.click(button);
+    expect(screen.getByRole("dialog", { name: unlinked.label })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close location details" }));
+    expect(button).toHaveFocus();
+  }, 20000);
+  it("closes filtered details and does not reopen them when the filter is restored", () => {
+    const view = render(<preferences.Provider value={defaults}><RoomMap target={target} /></preferences.Provider>);
+    fireEvent.click(screen.getByRole("button", { name: `${unlinked.label}: unknown` }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    view.rerender(<preferences.Provider value={{ ...defaults, mapCategories: ["category.none"] }}><RoomMap target={target} /></preferences.Provider>);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    view.rerender(<preferences.Provider value={defaults}><RoomMap target={target} /></preferences.Provider>);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+  it("closes details when the selected save generation changes", () => {
+    const snapshot = trackingSnapshotSchema.parse(empty);
+    const view = render(<tracking.Provider value={snapshot}><RoomMap target={target} /></tracking.Provider>);
+    fireEvent.click(screen.getByRole("button", { name: `${unlinked.label}: unknown` }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    view.rerender(<tracking.Provider value={{ ...snapshot, generation: snapshot.generation + 1 }}><RoomMap target={target} /></tracking.Provider>);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+  it("updates optional saved progress without hiding location details after rollback", () => {
+    const progress = savedProgressSchema.parse({ gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: null }, visitedScenesKnown: false, visitedSceneIds: [], rooms: [], items: [{ id: linked.itemId, acquired: "yes", quantity: null }] });
+    const view = render(<LocationDetails marker={linked} progress={progress} close={vi.fn()} />);
+    expect(within(screen.getByRole("dialog")).getByText("Completed")).toBeInTheDocument();
+    view.rerender(<LocationDetails marker={linked} progress={null} close={vi.fn()} />);
+    const dialog = screen.getByRole("dialog", { name: linked.label });
+    expect(within(dialog).getByText("Unknown", { exact: true })).toBeInTheDocument();
+    expect(within(dialog).queryByText("Completed")).not.toBeInTheDocument();
+  });
+  it("labels approximate locations and keeps population and act evidence", () => {
+    render(<LocationDetails marker={{ ...unlinked, precision: "scene", population: 3, acts: ["2", "3"] }} progress={null} close={vi.fn()} />);
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText(/not an exact object position/)).toBeInTheDocument();
+    expect(within(dialog).getByText("Act 2, Act 3")).toBeInTheDocument();
+    expect(within(dialog).getByText("3")).toBeInTheDocument();
+  });
+});

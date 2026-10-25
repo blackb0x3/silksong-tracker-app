@@ -2,8 +2,7 @@ import { markerGlyph, markerTypeVisible } from "../lib/atlasMarkerTypes";
 import { useEffect, useId, useState } from "react";
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { MapViewport } from "./MapViewport";
-import { ItemDetails } from "./ItemDetails";
-import { catalog } from "../lib/catalog";
+import { LocationDetails } from "./LocationDetails";
 import { fitRoom, markerState, roomAtlas, visibleMarker, type AtlasRoom } from "../lib/roomAtlas";
 import { markerInMapPieces } from "../lib/mapReveal";
 import { fitWorldRoom, worldAtlas, worldAtlasImageUrl, worldExtent, worldPoint, worldRoom, type WorldPiece } from "../lib/worldAtlas";
@@ -28,7 +27,6 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     return () => clearTimeout(timer);
   }, [view, preferences.mapViewport, update, loaded]);
   const [markerListOpen, setMarkerListOpen] = useState(false);
-  const [detailsId, setDetailsId] = useState<string | null>(null);
   const [selectedMarker, setSelectedMarker] = useState<string | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
   const clipId = useId();
@@ -49,8 +47,8 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     const point = worldPoint(marker, room);
     return point ? [{ marker, point }] : [];
   });
-  const detailsEntry = catalog.entries.find(entry => entry.id === detailsId);
   const activeMarker = markers.find(({ marker }) => marker.id === selectedMarker)?.marker;
+  if (selectedMarker && !activeMarker) setSelectedMarker(null);
   const imageAvailable = worldAtlasImageUrl !== null && !imageFailed;
   // Whole coverage is independent of collectible spoilers and saved visit records.
   const wholeAtlas = !unlockedPieces && rooms.length === roomAtlas.rooms.length;
@@ -59,7 +57,7 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     <h3>Pharloom atlas</h3>
     <p>{worldRooms.length} geographically placed scenes · {markers.length} visible item markers</p>
     {!imageAvailable && <p role="status">Room artwork is unavailable. The overlay shows measured geographical scene bounds, not room outlines.</p>}
-    <MapViewport extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView}>
+    <MapViewport extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && <LocationDetails key={activeMarker.id} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
       <defs><clipPath id={clipId}>{pieces.map((piece, i) => { const cell = worldAtlas.cells[piece.cellIndex]; return cell ? <rect key={i} x={cell.x} y={cell.y} width={cell.width} height={cell.height} /> : null; })}</clipPath></defs>
       {imageAvailable && pieces.map((piece, index) => {
         const cell = worldAtlas.cells[piece.cellIndex];
@@ -82,8 +80,6 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     <p className="muted">Atlas uses the baseline world positions. Unlocked sections follow saved map ownership and mapping records; visited filtering is separate. Drag to pan; use arrow keys, +/− and Home.</p>
     {selected && <p>Selected: {sceneDisplayName(selectedId ?? "")} <button onClick={() => setView(fitWorldRoom(selected))}>Focus selected scene</button></p>}
     {rooms.length !== worldRooms.length && <p className="muted">{rooms.length - worldRooms.length} scenes have no verified world placement; they remain available in individual scene view.</p>}
-    {activeMarker && <section aria-label="Location details"><h4>{activeMarker.label}</h4><p>{activeMarker.precision === "scene" ? "Scene-level location: this marks the room, not an exact object position." : "Source-recorded location."} Locations may vary by act or quest state.</p><p>{sceneDisplayName(activeMarker.sceneId)}</p><button onClick={() => onSelect(activeMarker.sceneId)}>Select scene</button>{activeMarker.itemId && <button onClick={() => setDetailsId(activeMarker.itemId)}>Open item details</button>}</section>}
-    {detailsEntry && <ItemDetails entry={detailsEntry} progress={progress} close={() => setDetailsId(null)} />}
-    {markers.length > 0 && <details onToggle={event => setMarkerListOpen(event.currentTarget.open)}><summary>Accessible atlas marker list</summary>{markerListOpen && <ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => { setSelectedMarker(marker.id); onSelect(marker.sceneId); }}>{marker.label} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul>}</details>}
+    {markers.length > 0 && <details onToggle={event => setMarkerListOpen(event.currentTarget.open)}><summary>Accessible atlas marker list</summary>{markerListOpen && <ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => setSelectedMarker(marker.id)}>{marker.label} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul>}</details>}
   </div>;
 }
