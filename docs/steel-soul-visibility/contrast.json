@@ -1,0 +1,79 @@
+{
+  "method": "WCAG sRGB relative luminance; opaque foreground/background pairs, minimum over six ordinary surfaces",
+  "palettes": {
+    "classic": {
+      "canvas": "#091a20",
+      "surface": "#16292f",
+      "raised": "#20343b",
+      "inset": "#0d2026",
+      "text": "#eee3cc",
+      "muted": "#b8c5c5",
+      "accent": "#d0a576",
+      "border": "#8c7863",
+      "focus": "#f6c88d",
+      "success": "#b3d39b",
+      "danger": "#f0a398",
+      "selected": "#65472e",
+      "hover": "#29424a"
+    },
+    "steelAccent": {
+      "canvas": "#091a20",
+      "surface": "#16292f",
+      "raised": "#20343b",
+      "inset": "#0d2026",
+      "text": "#eee3cc",
+      "muted": "#b8c5c5",
+      "accent": "#b9d5e5",
+      "border": "#8099a8",
+      "focus": "#dfedff",
+      "success": "#b3d39b",
+      "danger": "#f0a398",
+      "selected": "#314958",
+      "hover": "#29424a"
+    },
+    "steelFull": {
+      "canvas": "#101820",
+      "surface": "#1b2835",
+      "raised": "#243747",
+      "inset": "#14212c",
+      "text": "#e7eef4",
+      "muted": "#bbcbd8",
+      "accent": "#b9d5e5",
+      "border": "#8099a8",
+      "focus": "#dfedff",
+      "success": "#b3d39b",
+      "danger": "#f0a398",
+      "selected": "#314958",
+      "hover": "#2b4354"
+    }
+  },
+  "minimumContrast": {
+    "classic": {
+      "text": 6.61,
+      "muted": 4.74,
+      "accent": 3.74,
+      "success": 5.1,
+      "danger": 4.17,
+      "focus": 5.44,
+      "panelBorder": 3.08
+    },
+    "steelAccent": {
+      "text": 7.42,
+      "muted": 5.32,
+      "accent": 6.16,
+      "success": 5.71,
+      "danger": 4.67,
+      "focus": 7.95,
+      "panelBorder": 4.36
+    },
+    "steelFull": {
+      "text": 8.06,
+      "muted": 5.69,
+      "accent": 6.16,
+      "success": 5.71,
+      "danger": 4.67,
+      "focus": 7.95,
+      "panelBorder": 4.11
+    }
+  }
+}
