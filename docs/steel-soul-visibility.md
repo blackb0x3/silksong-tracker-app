@@ -82,3 +82,53 @@ Suggested verification: synthetic 0/1/null/future mode fixtures; cached/stale/un
 ## Outcome
 
 The existing data can support this immediately; there is no new game-research blocker. **The outstanding choice is visual: A, B or C, with B recommended.** The request was to investigate, so no production mode indicator/theme was changed. This report, original palette experiment, and local follow-up ticket make the implementation decision reviewable.
+
+## Implemented choice: full steel palette (V10)
+
+The user selected **Option C**, superseding the earlier Option B recommendation.
+Known mode `1` now applies the full slate/silver palette through the shared shell
+ancestor. Mode `0`, unknown/future mode and no selected progress retain the existing
+copper/teal tokens. The page heading, persistent dock and fullscreen Atlas include
+explicit mode text. The redundant Progress-only badge has been removed.
+
+`trackedMode` derives presentation directly from the existing accepted snapshot;
+there is no additional mode state, persistence, watcher or IPC command. Cached and
+last-read progress are explicitly qualified. Selection clearing clears the theme,
+and imported inspection cannot change it. Settings/detail dialogs inherit the same
+ancestor tokens; fullscreen Atlas carries its own text indicator. Green completed
+checks, danger colours, map-region and marker colours retain their meaning.
+
+Validation on 2026-10-25 used synthetic snapshots in headless Chromium, with no
+real saves or credential-store changes. Four-tab screenshots were checked for Steel
+Soul, Classic and unknown mode, plus no-save, settings, fullscreen, 640×480 with
+200% text and forced colours. At narrow/large-text sizing the existing dock moves
+into document flow; its mode text remains visible. The desktop and fullscreen
+screens were also reviewed by the coordinating agent. No browser page errors were
+reported. Local screenshots and computed-style evidence are in
+`/tmp/silksong-research/steel-mode/`; they are intentionally not bundled.
+
+Computed production tokens were measured over canvas, panel, raised, inset,
+selected and hover surfaces using WCAG relative luminance:
+
+| Foreground | Steel minimum | Classic minimum |
+| --- | ---: | ---: |
+| Body | 8.06:1 | 6.61:1 |
+| Muted | 5.69:1 | 4.74:1 |
+| Completion green | 5.71:1 | 5.10:1 |
+| Danger/missing text | 4.67:1 | 4.81:1 |
+| Accent | 6.16:1 | 3.74:1 |
+| Focus | 7.95:1 | 5.44:1 |
+
+Classic's existing accent-on-selected combination occurs on the large item symbol
+(24.8 CSS pixels), which exceeds 3:1; ordinary selected text uses body/muted tokens.
+The pre-existing small red Missing label on selected Classic brown did fall below
+4.5:1, so only that rendered state now uses a brighter red (`#ffb0a4`). Classic's
+base palette remains unchanged. Steel selected Missing uses the original danger
+colour. Disabled item text uses muted on inset, without reduced opacity.
+
+Seventeen focused regressions cover shell navigation, settings inheritance,
+Classic/Steel/unknown/future mode, selection clearing, cached/disconnected data,
+focus/caret preservation on mode changes, stable live text on repeated polls,
+fullscreen toggling and imported opposite-mode inspection isolation. Production
+build and scoped ESLint pass. The complete integrated gate is run after the
+parallel recent-items implementation is assembled; native E2E remains deferred.
