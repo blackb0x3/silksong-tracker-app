@@ -1,3 +1,4 @@
+import "../Details.css";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
 /** Native modal supplies focus containment and the top layer, including fullscreen. */

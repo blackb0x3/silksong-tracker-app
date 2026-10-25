@@ -10,25 +10,36 @@ import { ItemDetailsContent } from "./ItemDetails";
 export function LocationDetails({ marker, progress, close, showScene }: {
   marker: AtlasMarker; progress: SavedProgress | null; close: () => void; showScene?: (() => void) | undefined;
 }) {
+  return <DetailsDialog title={marker.label} closeLabel="Close location details" close={close}>
+    <LocationDetailsContent marker={marker} progress={progress} showScene={showScene ? () => { close(); showScene(); } : undefined} />
+  </DetailsDialog>;
+}
+
+/** No Progress concealment gate: the caller has already established map availability. */
+export function LocationDetailsContent({ marker, progress, showScene, presentation = "full" }: {
+  marker: AtlasMarker; progress: SavedProgress | null; showScene?: (() => void) | undefined;
+  presentation?: "compact" | "full";
+}) {
   const type = atlasMarkerTypes.find(type => type.id === markerTypeId(marker));
   const entry = catalog.entries.find(entry => entry.id === marker.itemId);
   const group = sceneRegionName(marker.sceneId);
-  return <DetailsDialog title={marker.label} closeLabel="Close location details" close={close}>
+  const compact = presentation === "compact";
+  return <div className={`detail-content detail-content-${presentation}`}>
     <dl>
       <dt>Location type</dt><dd>{type?.label ?? "Other location"}</dd>
       {group && <><dt>Map group</dt><dd>{group}</dd></>}
       <dt>Scene</dt><dd>{sceneDisplayName(marker.sceneId)}</dd>
       {marker.acts && <><dt>Location availability</dt><dd>{marker.acts.map(act => `Act ${act}`).join(", ")}</dd></>}
-      {marker.population !== undefined && <><dt>Recorded population</dt><dd>{marker.population}</dd></>}
+      {!compact && marker.population !== undefined && <><dt>Recorded population</dt><dd>{marker.population}</dd></>}
     </dl>
-    {showScene && <button onClick={() => { close(); showScene(); }}>Select scene</button>}
+    {showScene && <button onClick={showScene}>Select scene</button>}
     <p>{marker.precision === "scene" ? "Scene-level location: this marks the room, not an exact object position." : "Source-recorded location."} Locations may vary by act or quest state.</p>
     {entry ? <>
-      <h3>{entry.label === marker.label ? "Saved progress and guidance" : entry.label}</h3>
-      <ItemDetailsContent entry={entry} progress={progress} spoilers />
+      {!compact && <h3>{entry.label === marker.label ? "Saved progress and guidance" : entry.label}</h3>}
+      <ItemDetailsContent entry={entry} progress={progress} spoilers presentation={presentation} />
     </> : <>
       <p>Completion tracking is not available for this location.</p>
-      <p className="muted">No additional description or guidance is available in the bundled location data.</p>
+      {!compact && <p className="muted">No additional description or guidance is available in the bundled location data.</p>}
     </>}
-  </DetailsDialog>;
+  </div>;
 }

@@ -1,5 +1,7 @@
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { roomAtlas } from "../lib/roomAtlas";
+import { useState } from "react";
+import { DetailsPanel } from "./DetailsPanel";
 import { DetailsDialog } from "./DetailsDialog";
 import { catalog, type CatalogEntry } from "../lib/catalog";
 import type { SavedProgress } from "../lib/ipc";
@@ -14,34 +16,55 @@ export function ItemDetails({ entry, progress, close, showLocation }: { entry: C
 }
 
 /** Reused by map locations without applying the Progress tab's visibility gate. */
-export function ItemDetailsContent({ entry, progress, spoilers, showLocation }: {
-  entry: CatalogEntry; progress: SavedProgress | null; spoilers: boolean;
+export function ItemDetailsContent({ entry, progress, spoilers, showLocation, presentation = "full" }: {
+  entry: CatalogEntry; progress: SavedProgress | null; spoilers: boolean; presentation?: "compact" | "full";
   showLocation?: ((sceneId: string, itemId: string) => void) | undefined;
 }) {
   const item = progress?.items.find(item => item.id === entry.id);
-  return <>
+  const compact = presentation === "compact";
+  const locations = roomAtlas.locations.filter(location => location.itemId === entry.id);
+  const firstLocation = locations[0];
+  return <div className={`detail-content detail-content-${presentation}`}>
     <p className="eyebrow">{catalog.categories.find(category => category.id === entry.categoryId)?.label}</p>
     <p className={`item-state state-${item?.acquired ?? "unknown"}`}>{statusLabels[item?.acquired ?? "unknown"]}</p>
     {entry.section && <p>{entry.section}</p>}
-    {spoilers ? (entry.guidance || entry.description ? <p>{entry.guidance ?? entry.description}</p> : <p className="muted">Detailed acquisition requirements have not been verified for this record.</p>) : <p className="muted">Enable uncollected-name visibility to read acquisition guidance and related upgrade names.</p>}
-    {entry.missable && <p>This entry may be missable. The save does not establish whether its opportunity has permanently passed.</p>}
-    {entry.exclusiveGroup && <p>This is one of several alternatives. An unavailable alternative does not count as a required missing goal.</p>}
-    {spoilers && entry.upgrades.length > 0 && <p>Upgrade progression: {entry.upgrades.map(id => catalog.entries.find(entry => entry.id === id)?.label ?? "Unknown upgrade").join(", ")}</p>}
-    {spoilers && entry.variantOf && <p>Variant of {catalog.entries.find(candidate => candidate.id === entry.variantOf)?.label}. Counted once under its shared goal.</p>}
+    {spoilers ? (entry.guidance || entry.description ? <p className="detail-guidance">{entry.guidance ?? entry.description}</p> : <p className="muted">Detailed acquisition requirements have not been verified for this record.</p>) : <p className="muted">Enable uncollected-name visibility to read acquisition guidance and related upgrade names.</p>}
+    {!compact && entry.missable && <p>This entry may be missable. The save does not establish whether its opportunity has permanently passed.</p>}
+    {!compact && entry.exclusiveGroup && <p>This is one of several alternatives. An unavailable alternative does not count as a required missing goal.</p>}
+    {!compact && spoilers && entry.upgrades.length > 0 && <p>Upgrade progression: {entry.upgrades.map(id => catalog.entries.find(entry => entry.id === id)?.label ?? "Unknown upgrade").join(", ")}</p>}
+    {!compact && spoilers && entry.variantOf && <p>Variant of {catalog.entries.find(candidate => candidate.id === entry.variantOf)?.label}. Counted once under its shared goal.</p>}
     {entry.rules.some(rule => rule.kind === "quest") && <p>Wish: {item?.acquired === "yes" ? "Completed" : item?.active === "yes" ? "Active" : item?.active === "no" && item?.acquired === "no" ? "Not started" : "Unknown"}</p>}
     {entry.rules.some(rule => rule.kind === "journal") && <p>Journal: {item?.acquired === "yes" ? "Research complete" : item?.discovered === "yes" ? "Encountered · research incomplete" : "Discovery unknown"}</p>}
-    <dl><dt>Availability</dt><dd>{entry.anyAct ? "Across acts" : entry.acts.map(act => `Act ${act}`).join(", ")}</dd>
+    {!compact && <dl><dt>Availability</dt><dd>{entry.anyAct ? "Across acts" : entry.acts.map(act => `Act ${act}`).join(", ")}</dd>
       <dt>Game mode</dt><dd>{entry.mode === "all" ? "Classic and Steel Soul" : entry.mode === "steel" ? "Steel Soul" : "Classic"}</dd>
       {item?.quantity !== null && item?.quantity !== undefined && <><dt>Saved quantity / count</dt><dd>{item.quantity.toLocaleString()}</dd></>}
       {entry.killTarget !== null && <><dt>Journal target</dt><dd>{entry.killTarget} kills</dd></>}
-    </dl>
-    {spoilers && entry.prerequisites.length > 0 && <><h3>Requirements</h3><ul>{entry.prerequisites.map((text, i) => <li key={i}>{text}</li>)}</ul></>}
-    {spoilers && entry.completedBy && <p>Related progression: {entry.completedBy}</p>}
-    {spoilers && entry.completes.length > 0 && <p>Also affects: {entry.completes.join(", ")}</p>}
-    {item?.acquired !== "yes" && <p className="muted">Unknown means the saved data does not establish completion. Current inventory quantities can decrease after spending or turning in items.</p>}
-    <h3>Known locations</h3>
-    {roomAtlas.locations.some(location => location.itemId === entry.id) ? <ul>{roomAtlas.locations.filter(location => location.itemId === entry.id).map(location => <li key={location.id}>{location.sceneId}{showLocation && <button onClick={() => { showLocation(location.sceneId, entry.id); }}>Show on room atlas</button>}</li>)}</ul> : <p className="muted">No verified map coordinate is available for this entry.</p>}
-    <details><summary>Save evidence</summary><p>Uses persisted save records; updates after the game writes its save.</p><ul>{entry.rules.map((rule, i) => <li key={i}><code>{rule.kind}: {rule.args.join(" / ")}</code></li>)}</ul></details>
-  </>;
+    </dl>}
+    {!compact && spoilers && entry.prerequisites.length > 0 && <><h3>Requirements</h3><ul>{entry.prerequisites.map((text, i) => <li key={i}>{text}</li>)}</ul></>}
+    {!compact && spoilers && entry.completedBy && <p>Related progression: {entry.completedBy}</p>}
+    {!compact && spoilers && entry.completes.length > 0 && <p>Also affects: {entry.completes.join(", ")}</p>}
+    {!compact && item?.acquired !== "yes" && <p className="muted">Unknown means the saved data does not establish completion. Current inventory quantities can decrease after spending or turning in items.</p>}
+    {compact ? (firstLocation && showLocation && <button onClick={() => showLocation(firstLocation.sceneId, entry.id)}>View on map</button>) : <>
+      <h3>Known locations</h3>
+      {locations.length ? <ul>{locations.map(location => <li key={location.id}>{location.sceneId}{showLocation && <button onClick={() => showLocation(location.sceneId, entry.id)}>Show on room atlas</button>}</li>)}</ul> : <p className="muted">No verified map coordinate is available for this entry.</p>}
+      <details><summary>Save evidence</summary><p>Uses persisted save records; updates after the game writes its save.</p><ul>{entry.rules.map((rule, i) => <li key={i}><code>{rule.kind}: {rule.args.join(" / ")}</code></li>)}</ul></details>
+    </>}
+  </div>;
 }
 
+/** Progress-only inspector; consumers own selection lifetime/filter and generation guards. */
+export function ItemDetailsPanel({ entry, progress, close, showLocation }: {
+  entry: CatalogEntry; progress: SavedProgress | null; close: () => void;
+  showLocation?: ((sceneId: string, itemId: string) => void) | undefined;
+}) {
+  const { value: preferences } = useUiPreferences();
+  const [expanded, setExpanded] = useState(false);
+  const hidden = !preferences.spoilers && progress?.items.find(item => item.id === entry.id)?.acquired !== "yes";
+  return <DetailsPanel title={hidden ? "Undiscovered" : entry.label} closeLabel="Close item inspector" close={close}>
+    {hidden ? <p>The current save and spoiler settings hide this record.</p> : <>
+      <ItemDetailsContent entry={entry} progress={progress} spoilers={preferences.spoilers} presentation="compact" showLocation={showLocation} />
+      <div className="detail-actions"><button onClick={() => setExpanded(true)}>Open full item details</button></div>
+    </>}
+    {expanded && <ItemDetails entry={entry} progress={progress} close={() => setExpanded(false)} showLocation={showLocation} />}
+  </DetailsPanel>;
+}
