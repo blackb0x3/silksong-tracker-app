@@ -42,7 +42,7 @@
 .progress-item-symbol { font-size: 1.55rem; color: var(--accent); line-height: 1.4; }
 .progress-item-name { font-size: .82rem; line-height: 1.25; margin-bottom: .3rem; overflow-wrap: anywhere; }
 .progress-item-state { font-size: .7rem; color: var(--text-muted); margin-top: auto; }
-.progress-item.state-yes .progress-item-state, .progress-encounters .state-yes { color: var(--success); }
+.progress-item.state-yes .progress-item-symbol, .progress-item.state-yes .progress-item-state, .progress-encounters .state-yes { color: var(--success); }
 .progress-item.state-no .progress-item-state { color: var(--danger); }
 .progress-item-meta { color: var(--text-muted); font-size: .65rem; margin-top: .2rem; }
 .progress-category-note { font-size: .65rem; color: var(--text-muted); margin: .6rem 0 0; }

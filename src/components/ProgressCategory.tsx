@@ -18,9 +18,9 @@ export function ProgressCategory({ category, all, entries, applicable, states, s
       const item = states.get(entry.id); const state = item?.acquired ?? "unknown";
       const hidden = concealed(entry, item, spoilers);
       return <button key={entry.id} className={`progress-item state-${state}`} onClick={() => select(entry)} disabled={hidden} aria-pressed={selectedId === entry.id} aria-label={hidden ? `Hidden ${category.label} item` : `${entry.label}: ${statusLabels[state]}`}>
-        <span className="progress-item-symbol" aria-hidden="true">{hidden ? "?" : category.symbol}</span>
+        <span className="progress-item-symbol" aria-hidden="true">{hidden ? "?" : state === "yes" ? "✓" : category.symbol}</span>
         <span className="progress-item-name">{hidden ? "Undiscovered" : entry.label}</span>
-        <span className="progress-item-state">{state === "yes" ? "✓ " : state === "no" ? "◇ " : "? "}{unavailableAlternative(entry, applicable, states) ? "Alternative unavailable" : item?.active === "yes" && state !== "yes" ? "Active" : item?.discovered === "yes" && state !== "yes" ? "Encountered" : statusLabels[state]}{item?.quantity != null ? ` · ${item.quantity}` : ""}</span>
+        <span className="progress-item-state">{unavailableAlternative(entry, applicable, states) ? "Alternative unavailable" : item?.active === "yes" && state !== "yes" ? "Active" : item?.discovered === "yes" && state !== "yes" ? "Encountered" : statusLabels[state]}{item?.quantity != null ? ` · ${item.quantity}` : ""}</span>
         <span className="progress-item-meta">{entry.variantOf ? "Variant · " : ""}{entry.missable ? "May be missable · " : ""}{entry.anyAct ? "All acts" : entry.acts.map(act => `Act ${act}`).join(" / ")}</span>
       </button>;
     })}</div>
