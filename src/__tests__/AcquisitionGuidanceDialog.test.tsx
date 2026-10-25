@@ -9,9 +9,10 @@ import { sceneDisplayName } from "../lib/sceneMap";
 import type { AcquisitionGuide, GuidanceBlock } from "../lib/acquisitionGuidance";
 import { savedProgressSchema } from "../lib/ipc";
 
-const state = vi.hoisted(() => ({ guide: undefined as AcquisitionGuide | undefined }));
+const state = vi.hoisted(() => ({ guide: undefined as AcquisitionGuide | undefined, locationGuide: undefined as AcquisitionGuide | undefined }));
 vi.mock("../lib/acquisitionGuidance", () => ({
   guidanceForItem: () => state.guide,
+  guidanceForLocation: () => state.locationGuide,
   guidanceSources: new Map([["fixture", { label: "Reviewed factual source", revision: "abc123", license: "MIT" }]]),
 }));
 const entry = catalog.entries.find(entry => entry.id === "item.craftmetals.craftmetal-1")!;
@@ -20,7 +21,7 @@ const block = (kind: GuidanceBlock["kind"], text: string, extra: Partial<Guidanc
 function progress(acquired: "yes" | "no" | "unknown") {
   return savedProgressSchema.parse({ gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: null }, visitedScenesKnown: false, visitedSceneIds: [], rooms: [], items: [{ id: prerequisiteId, acquired, quantity: null }] });
 }
-beforeEach(() => { state.guide = { itemId: entry.id, coverage: "hint", reviewed: true, blocks: [
+beforeEach(() => { state.locationGuide = undefined; state.guide = { itemId: entry.id, coverage: "hint", reviewed: true, blocks: [
   block("summary", "Buy the material from the seller."), block("location", "Bone Bottom"),
   block("cost", "Pebb's stock", { amount: 60, currency: "Rosaries" }),
   block("alternative", "Buy the unpurchased material from Grindle", { acts: ["3"], amount: 120, currency: "Rosaries" }),
@@ -29,6 +30,25 @@ beforeEach(() => { state.guide = { itemId: entry.id, coverage: "hint", reviewed:
 afterEach(cleanup);
 
 describe("full acquisition guidance", () => {
+  it("shows occurrence instructions and resource information independently of completion support", () => {
+    const marker = roomAtlas.locations.find(marker => !marker.itemId)!;
+    state.locationGuide = { itemId: entry.id, coverage: "hint", reviewed: true, blocks: [
+      block("summary", "Open the marked container beside the station."),
+      block("use", "Spend the contents at a vendor."),
+      block("reward", "Contains a bundle of currency."),
+      block("repeatability", "The source records a single container; respawning is unverified."),
+    ] };
+    const view = render(<LocationDetailsContent marker={marker} progress={null} />);
+    expect(screen.getByText("Open the marked container beside the station.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Rewards" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Repeatability" })).toBeInTheDocument();
+    expect(screen.getByText(/Completion tracking is not available/)).toBeInTheDocument();
+    expect(screen.queryByText(/No additional description/)).not.toBeInTheDocument();
+    view.rerender(<LocationDetailsContent marker={marker} progress={progress("yes")} presentation="compact" />);
+    expect(screen.getByText("Open the marked container beside the station.")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Rewards" })).not.toBeInTheDocument();
+    expect(screen.getByText(/Completion tracking is not available/)).toBeInTheDocument();
+  });
   it("separates partial instructions, costs and alternatives from collapsed provenance and save explanations", () => {
     render(<ItemDetailsContent entry={{ ...entry, description: "Tracks a persisted material record." }} progress={null} spoilers />);
     expect(screen.getByRole("heading", { name: "How to obtain" })).toBeInTheDocument();

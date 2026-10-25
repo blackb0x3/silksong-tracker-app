@@ -87,7 +87,7 @@ describe("map location details", () => {
         const entry = catalog.entries.find(entry => entry.id === marker.itemId)!;
         expect(within(dialog).getByText(entry.guidance ?? entry.description!, { selector: "p" })).toBeInTheDocument();
       } else {
-        expect(within(dialog).getByText("Completion tracking is not available for this location.")).toBeInTheDocument();
+        expect(within(dialog).getByText(/Completion tracking is not available for this location\./)).toBeInTheDocument();
       }
       fireEvent.click(within(dialog).getByRole("button", { name: "Close location details" }));
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

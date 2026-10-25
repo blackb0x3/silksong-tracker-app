@@ -1,7 +1,7 @@
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { roomAtlas } from "../lib/roomAtlas";
 import { sceneDisplayName } from "../lib/sceneMap";
-import { guidanceForItem } from "../lib/acquisitionGuidance";
+import { guidanceForItem, guidanceForLocation } from "../lib/acquisitionGuidance";
 import { AcquisitionGuidance } from "./AcquisitionGuidance";
 import { useState } from "react";
 import { DetailsPanel } from "./DetailsPanel";
@@ -19,21 +19,22 @@ export function ItemDetails({ entry, progress, close, showLocation }: { entry: C
 }
 
 /** Reused by map locations without applying the Progress tab's visibility gate. */
-export function ItemDetailsContent({ entry, progress, spoilers, showLocation, presentation = "full" }: {
+export function ItemDetailsContent({ entry, progress, spoilers, showLocation, presentation = "full", acquisitionMarkerId }: {
   entry: CatalogEntry; progress: SavedProgress | null; spoilers: boolean; presentation?: "compact" | "full";
   showLocation?: ((sceneId: string, itemId: string) => void) | undefined;
+  acquisitionMarkerId?: string | undefined;
 }) {
   const item = progress?.items.find(item => item.id === entry.id);
   const compact = presentation === "compact";
   const locations = roomAtlas.locations.filter(location => location.itemId === entry.id);
   const firstLocation = locations[0];
-  const guide = guidanceForItem(entry.id);
+  const guide = (acquisitionMarkerId ? guidanceForLocation(acquisitionMarkerId, entry.id) : undefined) ?? guidanceForItem(entry.id);
   const brief = guide?.blocks.find(block => block.kind === "summary" || block.kind === "location")?.text;
   return <div className={`detail-content detail-content-${presentation}`}>
     <p className="eyebrow">{catalog.categories.find(category => category.id === entry.categoryId)?.label}</p>
     <p className={`item-state state-${item?.acquired ?? "unknown"}`}>{statusLabels[item?.acquired ?? "unknown"]}</p>
     {entry.section && <p>{entry.section}</p>}
-    {spoilers ? (compact ? (brief ? <p className="detail-guidance">{brief}</p> : <p className="muted">Detailed acquisition requirements have not been verified for this record.</p>) : <AcquisitionGuidance itemId={entry.id} progress={progress} />) : <p className="muted">Enable uncollected-name visibility to read acquisition guidance and related upgrade names.</p>}
+    {spoilers ? (compact ? (brief ? <p className="detail-guidance">{brief}</p> : <p className="muted">Detailed acquisition requirements have not been verified for this record.</p>) : <AcquisitionGuidance itemId={entry.id} markerId={acquisitionMarkerId} progress={progress} />) : <p className="muted">Enable uncollected-name visibility to read acquisition guidance and related upgrade names.</p>}
     {!compact && entry.missable && <p>This entry may be missable. The save does not establish whether its opportunity has permanently passed.</p>}
     {!compact && entry.exclusiveGroup && <p>This is one of several alternatives. An unavailable alternative does not count as a required missing goal.</p>}
     {!compact && spoilers && entry.upgrades.length > 0 && <p>Upgrade progression: {entry.upgrades.map(id => catalog.entries.find(entry => entry.id === id)?.label ?? "Unknown upgrade").join(", ")}</p>}

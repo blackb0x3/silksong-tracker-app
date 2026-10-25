@@ -7,6 +7,7 @@ import { concealed, gameMode, matchesFilters, unavailableAlternative } from "../
 import { ItemDetails, ItemDetailsPanel } from "./ItemDetails";
 import { ProgressCategory } from "./ProgressCategory";
 import { RecentItems } from "./RecentItems";
+import { ItemReference } from "./ItemReference";
 import { ProgressSidebar } from "./ProgressSidebar";
 import { HeaderActions } from "./PageHeader";
 import { useAppNavigation } from "../lib/appNavigation";
@@ -47,6 +48,7 @@ export function CompletionTracker({ showLocation }: { showLocation?: (sceneId: s
     <label>Status<select value={status} onChange={event => { const value = event.target.value; if (value === "all" || value === "yes" || value === "no" || value === "unknown") update({ status: value }); }}><option value="all">All states</option><option value="no">Missing</option><option value="yes">Completed</option><option value="unknown">Unknown</option></select></label>
     <label className="progress-search">Search<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Find an item, boss or place" /></label>
     <label className="progress-spoilers"><input type="checkbox" checked={spoilers} onChange={event => update({ spoilers: event.target.checked })} />Reveal uncollected names</label>
+    <ItemReference spoilers={spoilers} progress={progress ?? null} />
   </div>;
   const inspector = selected && wide ? <ItemDetailsPanel key={`${generation}:${selected.id}`} entry={selected} progress={progress} close={() => setSelection(null)} showLocation={goToLocation} /> : null;
   return <div className="progress-overview" id="collection-top">

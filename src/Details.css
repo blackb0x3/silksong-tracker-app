@@ -31,3 +31,7 @@
 .guidance-sources { margin-block: 1rem; font-size: .85rem; }
 .detail-content-full > details { margin-block: 1rem; }
 .detail-content-full > ul button { margin-left: .5rem; }
+.item-reference-layout { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr); gap: 1rem; margin-top: 1rem; }
+.item-reference-layout nav { display: flex; flex-direction: column; gap: .35rem; max-height: 55vh; overflow-y: auto; }
+.item-reference-layout nav button { text-align: left; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .item-reference-layout { grid-template-columns: 1fr; } .item-reference-layout nav { max-height: 10rem; } }

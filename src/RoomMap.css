@@ -19,7 +19,9 @@
 .room-canvas { display: block; width: 100%; height: max(26rem, calc(100dvh - 22rem)); background: var(--canvas, #0b1a20); touch-action: none; cursor: grab; }
 .atlas-floating-palette { position: absolute; z-index: var(--layer-panel, 10); top: 1rem; left: 1rem; width: min(19rem, calc(100% - 2rem)); background: var(--surface, #172b31); border: 1px solid var(--border); border-radius: var(--radius-panel, .3rem); box-shadow: 0 .5rem 1.5rem #0007; }
 .atlas-floating-palette > summary { display: flex; justify-content: space-between; cursor: pointer; padding: .65rem .8rem; color: var(--accent); font-family: var(--font-label); text-transform: uppercase; }
-.atlas-palette-content { max-height: min(32rem, calc(100dvh - 28rem)); min-height: 8rem; overflow-y: auto; padding: .6rem .8rem; border-top: 1px solid var(--border-subtle); }
+.atlas-floating-palette[open] { display: flex; flex-direction: column; max-height: calc(100% - 2rem); overflow: auto; }
+.atlas-floating-palette > summary { flex: 0 0 auto; }
+.atlas-palette-content { max-height: min(32rem, calc(100dvh - 28rem)); min-height: 0; overflow-y: auto; padding: .6rem .8rem; border-top: 1px solid var(--border-subtle); }
 .atlas-floating-palette .map-type-filters { border: 0; padding: 0; border-radius: 0; max-height: none; overflow: visible; display: block; }
 .atlas-floating-palette .map-type-filters h3 { font: .95rem var(--font-label); color: var(--text); }
 .atlas-floating-palette .map-type-filters legend { color: var(--accent); }

@@ -5,6 +5,8 @@ import type { AtlasMarker } from "../lib/roomAtlas";
 import { sceneDisplayName, sceneRegionName } from "../lib/sceneMap";
 import { DetailsDialog } from "./DetailsDialog";
 import { ItemDetailsContent } from "./ItemDetails";
+import { AcquisitionGuidance } from "./AcquisitionGuidance";
+import { guidanceForLocation } from "../lib/acquisitionGuidance";
 
 /** Every map location has details; completion evidence is optional enrichment. */
 export function LocationDetails({ marker, progress, close, showScene }: {
@@ -24,6 +26,8 @@ export function LocationDetailsContent({ marker, progress, showScene, presentati
   const entry = catalog.entries.find(entry => entry.id === marker.itemId);
   const group = sceneRegionName(marker.sceneId);
   const compact = presentation === "compact";
+  const guide = guidanceForLocation(marker.id);
+  const brief = guide?.blocks.find(block => block.kind === "summary" || block.kind === "location" || block.kind === "step")?.text;
   return <div className={`detail-content detail-content-${presentation}`}>
     <dl>
       <dt>Location type</dt><dd>{type?.label ?? "Other location"}</dd>
@@ -36,10 +40,10 @@ export function LocationDetailsContent({ marker, progress, showScene, presentati
     <p>{marker.precision === "scene" ? "Scene-level location: this marks the room, not an exact object position." : "Source-recorded location."} Locations may vary by act or quest state.</p>
     {entry ? <>
       {!compact && <h3>{entry.label === marker.label ? "Saved progress and guidance" : entry.label}</h3>}
-      <ItemDetailsContent entry={entry} progress={progress} spoilers presentation={presentation} />
+      <ItemDetailsContent entry={entry} progress={progress} spoilers presentation={presentation} acquisitionMarkerId={marker.id} />
     </> : <>
-      <p>Completion tracking is not available for this location.</p>
-      {!compact && <p className="muted">No additional description or guidance is available in the bundled location data.</p>}
+      {compact ? brief && <p className="detail-guidance">{brief}</p> : guide ? <AcquisitionGuidance markerId={marker.id} progress={progress} /> : <p className="muted">No additional description or guidance is available in the bundled location data.</p>}
+      <p className="muted">Completion tracking is not available for this location. This does not indicate whether you have collected or used it.</p>
     </>}
   </div>;
 }

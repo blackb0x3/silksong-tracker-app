@@ -1,14 +1,17 @@
-import { guidanceForItem, guidanceSources, type GuidanceBlock } from "../lib/acquisitionGuidance";
+import { guidanceForItem, guidanceForLocation, guidanceForFamily, guidanceSources, type GuidanceBlock } from "../lib/acquisitionGuidance";
 import { catalog } from "../lib/catalog";
 import type { SavedProgress } from "../lib/ipc";
 
 const labels = { yes: "Acquired in saved progress", no: "Missing in saved progress", unknown: "Saved state unknown" };
 const sections: { kind: GuidanceBlock["kind"]; heading: string }[] = [
+  { kind: "use", heading: "What it does" },
   { kind: "location", heading: "Where to look" },
   { kind: "requirement", heading: "Requirements" },
   { kind: "step", heading: "Steps" },
   { kind: "cost", heading: "Costs" },
+  { kind: "reward", heading: "Rewards" },
   { kind: "alternative", heading: "Alternatives" },
+  { kind: "repeatability", heading: "Repeatability" },
   { kind: "caveat", heading: "Things to know" },
 ];
 
@@ -26,8 +29,8 @@ function GuidanceFact({ block, progress }: { block: GuidanceBlock; progress: Sav
 }
 
 /** Only render after the caller applies its Progress spoiler or Atlas discovery gate. */
-export function AcquisitionGuidance({ itemId, progress }: { itemId: string; progress: SavedProgress | null }) {
-  const guide = guidanceForItem(itemId);
+export function AcquisitionGuidance({ itemId, markerId, familyId, progress }: { itemId?: string | undefined; markerId?: string | undefined; familyId?: string | undefined; progress: SavedProgress | null }) {
+  const guide = (markerId ? guidanceForLocation(markerId, itemId) : undefined) ?? (familyId ? guidanceForFamily(familyId) : undefined) ?? (itemId ? guidanceForItem(itemId) : undefined);
   const blocks = guide?.blocks ?? [];
   const sources = [...new Map(blocks.map(block => [`${block.sourceId}:${block.sourcePath}`, block])).values()];
   return <section className="acquisition-guidance" aria-label="How to obtain">
