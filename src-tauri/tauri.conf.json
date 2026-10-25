@@ -14,6 +14,7 @@
       {
         "label": "main",
         "title": "Silksong Tracker",
+        "maximized": true,
         "dragDropEnabled": false,
         "width": 1100,
         "height": 760,
