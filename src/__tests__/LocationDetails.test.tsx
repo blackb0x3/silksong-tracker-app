@@ -6,7 +6,8 @@ import { RoomMap } from "../components/RoomMap";
 import { LocationDetails } from "../components/LocationDetails";
 import empty from "./fixtures/tracking-empty.json";
 import { catalog } from "../lib/catalog";
-import { roomAtlas } from "../lib/roomAtlas";
+import { roomAtlas, type AtlasMarker } from "../lib/roomAtlas";
+import { worldPoint } from "../lib/worldAtlas";
 import { uiPreferencesSchema, trackingSnapshotSchema, savedProgressSchema, type TrackingSnapshot } from "../lib/ipc";
 
 const defaults = uiPreferencesSchema.parse({ version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: false, mapViewport: null, mapVisitedOnly: false, mapCategories: [] });
@@ -31,6 +32,22 @@ const unlinked = roomAtlas.locations.find(marker => marker.sceneId === "Tut_02" 
 const linked = roomAtlas.locations.find(marker => marker.sceneId === "Tut_02" && marker.itemId === "item.mossberries.mossberry-1")!;
 const target = { sceneId: "Tut_02", itemId: linked.itemId! };
 
+// A whole region has several locations sharing a label. Select this fixture's
+// recorded point rather than relying on the removed scene-search narrowing.
+function locationIcon(canvas: HTMLElement, marker: AtlasMarker, mode: string) {
+  const matches = within(canvas).getAllByRole("button", { name: `${marker.label}: unknown` });
+  if (mode === "scene") return matches[0]!;
+  const room = roomAtlas.rooms.find(room => room.id === marker.sceneId)!;
+  const point = worldPoint(marker, room)!;
+  const match = matches.find(button => {
+    const circle = button.querySelector("circle");
+    return Number(circle?.getAttribute("cx")) === point.x && Number(circle?.getAttribute("cy")) === point.y;
+  });
+  if (!match) throw new Error("Expected fixture location icon");
+  return match;
+}
+
+
 describe("map location details", () => {
   it("navigates linked previews to their canonical Progress target while unlinked previews retain details", () => {
     const showProgress = vi.fn();
@@ -50,11 +67,11 @@ describe("map location details", () => {
 
   it.each(["scene", "world"])("opens both linked and unlinked %s icons directly, restoring SVG focus", mode => {
     render(<RoomMap target={target} />);
-    fireEvent.change(screen.getByRole("searchbox", { name: "Find item" }), { target: { value: "Tut_02" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Map group" }), { target: { value: "Moss Grotto" } });
     if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
     const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
     for (const marker of [unlinked, linked]) {
-      const icon = within(canvas).getByRole("button", { name: `${marker.label}: unknown` });
+      const icon = locationIcon(canvas, marker, mode);
       icon.focus();
       fireEvent.click(icon);
       const preview = screen.getByRole("region", { name: marker.label });
@@ -81,10 +98,10 @@ describe("map location details", () => {
   }, 20000);
   it.each(["scene", "world"])("opens %s keyboard icons and accessible list entries without navigating away", mode => {
     render(<RoomMap target={target} />);
-    fireEvent.change(screen.getByRole("searchbox", { name: "Find item" }), { target: { value: "Tut_02" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Map group" }), { target: { value: "Moss Grotto" } });
     if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
     const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
-    const icon = within(canvas).getByRole("button", { name: `${unlinked.label}: unknown` });
+    const icon = locationIcon(canvas, unlinked, mode);
     icon.focus();
     fireEvent.keyDown(icon, { key: " " });
     const preview = screen.getByRole("region", { name: unlinked.label });
@@ -95,7 +112,7 @@ describe("map location details", () => {
     const list = summary.closest("details")!;
     list.open = true;
     fireEvent(list, new Event("toggle"));
-    const button = within(list).getByRole("button", { name: mode === "world" ? new RegExp(`^${unlinked.label} —`) : unlinked.label });
+    const button = within(list).getByRole("button", { name: mode === "world" ? `${unlinked.label} — Moss Grotto · Tut_02` : unlinked.label });
     button.focus();
     fireEvent.click(button);
     expect(screen.getByRole("region", { name: unlinked.label })).toBeInTheDocument();
