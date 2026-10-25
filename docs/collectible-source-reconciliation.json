@@ -1,0 +1,653 @@
+{
+  "version": 1,
+  "pinnedRevision": "ebcc2e9bda3c84ba3529d982d429a724b94597eb",
+  "inventoryRevision": "9deeb3a9d5c14fd1ca24b208adbf589f7408ff44",
+  "gameBuild": "1.0.30000 (source extraction)",
+  "notes": [
+    "Knowledge aliases do not alter completion rules or locations.",
+    "All 47 source inventory families have reviewed disposition; separate tools/crests/abilities remain in the canonical catalog.",
+    "Independent Wiki identity checks are factual references, not copied walkthrough text."
+  ],
+  "counts": {
+    "before": 36,
+    "after": 47,
+    "newFamilies": 11
+  },
+  "equipmentInventories": [
+    {
+      "key": "TOOLS",
+      "before": 57,
+      "after": 57,
+      "identityIdsUnchanged": true
+    },
+    {
+      "key": "CRESTS",
+      "before": 7,
+      "after": 7,
+      "identityIdsUnchanged": true
+    },
+    {
+      "key": "SKILLS",
+      "before": 6,
+      "after": 6,
+      "identityIdsUnchanged": true
+    },
+    {
+      "key": "ARTS",
+      "before": 11,
+      "after": 11,
+      "identityIdsUnchanged": true
+    }
+  ],
+  "sourceDeltaDispositions": [
+    "Acquisition HOW, shop, collectible tables and EXTRAS are unchanged between reviewed revisions.",
+    "TASKS changes concern Bellbeast appearance conditions; GOAL_ACT changes concern quest objective availability. Existing map geometry and reveal rules are preserved.",
+    "Five newer XY entries position boss/context encounters, not additional collectible occurrences. No guessed coordinates are introduced."
+  ],
+  "unchangedOccurrenceInputs": [
+    {
+      "key": "EXTRAS",
+      "identical": true
+    },
+    {
+      "key": "BOSSES",
+      "identical": true
+    },
+    {
+      "key": "BELLS",
+      "identical": true
+    },
+    {
+      "key": "TASKS",
+      "identical": false
+    }
+  ],
+  "families": [
+    {
+      "familyId": "inventory.mask-shard",
+      "label": "Mask Shard",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.mask-shards.mask-shard-1",
+        "item.mask-shards.mask-shard-2",
+        "item.mask-shards.mask-shard-3",
+        "item.mask-shards.mask-shard-4",
+        "item.mask-shards.mask-shard-5",
+        "item.mask-shards.mask-shard-6",
+        "item.mask-shards.mask-shard-7",
+        "item.mask-shards.mask-shard-8",
+        "item.mask-shards.mask-shard-9",
+        "item.mask-shards.mask-shard-10",
+        "item.mask-shards.mask-shard-11",
+        "item.mask-shards.mask-shard-12",
+        "item.mask-shards.mask-shard-13",
+        "item.mask-shards.mask-shard-14",
+        "item.mask-shards.mask-shard-15",
+        "item.mask-shards.mask-shard-16",
+        "item.mask-shards.mask-shard-17",
+        "item.mask-shards.mask-shard-18",
+        "item.mask-shards.mask-shard-19",
+        "item.mask-shards.mask-shard-20"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.mask-shard"
+    },
+    {
+      "familyId": "inventory.spool-fragment",
+      "label": "Spool Fragment",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.spool-fragments.spool-fragment-1",
+        "item.spool-fragments.spool-fragment-2",
+        "item.spool-fragments.spool-fragment-3",
+        "item.spool-fragments.spool-fragment-4",
+        "item.spool-fragments.spool-fragment-5",
+        "item.spool-fragments.spool-fragment-6",
+        "item.spool-fragments.spool-fragment-7",
+        "item.spool-fragments.spool-fragment-8",
+        "item.spool-fragments.spool-fragment-9",
+        "item.spool-fragments.spool-fragment-10",
+        "item.spool-fragments.spool-fragment-11",
+        "item.spool-fragments.spool-fragment-12",
+        "item.spool-fragments.spool-fragment-13",
+        "item.spool-fragments.spool-fragment-14",
+        "item.spool-fragments.spool-fragment-15",
+        "item.spool-fragments.spool-fragment-16",
+        "item.spool-fragments.spool-fragment-17",
+        "item.spool-fragments.spool-fragment-18"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.spool-fragment"
+    },
+    {
+      "familyId": "inventory.memory-locket",
+      "label": "Memory Locket",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.memory-lockets.memory-locket-far-fields",
+        "item.memory-lockets.memory-locket-hunter-s-march",
+        "item.memory-lockets.memory-locket-greymoor",
+        "item.memory-lockets.memory-locket-greymoor-2",
+        "item.memory-lockets.memory-locket-bellhart",
+        "item.memory-lockets.memory-locket-bellhart-2",
+        "item.memory-lockets.memory-locket-bone-bottom",
+        "item.memory-lockets.memory-locket-the-marrow",
+        "item.memory-lockets.memory-locket-choral-chambers",
+        "item.memory-lockets.memory-locket-wormways",
+        "item.memory-lockets.memory-locket-blasted-steps",
+        "item.memory-lockets.memory-locket-underworks",
+        "item.memory-lockets.memory-locket-whispering-vaults",
+        "item.memory-lockets.memory-locket-bilewater",
+        "item.memory-lockets.memory-locket-deep-docks",
+        "item.memory-lockets.memory-locket-bilewater-2",
+        "item.memory-lockets.memory-locket-the-slab",
+        "item.memory-lockets.memory-locket-memorium",
+        "item.memory-lockets.memory-locket-far-fields-2",
+        "item.memory-lockets.memory-locket-sands-of-karak"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.memory-locket"
+    },
+    {
+      "familyId": "inventory.tool-pouch",
+      "label": "Tool Pouch",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.upgrades.tool-pouch-upgrade-1",
+        "item.upgrades.tool-pouch-upgrade-2",
+        "item.upgrades.tool-pouch-upgrade-3",
+        "item.upgrades.tool-pouch-upgrade-4",
+        "item.upgrades.base-tool-pouch"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.tool-pouch"
+    },
+    {
+      "familyId": "inventory.crafting-kit",
+      "label": "Crafting Kit",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.upgrades.crafting-kit-upgrade-1",
+        "item.upgrades.crafting-kit-upgrade-2",
+        "item.upgrades.crafting-kit-upgrade-3",
+        "item.upgrades.crafting-kit-upgrade-4",
+        "item.upgrades.base-crafting-kit"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.crafting-kit"
+    },
+    {
+      "familyId": "inventory.pale-oil",
+      "label": "Pale Oil",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.pale-oil.pale-oil-1",
+        "item.pale-oil.pale-oil-2",
+        "item.pale-oil.pale-oil-3"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.pale-oil"
+    },
+    {
+      "familyId": "inventory.craftmetal",
+      "label": "Craftmetal",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.craftmetals.craftmetal-1",
+        "item.craftmetals.craftmetal-2",
+        "item.craftmetals.craftmetal-3",
+        "item.craftmetals.craftmetal-4",
+        "item.craftmetals.craftmetal-5",
+        "item.craftmetals.craftmetal-6",
+        "item.craftmetals.craftmetal-7",
+        "item.craftmetals.craftmetal-8"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.craftmetal"
+    },
+    {
+      "familyId": "inventory.everbloom",
+      "label": "Everbloom",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.abilities.everbloom"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.everbloom"
+    },
+    {
+      "familyId": "inventory.farsight",
+      "label": "Farsight",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.bellhome.farsight"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.farsight"
+    },
+    {
+      "familyId": "inventory.hunters-journal",
+      "label": "Hunter's Journal",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.hunters-journal"
+    },
+    {
+      "familyId": "inventory.silkeater",
+      "label": "Silkeater",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.silkeaters.silkeater-deep-docks",
+        "item.silkeaters.silkeater-greymoor",
+        "item.silkeaters.silkeater-blasted-steps",
+        "item.silkeaters.silkeater-exhaust-organ",
+        "item.silkeaters.silkeater-choral-chambers",
+        "item.silkeaters.silkeater-choral-chambers-2",
+        "item.silkeaters.silkeater-whispering-vaults",
+        "item.silkeaters.silkeater-whiteward",
+        "item.silkeaters.silkeater-the-cradle"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.silkeater"
+    },
+    {
+      "familyId": "inventory.rosaries",
+      "label": "Rosaries",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.rosaries"
+    },
+    {
+      "familyId": "inventory.shell-shards",
+      "label": "Shell Shards",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.shell-shards"
+    },
+    {
+      "familyId": "inventory.beast-shard",
+      "label": "Beast Shard",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.beast-shard"
+    },
+    {
+      "familyId": "inventory.shard-bundle",
+      "label": "Shard Bundle",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.shard-bundle"
+    },
+    {
+      "familyId": "inventory.pristine-core",
+      "label": "Pristine Core",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.pristine-core"
+    },
+    {
+      "familyId": "inventory.hornet-statuette",
+      "label": "Hornet Statuette",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.collectibles.hornet-statuette"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.hornet-statuette"
+    },
+    {
+      "familyId": "inventory.growstone",
+      "label": "Growstone",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.growstone"
+    },
+    {
+      "familyId": "inventory.frayed-rosary-string",
+      "label": "Frayed Rosary String",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.frayed-rosary-string"
+    },
+    {
+      "familyId": "inventory.rosary-string",
+      "label": "Rosary String",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.rosary-string"
+    },
+    {
+      "familyId": "inventory.rosary-necklace",
+      "label": "Rosary Necklace",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.rosary-necklace"
+    },
+    {
+      "familyId": "inventory.heavy-rosary-necklace",
+      "label": "Heavy Rosary Necklace",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.heavy-rosary-necklace"
+    },
+    {
+      "familyId": "inventory.pale-rosary-necklace",
+      "label": "Pale Rosary Necklace",
+      "addedSincePin": false,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.pale-rosary-necklace"
+    },
+    {
+      "familyId": "inventory.bone-scroll",
+      "label": "Bone Scroll",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.relics.bone-scroll-greymoor",
+        "item.relics.bone-scroll-far-fields",
+        "item.relics.bone-scroll-underworks",
+        "item.relics.bone-scroll-wisp-thicket"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.bone-scroll"
+    },
+    {
+      "familyId": "inventory.weaver-effigy",
+      "label": "Weaver Effigy",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.relics.weaver-effigy-bone-bottom",
+        "item.relics.weaver-effigy-shellwood",
+        "item.relics.weaver-effigy-the-slab"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.weaver-effigy"
+    },
+    {
+      "familyId": "inventory.choral-commandment",
+      "label": "Choral Commandment",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.relics.choral-commandment-bone-bottom",
+        "item.relics.choral-commandment-whiteward",
+        "item.relics.choral-commandment-whiteward-2",
+        "item.relics.choral-commandment-songclave"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.choral-commandment"
+    },
+    {
+      "familyId": "inventory.rune-harp",
+      "label": "Rune Harp",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.relics.rune-harp-weavernest-atla",
+        "item.relics.rune-harp-far-fields",
+        "item.relics.rune-harp-high-halls"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.rune-harp"
+    },
+    {
+      "familyId": "inventory.psalm-cylinder",
+      "label": "Psalm Cylinder",
+      "addedSincePin": false,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.relics.psalm-cylinder-blasted-steps",
+        "item.relics.psalm-cylinder-whispering-vaults",
+        "item.relics.psalm-cylinder-whispering-vaults-2",
+        "item.relics.psalm-cylinder-high-halls",
+        "item.relics.psalm-cylinder-underworks"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.psalm-cylinder"
+    },
+    {
+      "familyId": "inventory.arcane-egg",
+      "label": "Arcane Egg",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.relics.arcane-egg"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.arcane-egg"
+    },
+    {
+      "familyId": "inventory.grey-memento",
+      "label": "Grey Memento",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.mementos.grey-memento"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.grey-memento"
+    },
+    {
+      "familyId": "inventory.heros-memento",
+      "label": "Hero's Memento",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.mementos.hero-s-memento"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.heros-memento"
+    },
+    {
+      "familyId": "inventory.surface-memento",
+      "label": "Surface Memento",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.mementos.surface-memento"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.surface-memento"
+    },
+    {
+      "familyId": "inventory.hunters-memento",
+      "label": "Hunter's Memento",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.mementos.hunter-s-memento"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.hunters-memento"
+    },
+    {
+      "familyId": "inventory.craw-memento",
+      "label": "Craw Memento",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.mementos.craw-memento"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.craw-memento"
+    },
+    {
+      "familyId": "inventory.sprintmaster-memento",
+      "label": "Sprintmaster Memento",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.mementos.sprintmaster-memento"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.sprintmaster-memento"
+    },
+    {
+      "familyId": "inventory.guardians-memento",
+      "label": "Guardian's Memento",
+      "addedSincePin": false,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.mementos.guardian-s-memento"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.guardians-memento"
+    },
+    {
+      "familyId": "inventory.plasmium-gland",
+      "label": "Plasmium Gland",
+      "addedSincePin": true,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.plasmium-gland"
+    },
+    {
+      "familyId": "inventory.materium",
+      "label": "Materium",
+      "addedSincePin": true,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.bellhome.materium"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.materium"
+    },
+    {
+      "familyId": "inventory.crawbell",
+      "label": "Crawbell",
+      "addedSincePin": true,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.bellhome.crawbell"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.crawbell"
+    },
+    {
+      "familyId": "inventory.simple-key",
+      "label": "Simple Key",
+      "addedSincePin": true,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.keys.simple-key-1",
+        "item.keys.simple-key-2",
+        "item.keys.simple-key-3",
+        "item.keys.simple-key-4"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.simple-key"
+    },
+    {
+      "familyId": "inventory.slab-keys",
+      "label": "Slab Keys",
+      "addedSincePin": true,
+      "disposition": "numbered-or-variant-family",
+      "itemIds": [
+        "item.keys.key-of-indolent",
+        "item.keys.key-of-heretic",
+        "item.keys.key-of-apostate"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.slab-keys"
+    },
+    {
+      "familyId": "inventory.white-key",
+      "label": "White Key",
+      "addedSincePin": true,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.keys.white-key"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.white-key"
+    },
+    {
+      "familyId": "inventory.surgeons-key",
+      "label": "Surgeon's Key",
+      "addedSincePin": true,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.keys.surgeon-s-key"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.surgeons-key"
+    },
+    {
+      "familyId": "inventory.architects-key",
+      "label": "Architect's Key",
+      "addedSincePin": true,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.keys.architect-s-key"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.architects-key"
+    },
+    {
+      "familyId": "inventory.diving-bell-key",
+      "label": "Diving Bell Key",
+      "addedSincePin": true,
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.keys.diving-bell-key"
+      ],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.diving-bell-key"
+    },
+    {
+      "familyId": "inventory.bellhome-key",
+      "label": "Bellhome Key",
+      "addedSincePin": true,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.bellhome-key"
+    },
+    {
+      "familyId": "inventory.craw-summons",
+      "label": "Craw Summons",
+      "addedSincePin": true,
+      "disposition": "knowledge-only-inventory-family",
+      "itemIds": [],
+      "owner": "CC01-CC02",
+      "sourcePath": "js/data.js#ITEMS.craw-summons"
+    }
+  ]
+}

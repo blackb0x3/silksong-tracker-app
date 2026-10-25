@@ -79,14 +79,18 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Pharloom world map placement, location inventory and sprite-cell metadata
+Pharloom world map placement, location inventory, acquisition facts and sprite-cell metadata
 Source: https://github.com/betorzdev/pharloom-calculator
-Revision: ebcc2e9bda3c84ba3529d982d429a724b94597eb
+Revisions: ebcc2e9bda3c84ba3529d982d429a724b94597eb (map and acquisition tables),
+9deeb3a9d5c14fd1ca24b208adbf589f7408ff44 (reviewed inventory family facts)
 Source files: js/map.js, js/rooms.js, js/spots.js, js/people.js, js/collectibles.js,
-js/app-map.js and their factual generated data; tools/extract-map.py
+js/app-map.js, js/how.js, js/shop.js, js/quests.js, js/data.js and their factual
+generated data; tools/extract-map.py
 Bundled factual subsets: src/content/world-atlas.json, src/content/map-reveal-rules.json,
-and src/content/atlas-locations.json. Item names and numeric facts only; no upstream
-artwork, descriptions or application JavaScript are bundled by the location importer.
+src/content/atlas-locations.json and src/content/acquisition-guidance.json.
+Knowledge text is independently phrased from structured acquisition/use facts;
+per-block revisions and paths are retained. No upstream artwork, game flavour
+descriptions or application JavaScript are bundled by these importers.
 The MIT grant covers upstream software, not Team Cherry artwork. No upstream
 game artwork is committed or redistributed in this repository.
 
@@ -111,3 +115,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Inventory factual cross-checks
+Selected acquisition facts were checked against https://hollowknight.wiki/
+(Items (Silksong), Hunter's Journal (Silksong), Advanced Alchemy and Craw Summons),
+reviewed 2026-10-25. These are references for independently written factual
+annotations, not a copied wiki article corpus or a claim that wiki text is MIT.
+Per-block reference pages accompany the offline knowledge pack.

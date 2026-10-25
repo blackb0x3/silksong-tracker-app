@@ -7,8 +7,8 @@
       "total": 19,
       "missing": 0,
       "placeholder": 0,
-      "location-only": 7,
-      "hint": 12,
+      "location-only": 0,
+      "hint": 19,
       "reviewed-route": 0,
       "reviewed": 19
     },
@@ -46,9 +46,9 @@
       "categoryId": "category.caches-secrets",
       "total": 680,
       "missing": 0,
-      "placeholder": 680,
-      "location-only": 0,
-      "hint": 0,
+      "placeholder": 0,
+      "location-only": 303,
+      "hint": 377,
       "reviewed-route": 0,
       "reviewed": 0
     },
@@ -85,10 +85,10 @@
     {
       "categoryId": "category.hunter-s-journal",
       "total": 237,
-      "missing": 237,
+      "missing": 0,
       "placeholder": 0,
       "location-only": 0,
-      "hint": 0,
+      "hint": 237,
       "reviewed-route": 0,
       "reviewed": 0
     },
@@ -105,10 +105,10 @@
     {
       "categoryId": "category.mapping-supplies",
       "total": 41,
-      "missing": 3,
+      "missing": 0,
       "placeholder": 0,
       "location-only": 0,
-      "hint": 38,
+      "hint": 41,
       "reviewed-route": 0,
       "reviewed": 0
     },
@@ -117,8 +117,8 @@
       "total": 20,
       "missing": 0,
       "placeholder": 0,
-      "location-only": 1,
-      "hint": 19,
+      "location-only": 0,
+      "hint": 20,
       "reviewed-route": 0,
       "reviewed": 0
     },
@@ -135,10 +135,10 @@
     {
       "categoryId": "category.mementos",
       "total": 12,
-      "missing": 4,
+      "missing": 0,
       "placeholder": 0,
       "location-only": 0,
-      "hint": 8,
+      "hint": 12,
       "reviewed-route": 0,
       "reviewed": 0
     },
@@ -197,8 +197,8 @@
       "total": 18,
       "missing": 0,
       "placeholder": 0,
-      "location-only": 3,
-      "hint": 15,
+      "location-only": 0,
+      "hint": 18,
       "reviewed-route": 0,
       "reviewed": 0
     },
@@ -215,20 +215,20 @@
     {
       "categoryId": "category.tasks",
       "total": 85,
-      "missing": 11,
+      "missing": 0,
       "placeholder": 0,
-      "location-only": 6,
-      "hint": 68,
+      "location-only": 5,
+      "hint": 80,
       "reviewed-route": 0,
       "reviewed": 0
     },
     {
       "categoryId": "category.tools",
       "total": 64,
-      "missing": 11,
+      "missing": 0,
       "placeholder": 0,
-      "location-only": 7,
-      "hint": 46,
+      "location-only": 1,
+      "hint": 63,
       "reviewed-route": 0,
       "reviewed": 0
     },
@@ -247,8 +247,8 @@
       "total": 15,
       "missing": 3,
       "placeholder": 0,
-      "location-only": 1,
-      "hint": 11,
+      "location-only": 0,
+      "hint": 12,
       "reviewed-route": 0,
       "reviewed": 15
     },
@@ -265,10 +265,10 @@
     {
       "categoryId": "category.collectibles",
       "total": 1,
-      "missing": 1,
+      "missing": 0,
       "placeholder": 0,
       "location-only": 0,
-      "hint": 0,
+      "hint": 1,
       "reviewed-route": 0,
       "reviewed": 0
     }
@@ -281,39 +281,9 @@
       "coverage": "missing"
     },
     {
-      "markerId": "pharloom:piece:6",
-      "sceneId": "Belltown",
-      "region": "Belltown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:16",
-      "sceneId": "Sprintmaster_Cave",
-      "region": "Wilds",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:17",
-      "sceneId": "Belltown",
-      "region": "Belltown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:18",
-      "sceneId": "Belltown",
-      "region": "Belltown",
-      "coverage": "missing"
-    },
-    {
       "markerId": "pharloom:piece:26",
       "sceneId": "Coral_Judge_Arena",
       "region": "Blasted_Steps",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:32",
-      "sceneId": "Ward_09",
-      "region": "Ward",
       "coverage": "missing"
     },
     {
@@ -329,33 +299,9 @@
       "coverage": "missing"
     },
     {
-      "markerId": "pharloom:piece:67",
-      "sceneId": "Song_09b",
-      "region": "Song",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:68",
-      "sceneId": "Aqueduct_05",
-      "region": "Aqueduct",
-      "coverage": "missing"
-    },
-    {
       "markerId": "pharloom:piece:104",
       "sceneId": "Bone_12",
       "region": "Bone",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:105",
-      "sceneId": "Halfway_01",
-      "region": "Greymoor",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:108",
-      "sceneId": "Halfway_01",
-      "region": "Greymoor",
       "coverage": "missing"
     },
     {
