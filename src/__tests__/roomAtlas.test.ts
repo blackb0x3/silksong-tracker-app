@@ -57,6 +57,7 @@ vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ s
 vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => ({ value: { spoilers: false, status: "all", acts: ["1", "2", "3"], mapViewport: null, mapVisitedOnly: false, mapCategories: [] }, update: vi.fn() }) }));
 it("opens a real scene diagram and resets keyboard zoom and shows uncollected markers in whole coverage", () => {
   render(createElement(RoomMap));
+  fireEvent.click(screen.getByRole("radio", { name: "Individual scene" }));
   fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Bone_12" } });
   fireEvent.click(screen.getByRole("button", { name: "The Marrow · Bone_12 ✓" }));
   const diagram = screen.getByRole("group", { name: "Bone_12 scene coordinate diagram" });

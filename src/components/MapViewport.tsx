@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fitRoom, zoomViewport, type AtlasRoom, type Viewport } from "../lib/roomAtlas";
 
-export function MapViewport({ extent, label, view, setView, children, onReset, overlay }: {
+export function MapViewport({ extent, label, view, setView, children, onReset, overlay, toolbar, palette }: {
   extent: AtlasRoom; label: string; view: Viewport; setView: (next: Viewport | ((current: Viewport) => Viewport)) => void;
-  children: ReactNode; overlay?: ReactNode; onReset?: () => void;
+  children: ReactNode; overlay?: ReactNode; toolbar?: ReactNode; palette?: ReactNode; onReset?: () => void;
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const canvas = useRef<SVGSVGElement>(null);
@@ -58,14 +58,15 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
   const pan = (x: number, y: number) => setView(current => ({ ...current, x: Math.max(-1000000, Math.min(1000000, current.x + current.width * x)), y: Math.max(-1000000, Math.min(1000000, current.y + current.height * y)) }));
   const reset = () => onReset ? onReset() : setView(fitRoom(extent));
   return <div ref={panel} className="map-viewport-panel">
-    <div className="room-controls" aria-label="Map view controls">
+    <div className="atlas-toolbar instrument-toolbar">{toolbar}<div className="room-controls atlas-view-controls" aria-label="Map view controls">
       <button onClick={() => zoom(.8)} aria-label="Zoom in">+</button><button onClick={() => zoom(1.25)} aria-label="Zoom out">−</button>
       <button onClick={reset}>Fit / reset</button>
       <button onClick={() => pan(-.1, 0)} aria-label="Pan left">←</button><button onClick={() => pan(.1, 0)} aria-label="Pan right">→</button>
       <button onClick={() => pan(0, -.1)} aria-label="Pan up">↑</button><button onClick={() => pan(0, .1)} aria-label="Pan down">↓</button>
       <button aria-pressed={fullscreen} disabled={fullscreenPending} onClick={() => { void toggleFullscreen(); }}>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</button>
-    </div>
+    </div></div>
     {fullscreenError && <p role="status">{fullscreenError}</p>}
+    <div className="atlas-map-stage">
     <svg ref={canvas} className="room-canvas" viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} tabIndex={0} role="group" aria-label={label}
       onKeyDown={event => {
         if (event.target !== event.currentTarget) return;
@@ -83,6 +84,8 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
       }} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}>
       {children}
     </svg>
+    {palette}
     {overlay}
+    </div>
   </div>;
 }

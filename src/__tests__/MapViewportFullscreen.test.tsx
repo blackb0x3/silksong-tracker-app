@@ -17,7 +17,7 @@ function View() {
   return <MapViewport extent={{ id: "scene", width: 100, height: 100 }} label="Test map" view={view} setView={setView}><rect width={100} height={100} /></MapViewport>;
 }
 function fullscreenApi() {
-  const panel = screen.getByRole("group", { name: "Test map" }).parentElement;
+  const panel = screen.getByRole("group", { name: "Test map" }).closest(".map-viewport-panel");
   if (!panel) throw new Error("Missing viewport panel");
   let active: Element | null = null;
   const change = (element: Element | null) => {

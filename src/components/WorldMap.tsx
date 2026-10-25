@@ -1,5 +1,5 @@
 import { markerGlyph, markerTypeVisible } from "../lib/atlasMarkerTypes";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { MapViewport } from "./MapViewport";
 import { LocationDetails } from "./LocationDetails";
@@ -10,9 +10,9 @@ import { sceneDisplayName } from "../lib/sceneMap";
 import type { SavedProgress } from "../lib/ipc";
 import type { ProgressFilters } from "../lib/progressSelectors";
 
-export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categories, showBounds, pieces: unlockedPieces }: {
+export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categories, showBounds, pieces: unlockedPieces, toolbar, palette }: {
   rooms: AtlasRoom[]; selectedId: string | null; onSelect: (sceneId: string) => void; progress: SavedProgress | null;
-  filters: ProgressFilters; categories: string[]; showBounds: boolean; pieces?: WorldPiece[] | undefined;
+  filters: ProgressFilters; categories: string[]; showBounds: boolean; pieces?: WorldPiece[] | undefined; toolbar?: ReactNode; palette?: ReactNode;
 }) {
   const { value: preferences, update, loaded } = useUiPreferences();
   const [view, setView] = useState(() => {
@@ -54,10 +54,10 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
   const wholeAtlas = !unlockedPieces && rooms.length === roomAtlas.rooms.length;
   const pieces = (unlockedPieces ?? worldAtlas.pieces).filter(piece => wholeAtlas || (piece.ownerSceneId !== null && allowed.has(piece.ownerSceneId)));
   return <div className="room-canvas-panel world-map-panel">
-    <h3>Pharloom atlas</h3>
-    <p>{worldRooms.length} geographically placed scenes · {markers.length} visible item markers</p>
+    <h3 className="atlas-surface-title">Pharloom atlas</h3>
+    <p className="atlas-map-caption">{worldRooms.length} geographically placed scenes · {markers.length} visible item markers</p>
     {!imageAvailable && <p role="status">Room artwork is unavailable. The overlay shows measured geographical scene bounds, not room outlines.</p>}
-    <MapViewport extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && <LocationDetails key={activeMarker.id} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
+    <MapViewport toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && <LocationDetails key={activeMarker.id} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
       <defs><clipPath id={clipId}>{pieces.map((piece, i) => { const cell = worldAtlas.cells[piece.cellIndex]; return cell ? <rect key={i} x={cell.x} y={cell.y} width={cell.width} height={cell.height} /> : null; })}</clipPath></defs>
       {imageAvailable && pieces.map((piece, index) => {
         const cell = worldAtlas.cells[piece.cellIndex];

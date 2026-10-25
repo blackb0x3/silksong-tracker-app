@@ -7,7 +7,7 @@ import type { AtlasRoom } from "../lib/roomAtlas";
 const scene = { id: "scene", width: 100, height: 100 };
 function View({ extent = scene }: { extent?: AtlasRoom }) {
   const [view, setView] = useState({ x: 0, y: 0, width: 100, height: 100 });
-  return <MapViewport extent={extent} label="Test atlas" view={view} setView={setView}><rect width={100} height={100} /></MapViewport>;
+  return <MapViewport extent={extent} label="Test atlas" view={view} setView={setView} toolbar={<label>Coverage<input aria-label="Test coverage" /></label>} palette={<aside><button>Test palette</button></aside>}><rect width={100} height={100} /></MapViewport>;
 }
 function wheel(element: Element, deltaY = 100) {
   const event = new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY });
@@ -33,6 +33,9 @@ describe("atlas wheel scrolling", () => {
     expect(wheel(screen.getByText("Outside map")).defaultPrevented).toBe(false);
     expect(wheel(screen.getByRole("button", { name: "Zoom in" })).defaultPrevented).toBe(false);
     expect(wheel(document.body).defaultPrevented).toBe(false);
+    expect(wheel(screen.getByRole("button", { name: "Test palette" })).defaultPrevented).toBe(false);
+    expect(wheel(screen.getByRole("textbox", { name: "Test coverage" })).defaultPrevented).toBe(false);
+    expect(map.closest(".map-viewport-panel")).toContainElement(screen.getByRole("button", { name: "Test palette" }));
     expect(map).toHaveAttribute("viewBox", "0 0 100 100");
   });
   it("removes wheel interception when leaving the atlas tab and restores it on return", () => {
