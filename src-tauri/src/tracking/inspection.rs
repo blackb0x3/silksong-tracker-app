@@ -82,6 +82,18 @@ pub async fn inspect_selected(
 mod tests {
     use super::*;
     #[test]
+    fn imported_progress_has_no_observation_channel() -> Result<(), Box<dyn std::error::Error>> {
+        let imported = inspect(
+            br#"{"playerData":{"version":"1.0.30000","hasDash":true},"sceneData":{}}"#,
+            "json",
+        )?;
+        assert!(imported.progress.is_some());
+        assert!(imported.selection.is_none());
+        let serialized = serde_json::to_value(imported)?;
+        assert!(serialized.get("recentItems").is_none());
+        Ok(())
+    }
+    #[test]
     fn explicit_json_has_no_binary_fallback_and_unknown_version_is_diagnostic()
     -> Result<(), Box<dyn std::error::Error>> {
         let data = br#"{"playerData":{"version":"future"},"sceneData":{}}"#;

@@ -22,6 +22,11 @@ struct Entry {
     id: String,
     rules: Vec<Rule>,
     kill_target: Option<u64>,
+    category_id: String,
+    #[serde(default)]
+    variants: Vec<String>,
+    #[serde(default)]
+    upgrades: Vec<String>,
 }
 #[derive(Deserialize)]
 struct Rule {
@@ -299,6 +304,92 @@ pub fn rooms(visited: &[String], known: bool) -> Result<Vec<Room>, &'static str>
             },
             map_owned: Fact::Unknown,
             revealed: Fact::Unknown,
+        })
+        .collect())
+}
+
+/// Conservative, audited physical acquisition policy. See docs/recent-items-policy.md.
+pub(super) fn observation_policy() -> Result<&'static [super::observations::Eligible], &'static str>
+{
+    static POLICY: OnceLock<Result<Vec<super::observations::Eligible>, &'static str>> =
+        OnceLock::new();
+    POLICY
+        .get_or_init(build_observation_policy)
+        .as_ref()
+        .map(Vec::as_slice)
+        .map_err(|error| *error)
+}
+fn build_observation_policy() -> Result<Vec<super::observations::Eligible>, &'static str> {
+    let catalog = CATALOG
+        .get_or_init(|| {
+            serde_json::from_str(include_str!("../../../src/content/catalog.json"))
+                .map_err(|_| "invalid_catalog")
+        })
+        .as_ref()
+        .map_err(|error| *error)?;
+    Ok(catalog
+        .entries
+        .iter()
+        .filter(|entry| {
+            let category = entry.category_id.trim_start_matches("category.");
+            matches!(
+                category,
+                "abilities"
+                    | "tools"
+                    | "crests"
+                    | "keys"
+                    | "mapping-supplies"
+                    | "craftmetals"
+                    | "mask-shards"
+                    | "memory-lockets"
+                    | "mossberries"
+                    | "pale-oil"
+                    | "relics"
+                    | "materium"
+                    | "silkeaters"
+                    | "spool-fragments"
+                    | "upgrades"
+            ) && (entry.variants.is_empty() || entry.id == "item.mapping-supplies.quill")
+                && !entry.id.starts_with("item.upgrades.base-")
+                && !entry.rules.is_empty()
+                && entry.rules.iter().all(|rule| {
+                    matches!(
+                        rule.kind.as_str(),
+                        "tool"
+                            | "crest"
+                            | "flag"
+                            | "flagAnyOf"
+                            | "flagMin"
+                            | "sceneDataBool"
+                            | "relic"
+                            | "materium"
+                            | "quill"
+                    )
+                })
+        })
+        .map(|entry| super::observations::Eligible {
+            id: entry.id.clone(),
+            upgrade: entry.category_id == "category.upgrades"
+                || catalog
+                    .entries
+                    .iter()
+                    .any(|other| other.upgrades.contains(&entry.id)),
+            upgrades: entry.upgrades.clone(),
+            alternatives: catalog
+                .entries
+                .iter()
+                .find(|parent| {
+                    parent.variants.contains(&entry.id)
+                        && parent.variants.iter().all(|id| {
+                            catalog
+                                .entries
+                                .iter()
+                                .find(|child| &child.id == id)
+                                .is_some_and(|child| child.upgrades.is_empty())
+                        })
+                })
+                .map(|parent| parent.variants.clone())
+                .unwrap_or_default(),
         })
         .collect())
 }

@@ -8,6 +8,7 @@ pub mod inspection;
 pub mod instance;
 mod map_reveal;
 pub mod model;
+mod observations;
 mod preferences;
 pub mod reset;
 mod strict_json;
@@ -131,6 +132,12 @@ impl TrackingState {
                 {
                     log::warn!(target: "tracking", "{{\"event\":\"progress_cache_unavailable\"}}");
                 }
+                let Snapshot {
+                    progress: previous,
+                    recent_items,
+                    ..
+                } = &mut *snapshot;
+                recent_items.observe(previous.as_ref(), &progress, now)?;
                 snapshot.progress = Some(progress);
                 snapshot.freshness = Freshness::Saved;
                 snapshot.last_success_at = Some(now);
@@ -138,6 +145,7 @@ impl TrackingState {
                 log::info!(target: "tracking", "{{\"event\":\"saved_progress_updated\"}}");
             }
             Err(error) => {
+                snapshot.recent_items.mark_gap();
                 let health = match error {
                     "unsupported_platform" | "unsupported_format" | "unsupported_version" => {
                         Health::Unsupported
@@ -267,6 +275,48 @@ mod tests {
         state.select(Some(selection))?;
         state.apply(generation, Ok(earlier), 14)?;
         assert_eq!(state.snapshot()?.progress, None);
+        fs::remove_dir_all(directory)?;
+        Ok(())
+    }
+    #[test]
+    fn observation_lifecycle_keeps_skipped_revisions_and_ignores_cache_and_old_generation()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let directory =
+            std::env::temp_dir().join(format!("silksong-observations-{}", std::process::id()));
+        let root = directory.join("game");
+        fs::create_dir_all(root.join("123"))?;
+        fs::write(root.join("123/user2.dat"), [])?;
+        let prefs = directory.join("app");
+        let state = TrackingState::new(prefs.clone(), Some(root.clone()));
+        let choice = Selection {
+            account: "123".into(),
+            slot: 2,
+        };
+        let generation = state.select(Some(choice.clone()))?.generation;
+        let project = |dash, jump| {
+            decoder::project(
+                &serde_json::json!({"playerData":{"version":"1.0.30000", "hasDash":dash, "hasDoubleJump":jump},"sceneData":{}}),
+            )
+        };
+        state.apply(generation, Ok(project(false, false)?), 1)?;
+        state.apply(generation, Ok(project(true, false)?), 2)?;
+        state.apply(generation, Ok(project(true, true)?), 3)?;
+        let feed = state.snapshot()?.recent_items;
+        assert_eq!(feed.rows.len(), 2);
+        state.apply(generation, Err("invalid_save"), 4)?;
+        assert_eq!(state.snapshot()?.recent_items.rows, feed.rows);
+        assert!(state.snapshot()?.recent_items.gap);
+        state.apply(generation, Ok(project(true, true)?), 5)?;
+        assert_eq!(state.snapshot()?.recent_items.rows.len(), 2);
+        let restored = TrackingState::new(prefs, Some(root));
+        assert!(!restored.snapshot()?.recent_items.ready);
+        restored.apply(restored.snapshot()?.generation, Ok(project(true, true)?), 6)?;
+        assert!(restored.snapshot()?.recent_items.rows.is_empty());
+        let generation2 = state.select(Some(choice))?.generation;
+        state.apply(generation, Ok(project(true, true)?), 7)?;
+        assert!(!state.snapshot()?.recent_items.ready);
+        state.apply(generation2, Ok(project(true, true)?), 8)?;
+        assert!(state.snapshot()?.recent_items.rows.is_empty());
         fs::remove_dir_all(directory)?;
         Ok(())
     }

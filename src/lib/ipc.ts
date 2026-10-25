@@ -75,6 +75,31 @@ export const savedProgressSchema = z.strictObject({
   rooms: z.array(z.strictObject({ id: contentIdSchema, visited: factSchema, mapOwned: factSchema, revealed: factSchema })).max(10000),
 });
 export type SavedProgress = z.infer<typeof savedProgressSchema>;
+const observationSequence = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+export const recentItemsSchema = z.strictObject({
+  ready: z.boolean(), segment: observationSequence, sequence: observationSequence,
+  reset: z.boolean(), gap: z.boolean(), truncated: z.boolean(),
+  rows: z.array(z.strictObject({
+    itemId: contentIdSchema, batch: observationSequence.positive(),
+    observedAt: z.number().int().nonnegative().max(8_640_000_000_000_000),
+    evidence: z.enum(["changed_from_missing", "newly_observed"]), kind: z.enum(["item", "upgrade"]),
+  })).max(100),
+}).superRefine((feed, context) => {
+  const ids = new Set<string>();
+  let batch = 0;
+  let batchTime: number | null = null;
+  for (const row of feed.rows) {
+    if (!feed.ready || row.batch < batch || row.batch > feed.sequence || ids.has(row.itemId) || (row.batch === batch && batchTime !== row.observedAt)) {
+      context.addIssue({ code: "custom", message: "Invalid observation sequence" });
+    }
+    batch = row.batch; batchTime = row.observedAt; ids.add(row.itemId);
+  }
+  if ((!feed.ready && (feed.segment !== 0 || feed.sequence !== 0 || feed.reset || feed.gap || feed.truncated)) || (feed.ready && feed.segment === 0)) {
+    context.addIssue({ code: "custom", message: "Invalid observation baseline" });
+  }
+});
+export type RecentItemsFeed = z.infer<typeof recentItemsSchema>;
+export const emptyRecentItems: RecentItemsFeed = { ready: false, segment: 0, sequence: 0, reset: false, gap: false, truncated: false, rows: [] };
 export const trackingSnapshotSchema = z.strictObject({
   selection: saveSelectionSchema.nullable(),
   selectionSource: z.enum(["none", "explicit", "remembered"]),
@@ -85,7 +110,11 @@ export const trackingSnapshotSchema = z.strictObject({
   health: z.enum(["choose_slot", "reading", "watching", "missing", "stale", "unsupported", "permission_denied", "preferences_error"]),
   lastSuccessAt: z.number().int().nonnegative().max(8_640_000_000_000_000).nullable(),
   progress: savedProgressSchema.nullable(),
+  recentItems: recentItemsSchema.default(emptyRecentItems),
 }).superRefine((snapshot, context) => {
+  if (snapshot.recentItems.ready && (snapshot.selection === null || snapshot.freshness !== "saved")) {
+    context.addIssue({ code: "custom", message: "Observations require a fresh baseline" });
+  }
   if ((snapshot.progress === null) !== (snapshot.freshness === "none") || (snapshot.progress === null) !== (snapshot.lastSuccessAt === null)) {
     context.addIssue({ code: "custom", message: "Progress freshness mismatch" });
   }

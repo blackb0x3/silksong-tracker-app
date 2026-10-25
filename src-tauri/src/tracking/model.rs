@@ -100,6 +100,7 @@ pub struct Snapshot {
     pub last_success_at: Option<u64>,
     pub freshness: Freshness,
     pub progress: Option<Progress>,
+    pub recent_items: super::observations::RecentItems,
 }
 impl Default for Snapshot {
     fn default() -> Self {
@@ -113,6 +114,7 @@ impl Default for Snapshot {
             last_success_at: None,
             freshness: Freshness::None,
             progress: None,
+            recent_items: super::observations::RecentItems::default(),
         }
     }
 }
