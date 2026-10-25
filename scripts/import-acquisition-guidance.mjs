@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { extractGuidance, classifyGuidance, makeImportedRecord } from './lib/import-guidance.mjs';
+import { mergeGuidancePacks } from './lib/merge-guidance.mjs';
 import { validateAcquisitionGuidance } from '../src/lib/acquisitionGuidanceSchema.ts';
 
 const revision = '7f85ff6146516f913065143c67e3402247557e8c';
@@ -29,10 +30,20 @@ const ids = new Set(catalog.entries.map(entry => entry.id));
 const records = new Map(extracted.filter(entry => ids.has(entry.itemId)).map(entry => makeImportedRecord(entry, locations)).filter(Boolean).map(record => [record.itemId, record]));
 if (new Set(overrides.map(record => record.itemId)).size !== overrides.length) throw new Error('Duplicate override identifiers');
 for (const record of overrides) records.set(record.itemId, record);
-const pack = validateAcquisitionGuidance({ version: 1, sources: [
+const basePack = { version: 1, sources: [
   { id: 'source.completionist', label: 'Silksong Completionist', url: 'https://github.com/Br3zzly/silksong-completionist', revision, license: 'MIT' },
   { id: 'source.project', label: 'Project guidance review', url: 'https://github.com/blackb0x3/silksong-tracker-app', revision: 'acquisition-review-2026-10-25', license: 'MIT' },
-], records: [...records.values()].sort((a, b) => a.itemId.localeCompare(b.itemId, 'en')) }, ids);
+], records: [...records.values()].sort((a, b) => a.itemId.localeCompare(b.itemId, 'en')) };
+const canonicalOverrides = JSON.parse(readFileSync('scripts/data/canonical-guidance-overrides.json', 'utf8'));
+const inventoryFamilies = JSON.parse(readFileSync('scripts/data/inventory-family-guidance.json', 'utf8'));
+const occurrenceOverrides = JSON.parse(readFileSync('scripts/data/occurrence-guidance-overrides.json', 'utf8'));
+const baseAtlas = JSON.parse(readFileSync('src/content/room-atlas.json', 'utf8'));
+const atlasExpansion = JSON.parse(readFileSync('src/content/atlas-locations.json', 'utf8'));
+const removed = new Set(atlasExpansion.replacedIds);
+const markerIds = new Set([...baseAtlas.locations.filter(marker => !removed.has(marker.id)), ...atlasExpansion.locations].map(marker => marker.id));
+const pack = validateAcquisitionGuidance(mergeGuidancePacks(basePack, canonicalOverrides, occurrenceOverrides, inventoryFamilies), ids, markerIds);
+records.clear();
+for (const record of pack.records) records.set(record.itemId, record);
 const categories = catalog.categories.map(category => {
   const entries = catalog.entries.filter(entry => entry.categoryId === category.id);
   const counts = { missing: 0, placeholder: 0, 'location-only': 0, hint: 0, 'reviewed-route': 0 };
