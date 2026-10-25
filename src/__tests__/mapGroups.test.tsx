@@ -4,7 +4,9 @@ import { expect, it, vi } from "vitest";
 import { RoomMap } from "../components/RoomMap";
 import { savedProgressSchema, uiPreferencesSchema, type SavedProgress, type UiPreferences } from "../lib/ipc";
 
-const defaults = uiPreferencesSchema.parse({ version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: true, mapViewport: null, mapVisitedOnly: false, mapCategories: [] });
+// These exercise shared discovery controls; start in a remembered scene to avoid
+// mounting the entire world marker tree before narrowing each control.
+const defaults = uiPreferencesSchema.parse({ version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: true, mapViewport: { sceneId: "Tut_02", x: 0, y: 0, width: 100, height: 100 }, mapVisitedOnly: false, mapCategories: [] });
 const preferenceContext = createContext({ value: defaults, update: (value: Partial<UiPreferences>) => { void value; }, loaded: false, error: false });
 const progressContext = createContext<SavedProgress | null>(null);
 const purchased = savedProgressSchema.parse({ gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: null }, items: [], rooms: [], visitedScenesKnown: true, visitedSceneIds: [], mapReveal: { mappedSceneIds: [], hasQuill: true, allRooms: false, values: { HasMossGrottoMap: true } } });

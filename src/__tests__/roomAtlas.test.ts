@@ -54,10 +54,10 @@ describe("room atlas", () => {
 });
 
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { progress: { ...progress, items: [] } } }) }));
-vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => ({ value: { spoilers: false, status: "all", acts: ["1", "2", "3"], mapViewport: null, mapVisitedOnly: false, mapCategories: [] }, update: vi.fn() }) }));
+vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => ({ value: { spoilers: false, status: "all", acts: ["1", "2", "3"], mapViewport: { sceneId: "Tut_02", x: 0, y: 0, width: 100, height: 100 }, mapVisitedOnly: false, mapCategories: [] }, update: vi.fn() }) }));
 it("opens a real scene diagram and resets keyboard zoom and shows uncollected markers in whole coverage", () => {
   render(createElement(RoomMap));
-  fireEvent.click(screen.getByRole("radio", { name: "Individual scene" }));
+  expect(screen.getByRole("radio", { name: "Individual scene" })).toBeChecked();
   fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Bone_12" } });
   fireEvent.click(screen.getByRole("button", { name: "The Marrow · Bone_12 ✓" }));
   const diagram = screen.getByRole("group", { name: "Bone_12 scene coordinate diagram" });
