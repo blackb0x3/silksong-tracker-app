@@ -1,6 +1,6 @@
 import { WorldMapGeometry, WorldMapMarkers } from "./WorldMapLayers";
 import { markerTypeVisible } from "../lib/atlasMarkerTypes";
-import { useCallback, useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { MapViewport } from "./MapViewport";
 import { AtlasLocationCallout } from "./AtlasLocationCallout";
@@ -65,7 +65,6 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
   const wholeAtlas = !unlockedPieces && rooms.length === roomAtlas.rooms.length;
   const pieces = useMemo(() => (unlockedPieces ?? worldAtlas.pieces).filter(piece => wholeAtlas || (piece.ownerSceneId !== null && allowed.has(piece.ownerSceneId))), [unlockedPieces, wholeAtlas, allowed]);
   const imageError = useCallback(() => setImageFailed(true), []);
-  const markerStyle: CSSProperties & { "--atlas-marker-radius": string } = { "--atlas-marker-radius": `${view.width / 110}px` };
   return <div className="room-canvas-panel world-map-panel">
     <h3 className="atlas-surface-title">Pharloom atlas</h3>
     <p className="atlas-map-caption">{worldRooms.length} geographically placed scenes · {markers.length} visible item markers</p>
@@ -74,9 +73,7 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
       <WorldMapGeometry pieces={pieces} rooms={worldRooms} clipId={clipId} clipped={!!unlockedPieces} imageAvailable={imageAvailable} showBounds={showBounds} selectedId={selectedId} selectScene={onSelect} imageError={imageError} />
       {showBounds && view.width < 700 && worldRooms.filter(room => room.width > 20).map(room => <text key={room.localId} x={room.x + room.width / 2} y={room.y + room.height / 2} textAnchor="middle" fontSize={Math.min(view.width / 70, room.width / 8)} className="world-scene-label" pointerEvents="none">{room.localId}</text>)}
       {view.width >= 700 && regions.map(({ region, x, y }) => <text key={region} x={x} y={y} textAnchor="middle" fontSize={view.width / 95} className="world-region-label" pointerEvents="none">{worldAtlas.regions[region]}</text>)}
-      <g style={markerStyle} fontSize={view.width / 115}>
-        <WorldMapMarkers markers={markers} progress={progress} selectMarker={setSelectedMarker} />
-      </g>
+      <WorldMapMarkers markers={markers} progress={progress} selectMarker={setSelectedMarker} />
     </MapViewport>
     <p className="muted">Atlas uses the baseline world positions. Unlocked sections follow saved map ownership and mapping records; visited filtering is separate. Drag to pan; use arrow keys, +/− and Home.</p>
     {selected && <p>Selected: {sceneDisplayName(selectedId ?? "")} <button onClick={() => setView(fitWorldRoom(selected))}>Focus selected scene</button></p>}

@@ -39,11 +39,11 @@
 .map-viewport-panel:fullscreen .room-canvas { height: 100%; position: absolute; inset: 0; }
 .map-viewport-panel:fullscreen .atlas-palette-content { max-height: calc(100dvh - 13rem); }
 .scene-bounds { fill: none; stroke: #d8be82; stroke-dasharray: 4 3; stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
-.room-marker { fill: #acb7c9; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
+.room-marker { r: var(--atlas-marker-radius, 1px); fill: #acb7c9; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
 .room-marker.state-yes { fill: #57d59a; }
 .room-marker.state-no { fill: #e2af59; }
 .room-canvas g:focus circle { stroke: #fff; stroke-width: 4; }
-.marker-glyph { fill: #11151b; pointer-events: none; font-weight: bold; }
+.marker-glyph { font-size: var(--atlas-marker-font-size, 1px); fill: #11151b; pointer-events: none; font-weight: bold; }
 .world-scene-hit { fill: transparent; stroke: transparent; stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
 .world-scene-hit.show-bounds { fill: #42617722; stroke: #9aa9bc88; }
 .world-scene-hit.selected, .world-scene-hit:hover, .room-canvas g:focus .world-scene-hit { fill: #e9bf5a22; stroke: #eed086; stroke-width: 2; }

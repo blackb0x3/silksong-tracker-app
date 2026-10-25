@@ -1,0 +1,182 @@
+[
+  {
+    "mode": "world",
+    "action": "remembered",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 14.000005963671876,
+    "markers": 3213,
+    "pieces": 733,
+    "view": "0 0 800 200"
+  },
+  {
+    "mode": "world",
+    "action": "reset",
+    "width": 18,
+    "height": 18.00006103515625,
+    "glyphPx": 14.000006425525275,
+    "markers": 3213,
+    "pieces": 733,
+    "view": "-137.20000000000002 -109.25 3018.4 2403.5"
+  },
+  {
+    "mode": "world",
+    "action": "button zoom",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 13.99999041802669,
+    "markers": 3213,
+    "pieces": 733,
+    "view": "164.6399999999999 131.09999999999994 2414.7200000000003 1922.8000000000002"
+  },
+  {
+    "mode": "world",
+    "action": "wheel zoom",
+    "width": 18.00006103515625,
+    "height": 18,
+    "glyphPx": 14.00001816450944,
+    "markers": 3213,
+    "pieces": 733,
+    "view": "274.4 218.49999999999997 2195.2000000000003 1748"
+  },
+  {
+    "mode": "world",
+    "action": "pan",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 14.00001816450944,
+    "markers": 3213,
+    "pieces": 733,
+    "view": "493.92 218.49999999999997 2195.2000000000003 1748"
+  },
+  {
+    "mode": "world",
+    "action": "resize",
+    "width": 17.999969482421875,
+    "height": 18,
+    "glyphPx": 13.999994036041189,
+    "markers": 3213,
+    "pieces": 733,
+    "view": "493.92 218.49999999999997 2195.2000000000003 1748"
+  },
+  {
+    "mode": "world",
+    "action": "fullscreen",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 13.99999477527889,
+    "markers": 3213,
+    "pieces": 733,
+    "view": "493.92 218.49999999999997 2195.2000000000003 1748"
+  },
+  {
+    "mode": "world",
+    "action": "fullscreen reset",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 13.99999167230081,
+    "markers": 3213,
+    "pieces": 733,
+    "view": "-137.20000000000002 -109.25 3018.4 2403.5"
+  },
+  {
+    "mode": "world",
+    "action": "exit fullscreen",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 14.000003442895778,
+    "markers": 3213,
+    "pieces": 733,
+    "view": "-137.20000000000002 -109.25 3018.4 2403.5"
+  },
+  {
+    "mode": "scene",
+    "action": "remembered",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 14.000005963671876,
+    "markers": 10,
+    "pieces": 1,
+    "view": "0 0 800 200"
+  },
+  {
+    "mode": "scene",
+    "action": "reset",
+    "width": 18,
+    "height": 17.999969482421875,
+    "glyphPx": 13.999988321246732,
+    "markers": 10,
+    "pieces": 1,
+    "view": "-7.944344703770213 -4.100896860986487 165.8886894075404 66.93721973094172"
+  },
+  {
+    "mode": "scene",
+    "action": "button zoom",
+    "width": 18,
+    "height": 18.000030517578125,
+    "glyphPx": 14.00001574711363,
+    "markers": 10,
+    "pieces": 1,
+    "view": "8.644524236983823 2.5928251121076835 132.71095152603232 53.54977578475338"
+  },
+  {
+    "mode": "scene",
+    "action": "wheel zoom",
+    "width": 18,
+    "height": 18.000030517578125,
+    "glyphPx": 14.000007905678707,
+    "markers": 10,
+    "pieces": 1,
+    "view": "14.676840215439839 5.026905829596474 120.64631956912028 48.6816143497758"
+  },
+  {
+    "mode": "scene",
+    "action": "pan",
+    "width": 18.0001220703125,
+    "height": 18.000030517578125,
+    "glyphPx": 14.000007905678707,
+    "markers": 10,
+    "pieces": 1,
+    "view": "26.74147217235187 5.026905829596474 120.64631956912028 48.6816143497758"
+  },
+  {
+    "mode": "scene",
+    "action": "resize",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 14.00003369013884,
+    "markers": 10,
+    "pieces": 1,
+    "view": "26.74147217235187 5.026905829596474 120.64631956912028 48.6816143497758"
+  },
+  {
+    "mode": "scene",
+    "action": "fullscreen",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 14.000041183217679,
+    "markers": 10,
+    "pieces": 1,
+    "view": "26.74147217235187 5.026905829596474 120.64631956912028 48.6816143497758"
+  },
+  {
+    "mode": "scene",
+    "action": "fullscreen reset",
+    "width": 18,
+    "height": 18,
+    "glyphPx": 14.00002447500805,
+    "markers": 10,
+    "pieces": 1,
+    "view": "-7.944344703770213 -4.100896860986487 165.8886894075404 66.93721973094172"
+  },
+  {
+    "mode": "scene",
+    "action": "exit fullscreen",
+    "width": 18.00006103515625,
+    "height": 18,
+    "glyphPx": 13.99999345694895,
+    "markers": 10,
+    "pieces": 1,
+    "view": "-7.944344703770213 -4.100896860986487 165.8886894075404 66.93721973094172"
+  }
+]

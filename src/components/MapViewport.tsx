@@ -1,4 +1,5 @@
 import { MapViewportContext } from "../lib/mapViewportContext";
+import { useMapMarkerSize } from "../hooks/useMapMarkerSize";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { fitRoom, zoomViewport, type AtlasRoom, type Viewport } from "../lib/roomAtlas";
 
@@ -12,6 +13,7 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
   const [canvasHeight, setCanvasHeight] = useState<number | undefined>(undefined);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
+  useMapMarkerSize(canvas, view.width, view.height, canvasHeight, fullscreen);
   const viewport = useMemo(() => ({ canvas, stage, view, fullscreen }), [view, fullscreen]);
   useLayoutEffect(() => {
     const element = panel.current;
