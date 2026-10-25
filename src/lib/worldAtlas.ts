@@ -23,7 +23,9 @@ const roomsById = new Map(worldAtlas.rooms.map(room => [room.sceneId.toLowerCase
 export function worldRoom(sceneId: string): WorldRoom | undefined { return roomsById.get(sceneId.toLowerCase()); }
 // A locally generated sprite sheet, when present, is bundled by Vite. No remote fetch or fallback.
 const localSheets = import.meta.glob<string>("../assets/maps/pharloom-pieces.webp", { eager: true, query: "?url", import: "default" });
-export const worldAtlasImageUrl: string | null = Object.values(localSheets)[0] ?? null;
+export let worldAtlasImageUrl: string | null = Object.values(localSheets)[0] ?? null;
+/** Explicit startup recovery uses the established geometry-only fallback. */
+export function disableWorldAtlasImage() { worldAtlasImageUrl = null; }
 export const worldExtent = { id: "world.pharloom", width: worldAtlas.width, height: worldAtlas.height };
 
 export function worldPoint(marker: AtlasMarker, local: AtlasRoom): { x: number; y: number } | null {

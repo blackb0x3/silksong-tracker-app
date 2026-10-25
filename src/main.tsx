@@ -1,14 +1,6 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
+import { startSplash } from "./lib/startupSplash";
 
 const root = document.getElementById("root");
-if (!root) {
-  throw new Error("Application root element is missing");
-}
-
-ReactDOM.createRoot(root).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+const splash = document.getElementById("startup-splash");
+if (!root || !splash) throw new Error("Application startup elements are missing");
+startSplash({ root, splash, load: () => import("./application") });
