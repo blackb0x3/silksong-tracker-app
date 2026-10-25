@@ -7,7 +7,10 @@ import { useTrackingSnapshot } from "../hooks/useTrackingSnapshot";
 import { trackingSnapshotSchema } from "../lib/ipc";
 import empty from "./fixtures/tracking-empty.json";
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: vi.fn() }));
-vi.mock("../components/CompletionTracker", () => ({ CompletionTracker: ({ showLocation }: { showLocation: (scene: string, id: string) => void }) => <><HeaderActions><button>Progress filters</button></HeaderActions><button onClick={() => showLocation("Tut_02", "item.test")}>View on map</button><p>{useAppNavigation()?.progressTarget?.itemId}</p></> }));
+vi.mock("../components/CompletionTracker", () => ({ CompletionTracker: ({ showLocation }: { showLocation: (scene: string, id: string) => void }) => {
+  const navigation = useAppNavigation();
+  return <><HeaderActions><button>Progress filters</button></HeaderActions><button onClick={() => showLocation("Tut_02", "item.test")}>View on map</button><p>{navigation?.progressTarget?.itemId}</p><span aria-label="Target request">{navigation?.progressTarget?.requestId}</span><button onClick={() => navigation?.clearProgressTarget()}>Dismiss target</button></>;
+} }));
 vi.mock("../components/RoomMap", () => ({ RoomMap: ({ target }: { target: { sceneId: string } | null }) => { const navigation = useAppNavigation(); return <><p>Map target: {target?.sceneId}</p><button onClick={() => navigation?.showProgress("item.test")}>View in Progress</button></>; } }));
 vi.mock("../components/SaveInspection", () => ({ SaveInspection: () => <p>Inspection content</p> }));
 vi.mock("../components/SaveHelp", () => ({ SaveHelp: () => <p>Help content</p> }));
@@ -26,6 +29,12 @@ it("keeps navigation, target callbacks and header action ownership across tabs",
   expect(screen.queryByRole("button", { name: "Progress filters" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "View in Progress" }));
   expect(screen.getByText("item.test")).toBeInTheDocument();
+  expect(screen.getByLabelText("Target request")).toHaveTextContent("1");
+  fireEvent.click(screen.getByRole("button", { name: "Dismiss target" }));
+  fireEvent.click(screen.getByRole("button", { name: "View on map" }));
+  fireEvent.click(screen.getByRole("button", { name: "View in Progress" }));
+  expect(screen.getByLabelText("Target request")).toHaveTextContent("2");
+  fireEvent.click(screen.getByRole("button", { name: "Dismiss target" }));
   for (const [tab, text] of [["Save data", "Inspection content"], ["Help", "Help content"]] as const) {
     fireEvent.click(within(screen.getByRole("navigation", { name: "Main navigation" })).getByRole("button", { name: tab }));
     expect(screen.getByText(text)).toBeInTheDocument();

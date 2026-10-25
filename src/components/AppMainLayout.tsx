@@ -1,5 +1,5 @@
 import { RoomMap } from "./RoomMap";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { CompletionTracker } from "./CompletionTracker";
 import { SaveInspection } from "./SaveInspection";
 import { SaveHelp } from "./SaveHelp";
@@ -18,14 +18,16 @@ const titles: Record<AppTab, string> = { Progress: "Progress overview", "Room at
 export function AppMainLayout() {
   const [tab, setTab] = useState<AppTab>("Progress");
   const [mapTarget, setMapTarget] = useState<{ sceneId: string; itemId: string } | null>(null);
+  const progressRequest = useRef(0);
   const [progressTarget, setProgressTarget] = useState<ProgressTarget | null>(null);
   const [actionsHost, setActionsHost] = useState<HTMLDivElement | null>(null);
   const [dockHeight, setDockHeight] = useState(112);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { snapshot } = useTrackingSnapshot();
   const showLocation = useCallback((sceneId: string, itemId: string) => { setMapTarget({ sceneId, itemId }); setTab("Room atlas"); }, []);
-  const showProgress = useCallback((itemId: string) => { setProgressTarget(previous => ({ itemId, requestId: (previous?.requestId ?? 0) + 1 })); setTab("Progress"); }, []);
-  const navigation = useMemo(() => ({ showLocation, showProgress, progressTarget }), [showLocation, showProgress, progressTarget]);
+  const showProgress = useCallback((itemId: string) => { setProgressTarget({ itemId, requestId: ++progressRequest.current }); setTab("Progress"); }, []);
+  const clearProgressTarget = useCallback(() => setProgressTarget(null), []);
+  const navigation = useMemo(() => ({ showLocation, showProgress, progressTarget, clearProgressTarget }), [showLocation, showProgress, progressTarget, clearProgressTarget]);
   return <AppNavigationContext value={navigation}><HeaderActionsContext value={actionsHost}>
     <main className={`app-shell app-view-${tab.replaceAll(" ", "-").toLowerCase()}`} style={{ paddingBottom: dockHeight + 32 }}>
       <PageHeader title={titles[tab]} subtitle={tab === "Room atlas" ? "Offline companion" : "Silksong Tracker · Offline companion"} actionsRef={setActionsHost} />

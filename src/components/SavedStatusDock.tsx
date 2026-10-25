@@ -18,9 +18,13 @@ export function SavedStatusDock({ active, navigate, openSettings, onHeightChange
   useEffect(() => {
     const node = footer.current;
     if (!node || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => onHeightChange(node.getBoundingClientRect().height));
+    const observer = new ResizeObserver(() => {
+      const height = node.getBoundingClientRect().height;
+      onHeightChange(height);
+      document.documentElement.style.setProperty("--dock-reserve", `${height + 24}px`);
+    });
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); document.documentElement.style.removeProperty("--dock-reserve"); };
   }, [onHeightChange]);
   const { snapshot, unavailable } = useTrackingSnapshot();
   const progress = snapshot?.progress;

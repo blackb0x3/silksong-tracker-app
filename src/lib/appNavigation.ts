@@ -6,6 +6,7 @@ export type AppNavigation = {
   showLocation: (sceneId: string, itemId: string) => void;
   showProgress: (itemId: string) => void;
   progressTarget: ProgressTarget | null;
+  clearProgressTarget: () => void;
 };
 export const AppNavigationContext = createContext<AppNavigation | null>(null);
 export function useAppNavigation() { return useContext(AppNavigationContext); }
