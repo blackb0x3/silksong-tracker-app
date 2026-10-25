@@ -1,0 +1,15 @@
+{
+  "Ant Trapper": {"action":"Follow the thief near the Bellshrine connecting Deep Docks and Far Fields to recover Gilly's Grass Doll.","turnIn":"Take the recovered doll to the Bellhart wishwall."},
+  "Beastfly Hunt": {"action":"Defeat the Savage Beastfly in Far Fields to obtain its Horn Fragment.","turnIn":"Submit the fragment at the Bellhart wishwall."},
+  "Broodmother Hunt": {"action":"Hunt the Broodmother in The Slab and retrieve its eye.","turnIn":"Submit the eye at the Songclave wishwall."},
+  "Great Gourmand": {"turnIn":"Mergwin accepts the requested food items in the Citadel dining chamber."},
+  "Doctor Curse Cure": {"action":"Obtain the Steel Spines from Crull and Benjin in Sinner's Road.","turnIn":"Bring the spines to Yarnaby in Greymoor for the parasite-removal operation."},
+  "Extractor Blue": {"action":"Equip the Needle Phial, fully charge its stab, then use it on Plasmium buds in the lower Wormways.","turnIn":"Return the collected Plasmium to the Alchemist in the upper Wormways."},
+  "Rock Rollers": {"action":"Defeat Flintbeetles in The Marrow and gather their Flintgems.","turnIn":"Submit the gems at the Bone Bottom wishwall."},
+  "Shell Flowers": {"action":"Gather Pollip Hearts from the purple flowers in Shellwood.","turnIn":"Bring the hearts to Greyroot in Shellwood."},
+  "Shiny Bell Goomba": {"action":"Search the bellvein tunnels on both sides of Bellhart for Silver Bells.","turnIn":"Submit the bells at the Bellhart wishwall."},
+  "Skull King": {"action":"Defeat a Skull Tyrant in The Marrow and retrieve its Crown Fragment.","turnIn":"Submit the fragment at the Bone Bottom wishwall."},
+  "Soul Snare": {"turnIn":"Bring the collected souls and Snare Setter to the Songclave Caretaker to construct the trap."},
+  "Wood Witch Curse": {"action":"Use Bind on the Twisted Bud for the Rite of Rebirth."},
+  "Flea Games": {"action":"Earn the required high score in each of the three Flea Games.","turnIn":"Speak to Fleamaster Mooshka when the game objectives are satisfied to begin the final ceremony."}
+}
