@@ -1,9 +1,10 @@
-import { markerGlyph, markerTypeVisible } from "../lib/atlasMarkerTypes";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { WorldMapGeometry, WorldMapMarkers } from "./WorldMapLayers";
+import { markerTypeVisible } from "../lib/atlasMarkerTypes";
+import { useCallback, useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { MapViewport } from "./MapViewport";
 import { AtlasLocationCallout } from "./AtlasLocationCallout";
-import { fitRoom, markerState, roomAtlas, visibleMarker, type AtlasRoom } from "../lib/roomAtlas";
+import { fitRoom, roomAtlas, visibleMarker, type AtlasRoom } from "../lib/roomAtlas";
 import { markerInMapPieces } from "../lib/mapReveal";
 import { fitWorldRoom, worldAtlas, worldAtlasImageUrl, worldExtent, worldPoint, worldRoom, type WorldPiece } from "../lib/worldAtlas";
 import { sceneDisplayName } from "../lib/sceneMap";
@@ -30,53 +31,52 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
   const [selectedMarker, setSelectedMarker] = useState<string | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
   const clipId = useId();
-  const allowed = new Set(rooms.map(room => room.id));
-  const worldRooms = rooms.flatMap(room => { const placed = worldRoom(room.id); return placed ? [{ ...placed, localId: room.id }] : []; });
-  const regions = [...new Set(worldRooms.map(room => room.region))].flatMap(region => {
+  const allowed = useMemo(() => new Set(rooms.map(room => room.id)), [rooms]);
+  const worldRooms = useMemo(() => rooms.flatMap(room => { const placed = worldRoom(room.id); return placed ? [{ ...placed, localId: room.id }] : []; }), [rooms]);
+  const regions = useMemo(() => [...new Set(worldRooms.map(room => room.region))].flatMap(region => {
     const placed = worldRooms.filter(room => room.region === region && room.width > 0 && room.height > 0);
     if (!placed.length) return [];
     const xs = placed.map(room => room.x + room.width / 2).sort((a, b) => a - b);
     const ys = placed.map(room => room.y + room.height / 2).sort((a, b) => a - b);
     return [{ region, x: xs[Math.floor(xs.length / 2)], y: ys[Math.floor(ys.length / 2)] }];
-  });
+  }), [worldRooms]);
   const selected = selectedId && allowed.has(selectedId) ? worldRoom(selectedId) : undefined;
-  const roomById = new Map(rooms.map(room => [room.id, room]));
-  const markers = roomAtlas.locations.flatMap(marker => {
-    const room = roomById.get(marker.sceneId);
-    if (!room || (unlockedPieces && !markerInMapPieces(marker, room, unlockedPieces)) || !markerTypeVisible(marker, categories) || !visibleMarker(marker, progress, filters)) return [];
-    const point = worldPoint(marker, room);
-    return point ? [{ marker, point }] : [];
-  });
+  // Scene selection intentionally fits the new target without remounting the
+  // viewport/toolbar. Query and saved-state changes preserve the current view.
+  const [previousSelection, setPreviousSelection] = useState(selectedId);
+  if (previousSelection !== selectedId) {
+    setPreviousSelection(selectedId);
+    if (selected) setView(fitWorldRoom(selected));
+  }
+  const markers = useMemo(() => {
+    const roomById = new Map(rooms.map(room => [room.id, room]));
+    return roomAtlas.locations.flatMap(marker => {
+      const room = roomById.get(marker.sceneId);
+      if (!room || (unlockedPieces && !markerInMapPieces(marker, room, unlockedPieces)) || !markerTypeVisible(marker, categories) || !visibleMarker(marker, progress, filters)) return [];
+      const point = worldPoint(marker, room);
+      return point ? [{ marker, point }] : [];
+    });
+  }, [rooms, unlockedPieces, categories, progress, filters]);
   const activeLocation = markers.find(({ marker }) => marker.id === selectedMarker);
   const activeMarker = activeLocation?.marker;
   if (selectedMarker && !activeMarker) setSelectedMarker(null);
   const imageAvailable = worldAtlasImageUrl !== null && !imageFailed;
   // Whole coverage is independent of collectible spoilers and saved visit records.
   const wholeAtlas = !unlockedPieces && rooms.length === roomAtlas.rooms.length;
-  const pieces = (unlockedPieces ?? worldAtlas.pieces).filter(piece => wholeAtlas || (piece.ownerSceneId !== null && allowed.has(piece.ownerSceneId)));
+  const pieces = useMemo(() => (unlockedPieces ?? worldAtlas.pieces).filter(piece => wholeAtlas || (piece.ownerSceneId !== null && allowed.has(piece.ownerSceneId))), [unlockedPieces, wholeAtlas, allowed]);
+  const imageError = useCallback(() => setImageFailed(true), []);
+  const markerStyle: CSSProperties & { "--atlas-marker-radius": string } = { "--atlas-marker-radius": `${view.width / 110}px` };
   return <div className="room-canvas-panel world-map-panel">
     <h3 className="atlas-surface-title">Pharloom atlas</h3>
     <p className="atlas-map-caption">{worldRooms.length} geographically placed scenes · {markers.length} visible item markers</p>
     {!imageAvailable && <p role="status">Room artwork is unavailable. The overlay shows measured geographical scene bounds, not room outlines.</p>}
     <MapViewport toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && activeLocation && <AtlasLocationCallout key={activeMarker.id} point={activeLocation.point} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
-      <defs><clipPath id={clipId}>{pieces.map((piece, i) => { const cell = worldAtlas.cells[piece.cellIndex]; return cell ? <rect key={i} x={cell.x} y={cell.y} width={cell.width} height={cell.height} /> : null; })}</clipPath></defs>
-      {imageAvailable && pieces.map((piece, index) => {
-        const cell = worldAtlas.cells[piece.cellIndex];
-        if (!cell) return null;
-        return <svg key={`${piece.sceneId}-${index}`} x={cell.x} y={cell.y} width={cell.width} height={cell.height} viewBox={`${cell.sheetX} ${cell.sheetY} ${cell.width} ${cell.height}`} overflow="hidden" aria-hidden="true" pointerEvents="none">
-          <image href={worldAtlasImageUrl ?? undefined} width={worldAtlas.sheetWidth} height={worldAtlas.sheetHeight} onError={() => setImageFailed(true)} />
-        </svg>;
-      })}
-      {worldRooms.map(room => <g key={room.localId} role="button" tabIndex={0} aria-label={`Select ${sceneDisplayName(room.localId)}`} onClick={() => onSelect(room.localId)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(room.localId); } }}>
-        <rect clipPath={unlockedPieces ? `url(#${clipId})` : undefined} x={room.x} y={room.y} width={Math.max(room.width, 3)} height={Math.max(room.height, 3)} className={`world-scene-hit ${showBounds || !imageAvailable ? "show-bounds" : ""} ${selectedId === room.localId ? "selected" : ""}`} />
-        <title>{sceneDisplayName(room.localId)}</title>
-        {showBounds && view.width < 700 && room.width > 20 && <text x={room.x + room.width / 2} y={room.y + room.height / 2} textAnchor="middle" fontSize={Math.min(view.width / 70, room.width / 8)} className="world-scene-label">{room.localId}</text>}
-      </g>)}
+      <WorldMapGeometry pieces={pieces} rooms={worldRooms} clipId={clipId} clipped={!!unlockedPieces} imageAvailable={imageAvailable} showBounds={showBounds} selectedId={selectedId} selectScene={onSelect} imageError={imageError} />
+      {showBounds && view.width < 700 && worldRooms.filter(room => room.width > 20).map(room => <text key={room.localId} x={room.x + room.width / 2} y={room.y + room.height / 2} textAnchor="middle" fontSize={Math.min(view.width / 70, room.width / 8)} className="world-scene-label" pointerEvents="none">{room.localId}</text>)}
       {view.width >= 700 && regions.map(({ region, x, y }) => <text key={region} x={x} y={y} textAnchor="middle" fontSize={view.width / 95} className="world-region-label" pointerEvents="none">{worldAtlas.regions[region]}</text>)}
-      {markers.map(({ marker, point }) => <g key={marker.id} role="button" tabIndex={0} aria-label={`${marker.label}: ${markerState(marker, progress)}`} onClick={() => setSelectedMarker(marker.id)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedMarker(marker.id); } }}>
-        <circle cx={point.x} cy={point.y} r={view.width / 110} className={`room-marker state-${markerState(marker, progress)}`} />
-        <text x={point.x} y={point.y} dominantBaseline="central" textAnchor="middle" fontSize={view.width / 115} className="marker-glyph">{markerState(marker, progress) === "yes" ? "✓" : markerGlyph(marker)}</text><title>{marker.label}</title>
-      </g>)}
+      <g style={markerStyle} fontSize={view.width / 115}>
+        <WorldMapMarkers markers={markers} progress={progress} selectMarker={setSelectedMarker} />
+      </g>
     </MapViewport>
     <p className="muted">Atlas uses the baseline world positions. Unlocked sections follow saved map ownership and mapping records; visited filtering is separate. Drag to pan; use arrow keys, +/− and Home.</p>
     {selected && <p>Selected: {sceneDisplayName(selectedId ?? "")} <button onClick={() => setView(fitWorldRoom(selected))}>Focus selected scene</button></p>}

@@ -1,3 +1,4 @@
+import { matchesAtlasItemSearch } from "./atlasSearch";
 import { z } from "zod";
 import source from "../content/room-atlas.json";
 import expansionSource from "../content/atlas-locations.json";
@@ -34,10 +35,25 @@ export function visitedState(sceneId: string, progress: SavedProgress | null) {
   if (!progress?.visitedScenesKnown) return "unknown";
   return progress.visitedSceneIds.includes(sceneId) ? "yes" : "no";
 }
+// Snapshots are immutable; rebuild only for a new saved item array. A WeakMap
+// lets discarded profile revisions be collected without retaining player data.
+const progressIndexes = new WeakMap<SavedProgress["items"], ReadonlyMap<string, SavedProgress["items"][number]>>();
+function savedItem(progress: SavedProgress | null, id: string) {
+  if (!progress) return undefined;
+  let index = progressIndexes.get(progress.items);
+  if (!index) {
+    const next = new Map<string, SavedProgress["items"][number]>();
+    for (const item of progress.items) if (!next.has(item.id)) next.set(item.id, item);
+    index = next;
+    progressIndexes.set(progress.items, index);
+  }
+  return index.get(id);
+}
 export function markerState(marker: AtlasMarker, progress: SavedProgress | null) {
-  return marker.itemId ? progress?.items.find(item => item.id === marker.itemId)?.acquired ?? "unknown" : "unknown";
+  return marker.itemId ? savedItem(progress, marker.itemId)?.acquired ?? "unknown" : "unknown";
 }
 export function visibleMarker(marker: AtlasMarker, progress: SavedProgress | null, filters: ProgressFilters) {
+  if (!matchesAtlasItemSearch(marker, filters.query)) return false;
   if (marker.acts && !marker.acts.some(act => filters.acts.includes(act))) return false;
   const state = markerState(marker, progress);
   if (!filters.spoilers && state !== "yes") return false;
@@ -45,7 +61,7 @@ export function visibleMarker(marker: AtlasMarker, progress: SavedProgress | nul
   if (!entry) return (filters.status === "all" || filters.status === "unknown") && (!filters.query.trim() || marker.label.toLowerCase().includes(filters.query.trim().toLowerCase()));
   const mode = gameMode(progress?.summary.permadeathMode);
   if (mode !== "unknown" && entry.mode !== "all" && entry.mode !== mode) return false;
-  return matchesFilters(marker.acts ? { ...entry, acts: marker.acts } : entry, progress?.items.find(item => item.id === entry.id), filters);
+  return matchesFilters(marker.acts ? { ...entry, acts: marker.acts } : entry, savedItem(progress, entry.id), { ...filters, query: "" });
 }
 export type Viewport = { x: number; y: number; width: number; height: number };
 export function fitRoom(room: AtlasRoom): Viewport {
