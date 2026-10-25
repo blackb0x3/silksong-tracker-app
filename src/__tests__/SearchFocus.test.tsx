@@ -15,6 +15,12 @@ const revisionContext = createContext(1);
 vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => useContext(prefsContext) }));
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { generation: 1, revision: useContext(revisionContext), progress: null }, unavailable: false }) }));
 vi.mock("../hooks/useWideInspector", () => ({ useWideInspector: () => true }));
+// This reduced atlas deliberately omits most source identities. Guidance joins
+// are tested separately against the full inventory; keep this focus fixture local.
+vi.mock("../lib/acquisitionGuidance", () => ({
+  guidancePack: { families: [] }, guidanceSources: new Map(),
+  guidanceForItem: () => undefined, guidanceForLocation: () => undefined, guidanceForFamily: () => undefined,
+}));
 // Focus lifecycle needs a selected scene and an alternative, not the entire
 // game dataset. Keep real map components and marker/search behavior intact.
 vi.mock("../lib/roomAtlas", async importOriginal => {

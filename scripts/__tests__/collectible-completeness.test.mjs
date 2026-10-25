@@ -6,6 +6,18 @@ import { isCollectibleLocation, mergedLocations } from '../lib/collectible-inven
 
 const readContent = name => JSON.parse(readFileSync(new URL(`../../src/content/${name}.json`, import.meta.url), 'utf8'));
 
+test('canonical and inventory reference coverage retains every reconciled identity exactly once', () => {
+  const catalog = readContent('catalog');
+  const pack = readContent('acquisition-guidance');
+  assert.deepEqual(pack.records.map(record => record.itemId).sort(), catalog.entries.map(entry => entry.id).sort());
+  const reconciliation = JSON.parse(readFileSync(new URL('../../docs/collectible-source-reconciliation.json', import.meta.url), 'utf8'));
+  const inventory = pack.families.filter(family => family.inventory);
+  assert.equal(inventory.length, reconciliation.families.length);
+  assert.ok(inventory.length >= 47, 'Inventory reference scope must not silently shrink');
+  assert.equal(new Set(inventory.map(family => family.familyId)).size, inventory.length);
+  assert.ok(inventory.every(family => family.label && family.blocks.length));
+});
+
 test('every collectible occurrence has sourced acquisition actions and location facts independent of tracking links', () => {
   const base = readContent('room-atlas');
   const expanded = readContent('atlas-locations');

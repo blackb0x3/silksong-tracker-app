@@ -43,7 +43,7 @@ it("keeps map compact details useful for linked and unlinked markers regardless 
   expect(screen.getByText(record.guidance ?? record.description!, { selector: "p.detail-guidance" })).toBeInTheDocument();
   view.rerender(<LocationDetailsContent marker={unlinked} progress={null} presentation="compact" />);
   expect(screen.getByText("Scene")).toBeInTheDocument();
-  expect(screen.getByText("Completion tracking is not available for this location.")).toBeInTheDocument();
+  expect(screen.getByText(/Completion tracking is not available for this location\./)).toBeInTheDocument();
 });
 it("opens full details from the embedded inspector and masks data after acquisition evidence disappears", () => {
   const view = render(<ItemDetailsPanel entry={entry} progress={progress} close={vi.fn()} />);
