@@ -69,15 +69,15 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     <h3 className="atlas-surface-title">Pharloom atlas</h3>
     <p className="atlas-map-caption">{worldRooms.length} geographically placed scenes · {markers.length} visible item markers</p>
     {!imageAvailable && <p role="status">Room artwork is unavailable. The overlay shows measured geographical scene bounds, not room outlines.</p>}
-    <MapViewport toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && activeLocation && <AtlasLocationCallout key={activeMarker.id} point={activeLocation.point} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
+    <MapViewport tools={<>    <details><summary>Map help</summary><p className="muted">Atlas uses the baseline world positions. Unlocked sections follow saved map ownership and mapping records; visited filtering is separate. Drag to pan; use arrow keys, +/− and Home.</p></details>
+    {selected && <p className="atlas-selected-scene">Selected: {sceneDisplayName(selectedId ?? "")} <button onClick={() => setView(fitWorldRoom(selected))}>Focus selected scene</button></p>}
+    {rooms.length !== worldRooms.length && <p className="muted">{rooms.length - worldRooms.length} scenes have no verified world placement; they remain available in individual scene view.</p>}
+    {markers.length > 0 && <details onToggle={event => setMarkerListOpen(event.currentTarget.open)}><summary>Accessible atlas marker list</summary>{markerListOpen && <ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => setSelectedMarker(marker.id)}>{marker.label} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul>}</details>}</>} toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && activeLocation && <AtlasLocationCallout key={activeMarker.id} point={activeLocation.point} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
       <WorldMapGeometry pieces={pieces} rooms={worldRooms} clipId={clipId} clipped={!!unlockedPieces} imageAvailable={imageAvailable} showBounds={showBounds} selectedId={selectedId} selectScene={onSelect} imageError={imageError} />
       {showBounds && view.width < 700 && worldRooms.filter(room => room.width > 20).map(room => <text key={room.localId} x={room.x + room.width / 2} y={room.y + room.height / 2} textAnchor="middle" fontSize={Math.min(view.width / 70, room.width / 8)} className="world-scene-label" pointerEvents="none">{room.localId}</text>)}
       {view.width >= 700 && regions.map(({ region, x, y }) => <text key={region} x={x} y={y} textAnchor="middle" fontSize={view.width / 95} className="world-region-label" pointerEvents="none">{worldAtlas.regions[region]}</text>)}
       <WorldMapMarkers markers={markers} progress={progress} selectMarker={setSelectedMarker} />
     </MapViewport>
-    <p className="muted">Atlas uses the baseline world positions. Unlocked sections follow saved map ownership and mapping records; visited filtering is separate. Drag to pan; use arrow keys, +/− and Home.</p>
-    {selected && <p>Selected: {sceneDisplayName(selectedId ?? "")} <button onClick={() => setView(fitWorldRoom(selected))}>Focus selected scene</button></p>}
-    {rooms.length !== worldRooms.length && <p className="muted">{rooms.length - worldRooms.length} scenes have no verified world placement; they remain available in individual scene view.</p>}
-    {markers.length > 0 && <details onToggle={event => setMarkerListOpen(event.currentTarget.open)}><summary>Accessible atlas marker list</summary>{markerListOpen && <ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => setSelectedMarker(marker.id)}>{marker.label} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul>}</details>}
+
   </div>;
 }

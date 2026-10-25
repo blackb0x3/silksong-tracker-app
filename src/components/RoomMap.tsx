@@ -41,15 +41,15 @@ function RoomCanvas({ room, spoilers, status, acts, query, showBounds, pieces, t
   return <div className="room-canvas-panel">
     <h3 className="atlas-surface-title">{sceneDisplayName(room.id)}</h3><p className="atlas-map-caption">Scene bounds: {room.width} × {room.height}. Visit record: {visitedState(room.id, progress) === "yes" ? "Visited" : visitedState(room.id, progress) === "no" ? "Not recorded as visited" : "Unknown"}.</p>
     {!artworkAvailable && <p role="status">No map artwork is available for this scene. Showing its measured bounds and verified item coordinates.</p>}
-    <MapViewport toolbar={toolbar} palette={palette} extent={room} label={`${room.id} scene coordinate diagram`} view={view} setView={setView} onReset={() => setView(fitSceneMap(room))} overlay={selected && <AtlasLocationCallout key={selected.id} point={{ x: selected.x, y: room.height - selected.y }} marker={selected} progress={progress} close={() => setSelectedId(null)} />}>
+    <MapViewport tools={<>    <details><summary>Map help</summary><p className="muted">Drag the background to pan; use arrow keys, +/− and Home. The bounds overlay marks measured scene dimensions; markers use the game’s upward Y axis.</p></details>
+    <p>{markers.length} visible markers. {records.filter(marker => !inBounds(marker, room)).length > 0 && "An upstream coordinate outside the recorded scene bounds is omitted."}</p>
+    {markers.length > 0 && <details><summary>Accessible marker list</summary><ul>{markers.map(marker => <li key={marker.id}><button onClick={() => setSelectedId(marker.id)}>{marker.label}</button></li>)}</ul></details>}</>} toolbar={toolbar} palette={palette} extent={room} label={`${room.id} scene coordinate diagram`} view={view} setView={setView} onReset={() => setView(fitSceneMap(room))} overlay={selected && <AtlasLocationCallout key={selected.id} point={{ x: selected.x, y: room.height - selected.y }} marker={selected} progress={progress} close={() => setSelectedId(null)} />}>
       <defs><clipPath id={clipId}>{cells.map(cell => <rect key={cell.key} x={cell.x} y={cell.y} width={cell.width} height={cell.height} />)}</clipPath></defs>
       <SceneMapLayer room={room} pieces={pieces} onError={() => setArtworkFailed(true)} />
       {(showBounds || !artworkAvailable) && <rect clipPath={pieces ? `url(#${clipId})` : undefined} x={0} y={0} width={room.width} height={room.height} className="scene-bounds" />}
       {markers.map(marker => <g key={marker.id} role="button" tabIndex={0} aria-label={`${marker.label}: ${markerState(marker, progress)}`} onClick={() => setSelectedId(marker.id)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedId(marker.id); } }}><circle cx={marker.x} cy={room.height - marker.y} r={1} className={`room-marker state-${markerState(marker, progress)}`} /><text x={marker.x} y={room.height - marker.y} textAnchor="middle" dominantBaseline="central" className="marker-glyph">{markerState(marker, progress) === "yes" ? "✓" : markerGlyph(marker)}</text><title>{marker.label}</title></g>)}
     </MapViewport>
-    <p className="muted">Drag the background to pan; use arrow keys, +/− and Home. The bounds overlay marks measured scene dimensions; markers use the game’s upward Y axis.</p>
-    <p>{markers.length} visible markers. {records.filter(marker => !inBounds(marker, room)).length > 0 && "An upstream coordinate outside the recorded scene bounds is omitted."}</p>
-    {markers.length > 0 && <details><summary>Accessible marker list</summary><ul>{markers.map(marker => <li key={marker.id}><button onClick={() => setSelectedId(marker.id)}>{marker.label}</button></li>)}</ul></details>}
+
   </div>;
 }
 

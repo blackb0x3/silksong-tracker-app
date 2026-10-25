@@ -5,9 +5,9 @@ import { useMapMarkerSize } from "../hooks/useMapMarkerSize";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { fitRoom, zoomViewport, type AtlasRoom, type Viewport } from "../lib/roomAtlas";
 
-export function MapViewport({ extent, label, view, setView, children, onReset, overlay, toolbar, palette }: {
+export function MapViewport({ extent, label, view, setView, children, onReset, overlay, toolbar, palette, tools }: {
   extent: AtlasRoom; label: string; view: Viewport; setView: (next: Viewport | ((current: Viewport) => Viewport)) => void;
-  children: ReactNode; overlay?: ReactNode; toolbar?: ReactNode; palette?: ReactNode; onReset?: () => void;
+  children: ReactNode; overlay?: ReactNode; toolbar?: ReactNode; palette?: ReactNode; tools?: ReactNode; onReset?: () => void;
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const canvas = useRef<SVGSVGElement>(null);
@@ -23,8 +23,12 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
     const measure = () => {
       const measuredDock = Number.parseFloat(getComputedStyle(element).getPropertyValue("--app-dock-height"));
       const dock = Number.isFinite(measuredDock) ? measuredDock : 112;
-      const toolbar = element.querySelector(".atlas-toolbar")?.getBoundingClientRect().height ?? 0;
-      const height = Math.max(280, window.innerHeight - (element.getBoundingClientRect().top + window.scrollY) - toolbar - dock - 16);
+      const shell = element.closest(".app-shell");
+      const padding = shell ? Number.parseFloat(getComputedStyle(shell).paddingBottom) : NaN;
+      const reserve = Number.isFinite(padding) ? padding : dock + 16;
+      const top = (canvas.current?.getBoundingClientRect().top ?? element.getBoundingClientRect().top) + window.scrollY;
+      const toolsHeight = element.querySelector(".atlas-map-tools")?.getBoundingClientRect().height ?? 0;
+      const height = Math.max(280, window.innerHeight - top - toolsHeight - reserve - 2);
       setCanvasHeight(previous => previous === height ? previous : height);
     };
     measure();
@@ -33,6 +37,9 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
     const shell = element.closest(".app-shell");
     const header = shell?.querySelector(".page-header");
     if (header) resize?.observe(header);
+    const toolsElement = element.querySelector(".atlas-map-tools");
+    if (toolsElement) resize?.observe(toolsElement);
+    if (shell) resize?.observe(shell);
     const changes = new MutationObserver(measure);
     if (shell) changes.observe(shell, { attributes: true, attributeFilter: ["style"] });
     window.addEventListener("resize", measure);
@@ -117,5 +124,6 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
     {palette}
     <MapViewportContext value={viewport}>{overlay}</MapViewportContext>
     </div>
+    {tools && <div className="atlas-map-tools">{tools}</div>}
   </div>;
 }

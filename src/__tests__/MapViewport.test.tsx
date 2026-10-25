@@ -7,7 +7,7 @@ import type { AtlasRoom } from "../lib/roomAtlas";
 const scene = { id: "scene", width: 100, height: 100 };
 function View({ extent = scene }: { extent?: AtlasRoom }) {
   const [view, setView] = useState({ x: 0, y: 0, width: 100, height: 100 });
-  return <MapViewport extent={extent} label="Test atlas" view={view} setView={setView} toolbar={<label>Coverage<input aria-label="Test coverage" /></label>} palette={<aside><button>Test palette</button></aside>}><rect width={100} height={100} /></MapViewport>;
+  return <MapViewport extent={extent} label="Test atlas" view={view} setView={setView} toolbar={<label>Coverage<input aria-label="Test coverage" /></label>} tools={<details><summary>Map help</summary><p>Map instructions</p></details>} palette={<aside><button>Test palette</button></aside>}><rect width={100} height={100} /></MapViewport>;
 }
 function wheel(element: Element, deltaY = 100) {
   const event = new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY });
@@ -58,18 +58,24 @@ describe("atlas wheel scrolling", () => {
 
 
 it("keeps normal map height stable after page scroll and respects zero dock occlusion", () => {
-  const { container } = render(<div className="app-shell"><View /></div>);
+  const { container } = render(<div className="app-shell" style={{ paddingBottom: 32 }}><View /></div>);
   const panel = container.querySelector<HTMLDivElement>(".map-viewport-panel")!;
   panel.style.setProperty("--app-dock-height", "0px");
-  const rect = vi.spyOn(panel, "getBoundingClientRect").mockReturnValue({ top: 100 } as DOMRect);
-  fireEvent(window, new Event("resize"));
   const map = screen.getByRole("group", { name: "Test atlas" });
+  const rect = vi.spyOn(map, "getBoundingClientRect").mockReturnValue({ top: 100 } as DOMRect);
+  const tools = container.querySelector(".atlas-map-tools")!;
+  const toolsRect = vi.spyOn(tools, "getBoundingClientRect").mockReturnValue({ height: 30 } as DOMRect);
+  fireEvent(window, new Event("resize"));
   const initial = map.style.height;
   vi.stubGlobal("scrollY", 200);
   rect.mockReturnValue({ top: -100 } as DOMRect);
   fireEvent(window, new Event("resize"));
   expect(map.style.height).toBe(initial);
-  expect(initial).toBe(`${window.innerHeight - 100 - 16}px`);
+  expect(initial).toBe(`${window.innerHeight - 100 - 30 - 32 - 2}px`);
+  toolsRect.mockReturnValue({ height: 130 } as DOMRect);
+  fireEvent(window, new Event("resize"));
+  expect(map.style.height).toBe(`${Number.parseFloat(initial) - 100}px`);
+  toolsRect.mockRestore();
   vi.unstubAllGlobals();
   rect.mockRestore();
 });

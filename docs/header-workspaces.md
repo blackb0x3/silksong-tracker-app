@@ -39,3 +39,7 @@ Screenshots and the synthetic browser harness are local evidence under
 `/tmp/silksong-research/header-layout/` and
 `/tmp/silksong-research/browser/check-header-layout.mjs`. No game save data is
 used by this harness. Native desktop testing remains outside this validation.
+
+## Follow-up: reduce scrolling
+
+The initial header-workspace design was superseded by the compact header/footer implementation. See [compact-header-footer.md](compact-header-footer.md) for final behavior and measurements. Shared identity and global stats now live in the existing footer; the header contains only local task controls.
