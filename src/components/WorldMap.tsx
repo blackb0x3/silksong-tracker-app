@@ -2,7 +2,7 @@ import { markerGlyph, markerTypeVisible } from "../lib/atlasMarkerTypes";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { MapViewport } from "./MapViewport";
-import { LocationDetails } from "./LocationDetails";
+import { AtlasLocationCallout } from "./AtlasLocationCallout";
 import { fitRoom, markerState, roomAtlas, visibleMarker, type AtlasRoom } from "../lib/roomAtlas";
 import { markerInMapPieces } from "../lib/mapReveal";
 import { fitWorldRoom, worldAtlas, worldAtlasImageUrl, worldExtent, worldPoint, worldRoom, type WorldPiece } from "../lib/worldAtlas";
@@ -47,7 +47,8 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     const point = worldPoint(marker, room);
     return point ? [{ marker, point }] : [];
   });
-  const activeMarker = markers.find(({ marker }) => marker.id === selectedMarker)?.marker;
+  const activeLocation = markers.find(({ marker }) => marker.id === selectedMarker);
+  const activeMarker = activeLocation?.marker;
   if (selectedMarker && !activeMarker) setSelectedMarker(null);
   const imageAvailable = worldAtlasImageUrl !== null && !imageFailed;
   // Whole coverage is independent of collectible spoilers and saved visit records.
@@ -57,7 +58,7 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     <h3 className="atlas-surface-title">Pharloom atlas</h3>
     <p className="atlas-map-caption">{worldRooms.length} geographically placed scenes · {markers.length} visible item markers</p>
     {!imageAvailable && <p role="status">Room artwork is unavailable. The overlay shows measured geographical scene bounds, not room outlines.</p>}
-    <MapViewport toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && <LocationDetails key={activeMarker.id} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
+    <MapViewport toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && activeLocation && <AtlasLocationCallout key={activeMarker.id} point={activeLocation.point} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
       <defs><clipPath id={clipId}>{pieces.map((piece, i) => { const cell = worldAtlas.cells[piece.cellIndex]; return cell ? <rect key={i} x={cell.x} y={cell.y} width={cell.width} height={cell.height} /> : null; })}</clipPath></defs>
       {imageAvailable && pieces.map((piece, index) => {
         const cell = worldAtlas.cells[piece.cellIndex];

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MapViewport } from "../components/MapViewport";
 import type { AtlasRoom } from "../lib/roomAtlas";
 
@@ -54,4 +54,22 @@ describe("atlas wheel scrolling", () => {
     wheel(map, 100);
     expect(Number(map.getAttribute("viewBox")?.split(" ")[2])).toBeCloseTo(110);
   });
+});
+
+
+it("keeps normal map height stable after page scroll and respects zero dock occlusion", () => {
+  const { container } = render(<div className="app-shell"><View /></div>);
+  const panel = container.querySelector<HTMLDivElement>(".map-viewport-panel")!;
+  panel.style.setProperty("--app-dock-height", "0px");
+  const rect = vi.spyOn(panel, "getBoundingClientRect").mockReturnValue({ top: 100 } as DOMRect);
+  fireEvent(window, new Event("resize"));
+  const map = screen.getByRole("group", { name: "Test atlas" });
+  const initial = map.style.height;
+  vi.stubGlobal("scrollY", 200);
+  rect.mockReturnValue({ top: -100 } as DOMRect);
+  fireEvent(window, new Event("resize"));
+  expect(map.style.height).toBe(initial);
+  expect(initial).toBe(`${window.innerHeight - 100 - 16}px`);
+  vi.unstubAllGlobals();
+  rect.mockRestore();
 });

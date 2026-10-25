@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { MapViewportContext } from "../lib/mapViewportContext";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { fitRoom, zoomViewport, type AtlasRoom, type Viewport } from "../lib/roomAtlas";
 
 export function MapViewport({ extent, label, view, setView, children, onReset, overlay, toolbar, palette }: {
@@ -7,8 +8,30 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const canvas = useRef<SVGSVGElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [canvasHeight, setCanvasHeight] = useState<number | undefined>(undefined);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
+  const viewport = useMemo(() => ({ canvas, stage, view, fullscreen }), [view, fullscreen]);
+  useLayoutEffect(() => {
+    const element = panel.current;
+    if (!element) return;
+    const measure = () => {
+      const measuredDock = Number.parseFloat(getComputedStyle(element).getPropertyValue("--app-dock-height"));
+      const dock = Number.isFinite(measuredDock) ? measuredDock : 112;
+      const toolbar = element.querySelector(".atlas-toolbar")?.getBoundingClientRect().height ?? 0;
+      const height = Math.max(280, window.innerHeight - (element.getBoundingClientRect().top + window.scrollY) - toolbar - dock - 16);
+      setCanvasHeight(previous => previous === height ? previous : height);
+    };
+    measure();
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    resize?.observe(element);
+    const shell = element.closest(".app-shell");
+    const changes = new MutationObserver(measure);
+    if (shell) changes.observe(shell, { attributes: true, attributeFilter: ["style"] });
+    window.addEventListener("resize", measure);
+    return () => { resize?.disconnect(); changes.disconnect(); window.removeEventListener("resize", measure); };
+  }, [fullscreen]);
   const [fullscreenPending, setFullscreenPending] = useState(false);
   const fullscreenRequest = useRef(false);
   const [fullscreenError, setFullscreenError] = useState<string | null>(null);
@@ -66,8 +89,8 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
       <button aria-pressed={fullscreen} disabled={fullscreenPending} onClick={() => { void toggleFullscreen(); }}>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</button>
     </div></div>
     {fullscreenError && <p role="status">{fullscreenError}</p>}
-    <div className="atlas-map-stage">
-    <svg ref={canvas} className="room-canvas" viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} tabIndex={0} role="group" aria-label={label}
+    <div ref={stage} className="atlas-map-stage">
+    <svg ref={canvas} className="room-canvas" style={{ height: fullscreen ? "100%" : canvasHeight }} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} tabIndex={0} role="group" aria-label={label}
       onKeyDown={event => {
         if (event.target !== event.currentTarget) return;
         const actions: Record<string, () => void> = { ArrowLeft: () => pan(-.1, 0), ArrowRight: () => pan(.1, 0), ArrowUp: () => pan(0, -.1), ArrowDown: () => pan(0, .1), "+": () => zoom(.8), "=": () => zoom(.8), "-": () => zoom(1.25), Home: reset };
@@ -85,7 +108,7 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
       {children}
     </svg>
     {palette}
-    {overlay}
+    <MapViewportContext value={viewport}>{overlay}</MapViewportContext>
     </div>
   </div>;
 }

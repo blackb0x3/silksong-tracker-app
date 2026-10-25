@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AppNavigationContext } from "../lib/appNavigation";
 import { RoomMap } from "../components/RoomMap";
 import { LocationDetails } from "../components/LocationDetails";
 import empty from "./fixtures/tracking-empty.json";
@@ -31,6 +32,22 @@ const linked = roomAtlas.locations.find(marker => marker.sceneId === "Tut_02" &&
 const target = { sceneId: "Tut_02", itemId: linked.itemId! };
 
 describe("map location details", () => {
+  it("navigates linked previews to their canonical Progress target while unlinked previews retain details", () => {
+    const showProgress = vi.fn();
+    render(<AppNavigationContext.Provider value={{ showProgress, showLocation: vi.fn(), progressTarget: null, clearProgressTarget: vi.fn() }}><RoomMap target={target} /></AppNavigationContext.Provider>);
+    const canvas = screen.getByRole("group", { name: "Tut_02 scene coordinate diagram" });
+    fireEvent.click(within(canvas).getByRole("button", { name: `${unlinked.label}: unknown` }));
+    let preview = screen.getByRole("region", { name: unlinked.label });
+    expect(within(preview).queryByRole("button", { name: "View in Progress" })).not.toBeInTheDocument();
+    expect(within(preview).getByRole("button", { name: "Full details" })).toBeInTheDocument();
+    fireEvent.click(within(preview).getByRole("button", { name: "Close location preview" }));
+    fireEvent.click(within(canvas).getByRole("button", { name: `${linked.label}: unknown` }));
+    preview = screen.getByRole("region", { name: linked.label });
+    fireEvent.click(within(preview).getByRole("button", { name: "View in Progress" }));
+    expect(showProgress).toHaveBeenCalledWith(linked.itemId);
+    expect(screen.queryByRole("region", { name: linked.label })).not.toBeInTheDocument();
+  });
+
   it.each(["scene", "world"])("opens both linked and unlinked %s icons directly, restoring SVG focus", mode => {
     render(<RoomMap target={target} />);
     fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Tut_02" } });
@@ -40,6 +57,11 @@ describe("map location details", () => {
       const icon = within(canvas).getByRole("button", { name: `${marker.label}: unknown` });
       icon.focus();
       fireEvent.click(icon);
+      const preview = screen.getByRole("region", { name: marker.label });
+      expect(canvas.closest(".map-viewport-panel")).toContainElement(preview);
+      const expand = within(preview).getByRole("button", { name: "Full details" });
+      expand.focus();
+      fireEvent.click(expand);
       const dialog = screen.getByRole("dialog", { name: marker.label });
       expect(canvas.closest(".map-viewport-panel")).toContainElement(dialog);
       expect(within(dialog).getByText("Scene")).toBeInTheDocument();
@@ -52,6 +74,8 @@ describe("map location details", () => {
       }
       fireEvent.click(within(dialog).getByRole("button", { name: "Close location details" }));
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(within(preview).getByRole("button", { name: "Full details" })).toHaveFocus();
+      fireEvent.click(within(preview).getByRole("button", { name: "Close location preview" }));
       expect(icon).toHaveFocus();
     }
   }, 20000);
@@ -63,9 +87,9 @@ describe("map location details", () => {
     const icon = within(canvas).getByRole("button", { name: `${unlinked.label}: unknown` });
     icon.focus();
     fireEvent.keyDown(icon, { key: " " });
-    const dialog = screen.getByRole("dialog", { name: unlinked.label });
-    fireEvent(dialog, new Event("cancel", { cancelable: true }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    const preview = screen.getByRole("region", { name: unlinked.label });
+    fireEvent.keyDown(preview, { key: "Escape" });
+    expect(screen.queryByRole("region", { name: unlinked.label })).not.toBeInTheDocument();
     expect(icon).toHaveFocus();
     const summary = screen.getByText(mode === "world" ? "Accessible atlas marker list" : "Accessible marker list");
     const list = summary.closest("details")!;
@@ -74,26 +98,28 @@ describe("map location details", () => {
     const button = within(list).getByRole("button", { name: mode === "world" ? new RegExp(`^${unlinked.label} —`) : unlinked.label });
     button.focus();
     fireEvent.click(button);
-    expect(screen.getByRole("dialog", { name: unlinked.label })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Close location details" }));
+    expect(screen.getByRole("region", { name: unlinked.label })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close location preview" }));
     expect(button).toHaveFocus();
   }, 20000);
   it("closes filtered details and does not reopen them when the filter is restored", () => {
     const view = render(<preferences.Provider value={defaults}><RoomMap target={target} /></preferences.Provider>);
     fireEvent.click(screen.getByRole("button", { name: `${unlinked.label}: unknown` }));
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: unlinked.label })).toBeInTheDocument();
     view.rerender(<preferences.Provider value={{ ...defaults, mapCategories: ["category.none"] }}><RoomMap target={target} /></preferences.Provider>);
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: unlinked.label })).not.toBeInTheDocument();
     view.rerender(<preferences.Provider value={defaults}><RoomMap target={target} /></preferences.Provider>);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: unlinked.label })).not.toBeInTheDocument();
   });
   it("closes details when the selected save generation changes", () => {
     const snapshot = trackingSnapshotSchema.parse(empty);
     const view = render(<tracking.Provider value={snapshot}><RoomMap target={target} /></tracking.Provider>);
     fireEvent.click(screen.getByRole("button", { name: `${unlinked.label}: unknown` }));
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: unlinked.label })).toBeInTheDocument();
     view.rerender(<tracking.Provider value={{ ...snapshot, generation: snapshot.generation + 1 }}><RoomMap target={target} /></tracking.Provider>);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: unlinked.label })).not.toBeInTheDocument();
   });
   it("updates optional saved progress without hiding location details after rollback", () => {
     const progress = savedProgressSchema.parse({ gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: null }, visitedScenesKnown: false, visitedSceneIds: [], rooms: [], items: [{ id: linked.itemId, acquired: "yes", quantity: null }] });

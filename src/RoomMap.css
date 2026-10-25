@@ -65,3 +65,16 @@
 .atlas-secondary-controls fieldset { display: flex; gap: .4rem; border: 0; margin: 0; padding: 0; }
 .atlas-secondary-controls legend { color: var(--accent); font-size: .7rem; }
 .atlas-secondary-controls fieldset label { font-size: .75rem; }
+
+.app-view-room-atlas .page-header { margin-bottom: .65rem; }
+.room-atlas .atlas-surface-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.room-atlas .atlas-map-caption { margin-block: 0 .4rem; }
+.atlas-location-callout { position: absolute; z-index: var(--layer-callout, 20); width: min(23rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); overflow: auto; border-radius: .3rem; box-shadow: 0 .5rem 2rem #0009; }
+.atlas-location-callout .detail-panel { margin: 0; padding: .8rem; border: 1px solid var(--accent); }
+.atlas-location-callout .detail-panel-heading h3 { font: 1.05rem var(--font-label); margin: 0; }
+.atlas-location-callout .detail-content { font-size: .85rem; }
+.atlas-location-callout .detail-content dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .6rem; margin-block: .6rem; }
+.atlas-location-callout .detail-content dd { margin: 0; }
+.atlas-callout-actions { display: flex; flex-wrap: wrap; gap: .4rem; padding-top: .4rem; }
+.atlas-callout-actions button { font-size: .8rem; padding: .35rem .5rem; }
+@media(max-width:720px) { .atlas-location-callout { width: calc(100% - 1.5rem); max-height: min(22rem, calc(100% - 1.5rem)); } }

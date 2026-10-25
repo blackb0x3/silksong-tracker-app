@@ -5,7 +5,7 @@ import { MapCategoryFilters } from "./MapCategoryFilters";
 import { markerGlyph, markerTypeVisible } from "../lib/atlasMarkerTypes";
 import { markerInMapPieces, pieceRooms, unlockedMapPieces } from "../lib/mapReveal";
 import { worldPoint, type WorldPiece } from "../lib/worldAtlas";
-import { LocationDetails } from "./LocationDetails";
+import { AtlasLocationCallout } from "./AtlasLocationCallout";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useTrackingSnapshot } from "../hooks/useTrackingSnapshot";
 import { inBounds, markerState, roomAtlas, visibleMarker, visitedState, type AtlasRoom } from "../lib/roomAtlas";
@@ -41,7 +41,7 @@ function RoomCanvas({ room, spoilers, status, acts, showBounds, pieces, toolbar,
   return <div className="room-canvas-panel">
     <h3 className="atlas-surface-title">{sceneDisplayName(room.id)}</h3><p className="atlas-map-caption">Scene bounds: {room.width} × {room.height}. Visit record: {visitedState(room.id, progress) === "yes" ? "Visited" : visitedState(room.id, progress) === "no" ? "Not recorded as visited" : "Unknown"}.</p>
     {!artworkAvailable && <p role="status">No map artwork is available for this scene. Showing its measured bounds and verified item coordinates.</p>}
-    <MapViewport toolbar={toolbar} palette={palette} extent={room} label={`${room.id} scene coordinate diagram`} view={view} setView={setView} onReset={() => setView(fitSceneMap(room))} overlay={selected && <LocationDetails key={selected.id} marker={selected} progress={progress} close={() => setSelectedId(null)} />}>
+    <MapViewport toolbar={toolbar} palette={palette} extent={room} label={`${room.id} scene coordinate diagram`} view={view} setView={setView} onReset={() => setView(fitSceneMap(room))} overlay={selected && <AtlasLocationCallout key={selected.id} point={{ x: selected.x, y: room.height - selected.y }} marker={selected} progress={progress} close={() => setSelectedId(null)} />}>
       <defs><clipPath id={clipId}>{cells.map(cell => <rect key={cell.key} x={cell.x} y={cell.y} width={cell.width} height={cell.height} />)}</clipPath></defs>
       <SceneMapLayer room={room} pieces={pieces} onError={() => setArtworkFailed(true)} />
       {(showBounds || !artworkAvailable) && <rect clipPath={pieces ? `url(#${clipId})` : undefined} x={0} y={0} width={room.width} height={room.height} className="scene-bounds" />}
