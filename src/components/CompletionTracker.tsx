@@ -6,6 +6,7 @@ import { useWideInspector } from "../hooks/useWideInspector";
 import { concealed, gameMode, formatPlayTime, matchesFilters, goalCounts, unavailableAlternative } from "../lib/progressSelectors";
 import { ItemDetails, ItemDetailsPanel } from "./ItemDetails";
 import { ProgressCategory } from "./ProgressCategory";
+import { RecentItems } from "./RecentItems";
 import { ProgressSidebar } from "./ProgressSidebar";
 import { HeaderActions } from "./PageHeader";
 import { HeaderActionsContext } from "../lib/headerActions";
@@ -69,7 +70,7 @@ export function CompletionTracker({ showLocation }: { showLocation?: (sceneId: s
       })}</div>
       {!matching.some(entry => categories.some(category => category.id === entry.categoryId)) && <p role="status">No records match these filters.</p>}
       <a className="progress-back-top" href="#collection-top">Back to top</a>
-    </div><ProgressSidebar states={states} wishes={visible.filter(entry => catalog.categories.find(category => category.id === entry.categoryId)?.section === "Wishes" && entry.rules.some(rule => rule.kind === "quest") && states.get(entry.id)?.active === "yes" && states.get(entry.id)?.acquired !== "yes")} journal={visible.filter(entry => catalog.categories.find(category => category.id === entry.categoryId)?.section === "Journal" && entry.rules.some(rule => rule.kind === "journal") && states.get(entry.id)?.discovered === "yes")} encounters={visible.filter(entry => catalog.categories.find(category => category.id === entry.categoryId)?.section === "Encounters")} select={select} showSection={setSection} inspector={inspector} /></div>
+    </div><ProgressSidebar recentItems={<RecentItems key={generation} snapshot={snapshot} visibleEntries={visible} select={select} />} states={states} wishes={visible.filter(entry => catalog.categories.find(category => category.id === entry.categoryId)?.section === "Wishes" && entry.rules.some(rule => rule.kind === "quest") && states.get(entry.id)?.active === "yes" && states.get(entry.id)?.acquired !== "yes")} journal={visible.filter(entry => catalog.categories.find(category => category.id === entry.categoryId)?.section === "Journal" && entry.rules.some(rule => rule.kind === "journal") && states.get(entry.id)?.discovered === "yes")} encounters={visible.filter(entry => catalog.categories.find(category => category.id === entry.categoryId)?.section === "Encounters")} select={select} showSection={setSection} inspector={inspector} /></div>
     {selected && !wide && <ItemDetails key={`${generation}:${selected.id}`} entry={selected} progress={progress} close={() => setSelection(null)} showLocation={goToLocation} />}
   </div>;
 }

@@ -135,11 +135,24 @@ mod tests {
                 slot: 2,
             });
         }
+        let project = |dash| {
+            super::super::decoder::project(
+                &serde_json::json!({"playerData":{"version":"1.0.30000","hasDash":dash},"sceneData":{}}),
+            )
+        };
+        state.apply(2, Ok(project(false)?), 1)?;
+        state.apply(2, Ok(project(true)?), 2)?;
+        assert_eq!(state.snapshot()?.recent_items.rows.len(), 1);
         assert!(matches!(
             state.reset("selected_cache", 1),
             Err("selection_changed")
         ));
-        assert_eq!(fs::read(directory.join("profiles/456-2.json"))?, b"keep");
+        // The stale confirmation retains both the accepted cache and observation feed.
+        assert!(directory.join("profiles/456-2.json").exists());
+        assert_eq!(state.snapshot()?.recent_items.rows.len(), 1);
+        let reset = state.reset("selected_cache", 2)?;
+        assert!(!reset.recent_items.ready);
+        assert!(reset.recent_items.rows.is_empty());
         fs::remove_dir_all(directory)?;
         Ok(())
     }

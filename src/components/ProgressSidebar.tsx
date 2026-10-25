@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { catalog, type CatalogEntry } from "../lib/catalog";
 import type { SavedProgress } from "../lib/ipc";
-export function ProgressSidebar({ wishes, journal, encounters, states, select, showSection, inspector }: {
+export function ProgressSidebar({ wishes, journal, encounters, states, select, showSection, inspector, recentItems }: {
   wishes: CatalogEntry[]; journal: CatalogEntry[]; encounters: CatalogEntry[];
   states: ReadonlyMap<string, SavedProgress["items"][number]>; select: (entry: CatalogEntry) => void;
-  showSection: (section: string) => void; inspector: ReactNode;
+  showSection: (section: string) => void; inspector: ReactNode; recentItems: ReactNode;
 }) {
   return <aside className="progress-secondary" aria-label="Quests, journal and detailed view">
+    {recentItems}
     <h2 className="instrument-heading">Quests & journal</h2>
     <section className="instrument-panel progress-activity"><h3>Active wishes</h3>
       {wishes.length ? <ul>{wishes.slice(0, 3).map(entry => <li key={entry.id}><button onClick={() => select(entry)}><span>{entry.label}</span><span className="activity-state">Active</span></button></li>)}</ul> : <p className="muted">No active wishes visible with these filters.</p>}
