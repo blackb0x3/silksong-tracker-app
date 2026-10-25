@@ -30,9 +30,9 @@ afterEach(() => {
   if (showModal) Object.defineProperty(HTMLDialogElement.prototype, "showModal", showModal); else Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
   if (closeDialog) Object.defineProperty(HTMLDialogElement.prototype, "close", closeDialog); else Reflect.deleteProperty(HTMLDialogElement.prototype, "close");
 });
-it("keeps game percentage separate from catalog counts and expands desktop inspector to full details", () => {
+it("leaves global stats to the dock and expands desktop inspector to full details", () => {
   render(<Preferences><trackingContext.Provider value={snapshot}><CompletionTracker /></trackingContext.Provider></Preferences>);
-  expect(within(screen.getByRole("region", { name: "Summary and stats" })).getByText("12.5%")).toBeInTheDocument();
+  expect(screen.queryByRole("region", { name: "Summary and stats" })).not.toBeInTheDocument();
   const card = within(screen.getByRole("region", { name: abilityCategory.label })).getByRole("button", { name: `${ability.label}: Completed` });
   card.focus(); fireEvent.click(card);
   const panel = screen.getByRole("region", { name: ability.label });

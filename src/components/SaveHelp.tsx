@@ -12,10 +12,10 @@ export function SaveHelp() {
     catch { setCopyState("failed"); }
   };
   return <section className="help-page" aria-label="Help and references">
-    <HeaderActions><nav className="help-header-navigation instrument-panel" aria-label="Help topics"><span className="instrument-badge">Offline guide</span><p>Jump to a topic</p><div><a href="#save-help-heading">Using the tracker</a><a href="#save-platform-heading">Save location & platform</a><a href="#save-privacy-heading">Data & privacy</a><a href="#reference-heading">About & references</a></div></nav></HeaderActions>
+    <HeaderActions><nav className="help-header-navigation instrument-panel" aria-label="Help topics"><div><a href="#save-help-heading">Using the tracker</a><a href="#save-platform-heading">Save location & platform</a><a href="#save-privacy-heading">Data & privacy</a><a href="#reference-heading">About & references</a></div></nav></HeaderActions>
     <div className="help-layout"><section className="help-instructions instrument-panel" aria-labelledby="save-help-heading">
     <h2 id="save-help-heading" tabIndex={-1} className="instrument-heading"><span aria-hidden="true">01 / </span>Help & instructions</h2>
-    <h3>Automatic saved-progress tracker</h3>
+    <h3>Silksong Tracker · Offline companion</h3>
     <p>Choose your Steam account and save slot through <strong>Save settings</strong> in the bottom status strip. The tracker remembers your choice and reads changes after Silksong writes them to disk.</p>
     <ol className="help-steps">
       <li><strong>Progress</strong><span>Browse saved collection goals, wishes and journal records. Search and filter without changing your game save.</span></li>

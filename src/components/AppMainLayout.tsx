@@ -16,7 +16,7 @@ import "../AppShell.css";
 import "../TrackedMode.css";
 import { trackedMode } from "../lib/trackedMode";
 
-const titles: Record<AppTab, string> = { Progress: "Progress overview", "Room atlas": "Silksong Tracker", "Save data": "Save data", Help: "Help & references" };
+const titles: Record<AppTab, string> = { Progress: "Progress overview", "Room atlas": "Pharloom atlas", "Save data": "Save data", Help: "Help & references" };
 export function AppMainLayout() {
   const [tab, setTab] = useState<AppTab>("Progress");
   const [mapTarget, setMapTarget] = useState<{ sceneId: string; itemId: string } | null>(null);
@@ -34,7 +34,7 @@ export function AppMainLayout() {
   return <AppNavigationContext value={navigation}><HeaderActionsContext value={actionsHost}><div className="tracked-save-theme" data-save-theme={mode.theme}>
     <SavedStatusDock onHeightChange={setDockHeight} active={tab} navigate={setTab} openSettings={() => setSettingsOpen(true)} />
     <main className={`app-shell app-view-${tab.replaceAll(" ", "-").toLowerCase()}`} style={{ paddingBottom: dockHeight + 32, "--app-dock-height": `${dockHeight}px` } as CSSProperties}>
-      <PageHeader title={titles[tab]} subtitle={tab === "Room atlas" ? "Offline companion" : "Silksong Tracker · Offline companion"} actionsRef={setActionsHost} />
+      <PageHeader title={titles[tab]} actionsRef={setActionsHost} />
       <div className="tab-content" aria-labelledby="app-page-title">
         {!snapshot?.selection && <TrackingPanel />}
         {tab === "Progress" && <CompletionTracker showLocation={showLocation} />}

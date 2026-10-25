@@ -104,7 +104,7 @@ it("shares the selected full palette and explicit mode across every tab and sett
   render(<AppMainLayout />);
   for (const tab of ["Progress", "Atlas", "Save data", "Help"]) {
     fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: tab }));
-    expect(screen.getByLabelText("Tracked save mode")).toHaveTextContent("Steel SoulTracked save · Slot 2");
+    expect(screen.getByLabelText("Tracked save mode")).toHaveTextContent("Slot 2 · Watching saved progress · Steel Soul");
     expect(screen.getByRole("main").parentElement).toHaveAttribute("data-save-theme", "steel-soul");
     expect(screen.getByRole("status")).toHaveTextContent("Steel Soul");
   }

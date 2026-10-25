@@ -27,7 +27,7 @@ export function SaveInspection() {
   const importFile = (file: File | undefined) => { if (file && !busy) void run(() => inspectFile(file, format)); };
   return <section className="save-workbench" aria-label="Local save inspection">
     <HeaderActions inlineFallback><div className="inspection-header-workspace instrument-panel">
-    <div className="inspection-header-title"><h2 id="inspection-heading" className="instrument-heading">Inspect a save locally</h2><span className="instrument-badge">Read-only · On this device</span></div>
+    <h2 id="inspection-heading" className="sr-only">Inspect a save locally</h2>
     <div className="inspection-input-panel" aria-labelledby="inspection-heading">
     <button className="button-primary inspect-primary" disabled={busy || !snapshot?.selection} onClick={() => { void run(inspectSelected); }}>Inspect tracked save</button>{" "}
     <label htmlFor="import-format">Import format</label>{" "}
