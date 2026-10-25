@@ -13,7 +13,7 @@ Store the results of every research or spike ticket in this repository-root dire
 
 Create reports when results exist; this directory guide does not indicate that any research ticket has been completed. Future research/spike tickets must follow the same convention.
 
-## Research results — 24 October 2026
+## Research results — 24–25 October 2026
 
 | Ticket | Report | Decision |
 | --- | --- | --- |
@@ -23,5 +23,6 @@ Create reports when results exist; this directory guide does not indicate that a
 | R04 | [Decoding boundaries](R04-establish-save-decoding-and-version-boundaries.md) | Complete; 21 synthetic checks plus user-validated real snapshot; store/build scope limited |
 | R05 | [Freshness](R05-prove-freshness-of-item-and-world-discovery-signals.md) | Complete for scoped persisted MVP; real snapshots plus four deterministic robustness checks, production timing unmeasured |
 | R06 | [Reference behavior](R06-verify-save-dependent-tracker-behavior.md) | Complete synthetic browser inspection; real game compatibility unproven |
+| R07 | [Recently recorded items](R07-recent-saved-item-observations.md) | Feasible as bounded in-session saved observations; nine synthetic policy checks; implementation proposed, not added |
 
 Negative research results do not satisfy positive downstream support prerequisites. The initial reports predate production integration. The subsequent authorized implementation adds remembered Windows Steam selection, bounded decoding and persisted refresh for the observed save schema; see the project README for current scope. No real map content pipeline or imported game assets have been added.
