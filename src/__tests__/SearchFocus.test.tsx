@@ -5,6 +5,7 @@ import { RoomMap } from "../components/RoomMap";
 import { DetailsPanel } from "../components/DetailsPanel";
 import { CompletionTracker } from "../components/CompletionTracker";
 import { catalog } from "../lib/catalog";
+import type * as RoomAtlasModule from "../lib/roomAtlas";
 import { HeaderActionsContext } from "../lib/headerActions";
 import { uiPreferencesSchema, type UiPreferences } from "../lib/ipc";
 
@@ -14,6 +15,16 @@ const revisionContext = createContext(1);
 vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => useContext(prefsContext) }));
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { generation: 1, revision: useContext(revisionContext), progress: null }, unavailable: false }) }));
 vi.mock("../hooks/useWideInspector", () => ({ useWideInspector: () => true }));
+// Focus lifecycle needs a selected scene and an alternative, not the entire
+// game dataset. Keep real map components and marker/search behavior intact.
+vi.mock("../lib/roomAtlas", async importOriginal => {
+  const actual = await importOriginal<typeof RoomAtlasModule>();
+  const scenes = new Set(["Tut_01", "Tut_02"]);
+  return { ...actual, roomAtlas: { ...actual.roomAtlas,
+    rooms: actual.roomAtlas.rooms.filter(room => scenes.has(room.id)),
+    locations: actual.roomAtlas.locations.filter(marker => scenes.has(marker.sceneId)),
+  } };
+});
 function Preferences({ children }: { children: ReactNode }) {
   const [value, setValue] = useState(defaults);
   return <prefsContext.Provider value={{ value, update: change => setValue(previous => ({ ...previous, ...change })), loaded: false, error: false }}>{children}</prefsContext.Provider>;
