@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
+import { reviewedCollectibleItemId } from './lib/reviewed-collectible-links.mjs';
 
 const revision = 'ebcc2e9bda3c84ba3529d982d429a724b94597eb';
 const source = resolve(process.argv[2] ?? '');
@@ -121,6 +122,12 @@ for (const m of marks) {
     x:previous?.x ?? +x.toFixed(6), y:previous?.y ?? +y.toFixed(6), worldPosition:{x:point.x,y:point.y}, typeId:typeId(m.layer), localPosition:localPosition || !!previous, precision:explicitPoint ? 'point' : 'scene',
     ...(m.act ? { acts:[String(m.act)] } : {}), ...(m.layer === 'beast' ? { population:m.n ?? 1 } : {}),
   });
+}
+// Reviewed quest rewards share a quest rule with a task; preserve marker identity/position.
+for (const location of locations) {
+  const mark = marks.find(mark => mark.key === location.sourceKey);
+  const reviewed = reviewedCollectibleItemId(location.id, location.sourceKey, mark && sourceCheck(mark), entries);
+  if (reviewed) location.itemId = reviewed;
 }
 // Remembered catalog-level type choices still enable their more specific map families.
 for (const type of types) {
