@@ -32,7 +32,7 @@ fn valid(cache: &CachedProgress, selection: &Selection) -> bool {
     ];
     cache.version == 1
         && &cache.selection == selection
-        && p.game_version == "1.0.30000"
+        && super::decoder::supports_version(&p.game_version)
         && cache.last_success_at <= 8_640_000_000_000_000
         && counts.iter().all(|n| n.is_none_or(|v| v <= MAX))
         && p.summary
@@ -121,6 +121,34 @@ pub fn write(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn observed_schema_versions_round_trip_and_unknown_versions_are_rejected()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let directory =
+            std::env::temp_dir().join(format!("silksong-cache-versions-{}", std::process::id()));
+        let selection = Selection {
+            account: "123".into(),
+            slot: 1,
+        };
+        for version in ["1.0.29315", "1.0.30000"] {
+            let progress = super::super::decoder::project(
+                &serde_json::json!({"playerData":{"version":version},"sceneData":{}}),
+            )?;
+            write(&directory, &selection, &progress, 10)?;
+            assert_eq!(
+                read(&directory, &selection)?.map(|cache| cache.progress),
+                Some(progress.clone())
+            );
+            let mut unsupported = progress;
+            unsupported.game_version = "1.0.29316".into();
+            assert_eq!(
+                write(&directory, &selection, &unsupported, 11),
+                Err("cache_error")
+            );
+        }
+        fs::remove_dir_all(directory)?;
+        Ok(())
+    }
     #[test]
     fn caches_are_partitioned_and_corruption_is_preserved() -> Result<(), Box<dyn std::error::Error>>
     {

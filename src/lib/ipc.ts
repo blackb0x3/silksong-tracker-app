@@ -60,7 +60,7 @@ export const mapRevealSchema = z.strictObject({
 });
 export type MapReveal = z.infer<typeof mapRevealSchema>;
 export const savedProgressSchema = z.strictObject({
-  gameVersion: z.literal("1.0.30000"),
+  gameVersion: z.enum(["1.0.29315", "1.0.30000"]),
   summary: z.strictObject({
     completionPercentage: z.number().finite().nonnegative().nullable(),
     playTime: z.number().finite().nonnegative().nullable(),

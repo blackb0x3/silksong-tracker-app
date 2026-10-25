@@ -3,6 +3,18 @@ import { trackingSnapshotSchema } from "../lib/ipc";
 import empty from "./fixtures/tracking-empty.json";
 
 describe("tracking IPC", () => {
+  it("accepts both observed save schemas through tracking and inspection, retaining the version", () => {
+    const progress = { visitedScenesKnown: false, visitedSceneIds: [], summary: { completionPercentage: 90.5, playTime: 12345, rosaries: 123, shellShards: 456, permadeathMode: 0 }, items: [], rooms: [] };
+    for (const gameVersion of ["1.0.29315", "1.0.30000"]) {
+      const input = { ...progress, gameVersion };
+      expect(trackingSnapshotSchema.parse({ ...empty, selection: { account: "123", slot: 1 }, selectionSource: "explicit", health: "watching", freshness: "saved", lastSuccessAt: 1000, progress: input }).progress?.gameVersion).toBe(gameVersion);
+      expect(inspectionSchema.parse({ selection: null, generation: null, json: "{}", supported: true, progress: input }).progress?.gameVersion).toBe(gameVersion);
+    }
+    for (const gameVersion of ["1.0.29316", "future", null, 29315]) {
+      expect(savedProgressSchema.safeParse({ ...progress, gameVersion }).success).toBe(false);
+    }
+    expect(savedProgressSchema.safeParse({ ...progress, gameVersion: "1.0.29315", summary: { ...progress.summary, rosaries: "123" } }).success).toBe(false);
+  });
   it("accepts unselected and selected saved states without claiming active identity", () => {
     expect(trackingSnapshotSchema.parse(empty)).toEqual(empty);
     expect(trackingSnapshotSchema.parse({ ...empty, selection: { account: "123", slot: 2 }, selectionSource: "remembered", health: "reading" }).selection?.slot).toBe(2);

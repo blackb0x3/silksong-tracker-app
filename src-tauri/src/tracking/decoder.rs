@@ -9,7 +9,11 @@ const HEADER: [u8; 22] = [
     0, 1, 0, 0, 0, 255, 255, 255, 255, 1, 0, 0, 0, 0, 0, 0, 0, 6, 1, 0, 0, 0,
 ];
 const KEY: &[u8; 32] = b"UKu52ePUBwetZ9wNX88o54dnfKRu0T1l";
-const VERSION: &str = "1.0.30000";
+const SUPPORTED_VERSIONS: [&str; 2] = ["1.0.29315", "1.0.30000"];
+
+pub fn supports_version(version: &str) -> bool {
+    SUPPORTED_VERSIONS.contains(&version)
+}
 const MAX_SAFE_INTEGER: u64 = 9_007_199_254_740_991;
 
 pub fn decode(bytes: &[u8]) -> Result<Progress, &'static str> {
@@ -125,9 +129,11 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
     if !root.get("sceneData").is_some_and(Value::is_object) {
         return Err("invalid_fields");
     }
-    if player.get("version").and_then(Value::as_str) != Some(VERSION) {
-        return Err("unsupported_version");
-    }
+    let version = player
+        .get("version")
+        .and_then(Value::as_str)
+        .filter(|version| supports_version(version))
+        .ok_or("unsupported_version")?;
     let play_time = nonnegative_number(player, "playTime")?;
     let mut visited_scene_ids = Vec::new();
     if let Some(visited) = player.get("scenesVisited") {
@@ -147,7 +153,7 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
         }
     }
     Ok(Progress {
-        game_version: VERSION.into(),
+        game_version: version.into(),
         summary: Summary {
             completion_percentage: nonnegative_number(player, "completionPercentage")?,
             play_time,
@@ -166,6 +172,45 @@ pub fn project(value: &Value) -> Result<Progress, &'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn older_observed_schema_decodes_without_relabeling_or_fabricating_evidence()
+    -> Result<(), Box<dyn std::error::Error>> {
+        // Synthetic Node AES fixture; contains no real player save contents.
+        let bytes = STANDARD.decode(
+            include_str!("../../../src/__tests__/fixtures/tracking-save-1.0.29315.base64").trim(),
+        )?;
+        let progress = decode(&bytes)?;
+        assert_eq!(progress.game_version, "1.0.29315");
+        assert_eq!(progress.summary.completion_percentage, Some(90.5));
+        assert_eq!(progress.summary.permadeath_mode, Some(0));
+        assert_eq!(progress.visited_scene_ids, ["Tut_02", "Bone_12"]);
+        assert_eq!(
+            progress
+                .map_reveal
+                .as_ref()
+                .and_then(|reveal| reveal.mapped_scene_ids.as_ref()),
+            Some(&vec!["Tut_02".to_owned()])
+        );
+        let mut value = decode_json(&bytes)?;
+        let newer = {
+            value["playerData"]["version"] = Value::String("1.0.30000".into());
+            project(&value)?
+        };
+        assert_eq!(progress.items, newer.items);
+        assert_eq!(progress.rooms, newer.rooms);
+        assert!(
+            progress
+                .items
+                .iter()
+                .any(|item| item.acquired == super::super::model::Fact::Unknown)
+        );
+        value["playerData"]["version"] = Value::String("1.0.29316".into());
+        assert_eq!(project(&value), Err("unsupported_version"));
+        value["playerData"]["version"] = Value::String("1.0.29315".into());
+        value["playerData"]["geo"] = Value::String("123".into());
+        assert_eq!(project(&value), Err("invalid_fields"));
+        Ok(())
+    }
     #[test]
     fn independent_node_fixture_decodes_and_preserves_unknowns()
     -> Result<(), Box<dyn std::error::Error>> {
@@ -228,9 +273,11 @@ mod tests {
             );
         }
         assert!(
-            project(&serde_json::json!({"playerData":{"version":VERSION,"geo":-1},"sceneData":{}}))
-                .is_err()
+            project(
+                &serde_json::json!({"playerData":{"version":"1.0.30000","geo":-1},"sceneData":{}})
+            )
+            .is_err()
         );
-        assert!(project(&serde_json::json!({"playerData":{"version":VERSION,"scenesVisited":[1]},"sceneData":{}})).is_err());
+        assert!(project(&serde_json::json!({"playerData":{"version":"1.0.30000","scenesVisited":[1]},"sceneData":{}})).is_err());
     }
 }
