@@ -1,0 +1,27 @@
+/* Option C: applies only to known Steel Soul progress, including cached/last-read data. */
+.tracked-save-theme { min-height: 100vh; background: var(--canvas); color: var(--text); --selected-danger-text: #ffb0a4; }
+.tracked-save-theme[data-save-theme="steel-soul"] {
+  --canvas: #101820;
+  --surface: #1b2835;
+  --surface-raised: #243747;
+  --surface-inset: #14212c;
+  --hover: #2b4354;
+  --text: #e7eef4;
+  --text-muted: #bbcbd8;
+  --accent: #b9d5e5;
+  --border: #8099a8;
+  --border-subtle: #647c8c;
+  --border-control: #8ca4b4;
+  --focus: #dfedff;
+  --selected: #314958;
+  --selected-danger-text: var(--danger);
+}
+.tracked-mode-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; width: fit-content; max-width: 100%; margin: .7rem 0 0; padding: .35rem .65rem; border: 1px solid var(--border); border-left: .25rem solid var(--accent); background: var(--surface); }
+.tracked-mode-identity strong { color: var(--accent); font-family: var(--font-label); font-size: 1.2rem; letter-spacing: .035em; }
+.tracked-mode-identity span { color: var(--text-muted); font-size: .8rem; }
+.tracked-mode-compact { margin: 0; flex: 0 1 auto; }
+.tracked-mode-compact strong { font-size: 1rem; }
+.saved-status-line .dock-mode { color: var(--accent); font-size: 1rem; font-weight: 600; }
+/* Missing text on Classic selected brown needs more contrast; keep its error hue. */
+.tracked-save-theme .progress-item[aria-pressed="true"].state-no .progress-item-state { color: var(--selected-danger-text); }
+@media (forced-colors: active) { .tracked-mode-identity { border-color: CanvasText; } }

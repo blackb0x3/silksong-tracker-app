@@ -1,3 +1,4 @@
+import { TrackedModeIdentity } from "./TrackedModeIdentity";
 import { MapViewportContext } from "../lib/mapViewportContext";
 import { useMapMarkerSize } from "../hooks/useMapMarkerSize";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -83,7 +84,7 @@ export function MapViewport({ extent, label, view, setView, children, onReset, o
   const pan = (x: number, y: number) => setView(current => ({ ...current, x: Math.max(-1000000, Math.min(1000000, current.x + current.width * x)), y: Math.max(-1000000, Math.min(1000000, current.y + current.height * y)) }));
   const reset = () => onReset ? onReset() : setView(fitRoom(extent));
   return <div ref={panel} className="map-viewport-panel">
-    <div className="atlas-toolbar instrument-toolbar">{toolbar}<div className="room-controls atlas-view-controls" aria-label="Map view controls">
+    <div className="atlas-toolbar instrument-toolbar">{fullscreen && <TrackedModeIdentity compact />}{toolbar}<div className="room-controls atlas-view-controls" aria-label="Map view controls">
       <button onClick={() => zoom(.8)} aria-label="Zoom in">+</button><button onClick={() => zoom(1.25)} aria-label="Zoom out">−</button>
       <button onClick={reset}>Fit / reset</button>
       <button onClick={() => pan(-.1, 0)} aria-label="Pan left">←</button><button onClick={() => pan(.1, 0)} aria-label="Pan right">→</button>

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { AppMainLayout } from "../components/AppMainLayout";
@@ -9,13 +10,14 @@ import empty from "./fixtures/tracking-empty.json";
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: vi.fn() }));
 vi.mock("../components/CompletionTracker", () => ({ CompletionTracker: ({ showLocation }: { showLocation: (scene: string, id: string) => void }) => {
   const navigation = useAppNavigation();
-  return <><HeaderActions><button>Progress filters</button></HeaderActions><button onClick={() => showLocation("Tut_02", "item.test")}>View on map</button><p>{navigation?.progressTarget?.itemId}</p><span aria-label="Target request">{navigation?.progressTarget?.requestId}</span><button onClick={() => navigation?.clearProgressTarget()}>Dismiss target</button></>;
+  return <><HeaderActions><button>Progress filters</button><input aria-label="Focus probe" /></HeaderActions><button onClick={() => showLocation("Tut_02", "item.test")}>View on map</button><p>{navigation?.progressTarget?.itemId}</p><span aria-label="Target request">{navigation?.progressTarget?.requestId}</span><button onClick={() => navigation?.clearProgressTarget()}>Dismiss target</button></>;
 } }));
 vi.mock("../components/RoomMap", () => ({ RoomMap: ({ target }: { target: { sceneId: string } | null }) => { const navigation = useAppNavigation(); return <><p>Map target: {target?.sceneId}</p><button onClick={() => navigation?.showProgress("item.test")}>View in Progress</button></>; } }));
 vi.mock("../components/SaveInspection", () => ({ SaveInspection: () => <p>Inspection content</p> }));
 vi.mock("../components/SaveHelp", () => ({ SaveHelp: () => <p>Help content</p> }));
 vi.mock("../components/SaveSelection", () => ({ SaveSelection: () => <p>Account and slot controls</p> }));
 vi.mock("../components/SavedProgress", () => ({ SavedProgress: () => <p>Last successful update and retry controls</p> }));
+vi.mock("../components/DetailsDialog", () => ({ DetailsDialog: ({ children }: { children: ReactNode }) => <div role="dialog">{children}</div> }));
 vi.mock("../components/TrackingPanel", () => ({ TrackingPanel: () => <p>First selection controls</p> }));
 
 it("keeps navigation, target callbacks and header action ownership across tabs", () => {
@@ -92,4 +94,53 @@ it("moves an oversized dock into document flow and restores fixed space after re
   expect(document.documentElement.style.getPropertyValue("--dock-reserve")).toBe("");
   bounds.mockRestore();
   vi.unstubAllGlobals();
+});
+
+function modeSnapshot(mode: number | null, extra = {}) {
+  return trackingSnapshotSchema.parse({ ...empty, selection: { account: "123", slot: 2 }, selectionSource: "explicit", health: "watching", freshness: "saved", lastSuccessAt: 1000, progress: { gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: mode }, visitedScenesKnown: false, visitedSceneIds: [], items: [], rooms: [] }, ...extra });
+}
+it("shares the selected full palette and explicit mode across every tab and settings", () => {
+  vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot: modeSnapshot(1), unavailable: false });
+  render(<AppMainLayout />);
+  for (const tab of ["Progress", "Atlas", "Save data", "Help"]) {
+    fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: tab }));
+    expect(screen.getByLabelText("Tracked save mode")).toHaveTextContent("Steel SoulTracked save · Slot 2");
+    expect(screen.getByRole("main").parentElement).toHaveAttribute("data-save-theme", "steel-soul");
+    expect(screen.getByRole("status")).toHaveTextContent("Steel Soul");
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+  expect(screen.getByRole("dialog").closest("[data-save-theme]")).toHaveAttribute("data-save-theme", "steel-soul");
+});
+it("updates accepted mode without remounting inputs and clears it on selection change", () => {
+  vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot: modeSnapshot(0), unavailable: false });
+  const view = render(<AppMainLayout />);
+  const input = screen.getByLabelText<HTMLInputElement>("Focus probe");
+  input.focus(); fireEvent.change(input, { target: { value: "needle" } }); input.setSelectionRange(2, 2);
+  for (const mode of [1, null, 9, 0]) {
+    vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot: modeSnapshot(mode), unavailable: false });
+    view.rerender(<AppMainLayout />);
+    expect(screen.getByLabelText("Focus probe")).toBe(input);
+    expect(input).toHaveFocus(); expect(input.selectionStart).toBe(2);
+    expect(screen.getByRole("main").parentElement).toHaveAttribute("data-save-theme", mode === 1 ? "steel-soul" : "default");
+    expect(screen.getByLabelText("Tracked save mode")).toHaveTextContent(mode === 1 ? "Steel Soul" : mode === 0 ? "Classic" : "Mode unknown");
+  }
+  vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot: modeSnapshot(1, { selection: null, selectionSource: "none", generation: 2, progress: null, freshness: "none", lastSuccessAt: null }), unavailable: false });
+  view.rerender(<AppMainLayout />);
+  expect(screen.getByRole("main").parentElement).toHaveAttribute("data-save-theme", "default");
+  expect(screen.getByLabelText("Tracked save mode")).toHaveTextContent("No tracked save");
+});
+it("qualifies cached and disconnected mode and leaves live text stable on ordinary polls", () => {
+  let snapshot = modeSnapshot(1, { freshness: "cached", health: "reading" });
+  vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot, unavailable: false });
+  const view = render(<AppMainLayout />);
+  expect(screen.getByLabelText("Tracked save mode")).toHaveTextContent("Cached progress");
+  snapshot = { ...snapshot, freshness: "saved", health: "unsupported" };
+  vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot, unavailable: true });
+  view.rerender(<AppMainLayout />);
+  expect(screen.getByLabelText("Tracked save mode")).toHaveTextContent("Last read progress");
+  const status = screen.getByRole("status"); const modeText = status.querySelector(".dock-mode")?.firstChild;
+  vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot: { ...snapshot, revision: 99 }, unavailable: true });
+  view.rerender(<AppMainLayout />);
+  expect(screen.getAllByRole("status")).toHaveLength(1);
+  expect(status.querySelector(".dock-mode")?.firstChild).toBe(modeText);
 });

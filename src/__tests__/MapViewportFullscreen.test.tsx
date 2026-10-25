@@ -41,6 +41,7 @@ describe("atlas fullscreen toggle", () => {
     await waitFor(() => expect(exitButton).toBeEnabled());
     expect(exitButton).toHaveAttribute("aria-pressed", "true");
     expect(document.fullscreenElement).toBe(api.panel);
+    expect(screen.getByLabelText("Tracked save mode").closest(".map-viewport-panel")).toBe(api.panel);
     fireEvent.click(exitButton);
     await waitFor(() => expect(screen.getByRole("button", { name: "Fullscreen" })).toBeEnabled());
     expect(document.fullscreenElement).toBeNull();

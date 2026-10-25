@@ -1,3 +1,4 @@
+import { TrackedModeIdentity } from "../components/TrackedModeIdentity";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { SaveInspection } from "../components/SaveInspection";
@@ -6,7 +7,7 @@ import { inspectSelected } from "../lib/ipc";
 vi.mock("../lib/inspection", () => ({ inspectFile: vi.fn() }));
 vi.mock("../lib/ipc", () => ({ inspectSelected: vi.fn(), inspectSave: vi.fn(), exportInspection: vi.fn(), resetTracking: vi.fn() }));
 vi.mock("../lib/trackingStore", () => ({ trackingStore: { accept: vi.fn() } }));
-vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { selection: { account: "123", slot: 2 }, generation: 1 }, unavailable: false }) }));
+vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { selection: { account: "123", slot: 2 }, generation: 1, health: "watching", freshness: "saved", progress: { summary: { permadeathMode: 1 } } }, unavailable: false }) }));
 it("inspects only on request and preserves previous valid inspection after failure", async () => {
   vi.mocked(inspectSelected).mockResolvedValueOnce({ selection: { account: "123", slot: 2 }, generation: 1, supported: false, progress: null, json: '{"test":"original fixture"}' }).mockRejectedValueOnce("invalid_save");
   render(<SaveInspection />);
@@ -48,4 +49,14 @@ it("keeps the workbench keyboard actions disabled while reading and bounds only 
   expect(screen.getByText(/Preview limited to/)).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Copy inspected JSON" })).toBeEnabled();
   expect(screen.getByRole("button", { name: "Clear inspection" })).toBeEnabled();
+});
+
+it("keeps tracked Steel Soul identity when an imported file describes Classic mode", async () => {
+  const json = '{"playerData":{"permadeathMode":0}}';
+  vi.mocked(inspectFile).mockResolvedValue({ selection: null, generation: null, supported: false, progress: null, json });
+  render(<><TrackedModeIdentity /><SaveInspection /></>);
+  fireEvent.change(screen.getByLabelText("Import format"), { target: { value: "json" } });
+  fireEvent.drop(screen.getByLabelText("Choose or drop a file to inspect"), { dataTransfer: { files: [new File([json], "synthetic.json")] } });
+  expect(await screen.findByLabelText("Decoded save JSON")).toHaveValue(json);
+  expect(screen.getByLabelText("Tracked save mode")).toHaveTextContent("Steel SoulTracked save · Slot 2");
 });

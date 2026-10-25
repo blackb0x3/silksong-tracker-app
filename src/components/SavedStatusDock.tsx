@@ -5,6 +5,8 @@ import { formatPlayTime, gameMode, goalCounts } from "../lib/progressSelectors";
 import type { AppTab } from "../lib/appNavigation";
 import type { TrackingSnapshot } from "../lib/ipc";
 
+import { trackedMode } from "../lib/trackedMode";
+
 const labels: Record<TrackingSnapshot["health"], string> = {
   choose_slot: "Choose a save", reading: "Reading saved progress", watching: "Watching saved progress",
   missing: "Selected save missing", stale: "Read failed · retrying", unsupported: "Unsupported save or platform",
@@ -35,12 +37,13 @@ export function SavedStatusDock({ active, navigate, openSettings, onHeightChange
   }, [onHeightChange]);
   const { snapshot, unavailable } = useTrackingSnapshot();
   const progress = snapshot?.progress;
+  const identity = trackedMode(snapshot, unavailable);
   const mode = gameMode(progress?.summary.permadeathMode);
   const counts = useMemo(() => goalCounts(catalog.entries.filter(entry => entry.mode === "all" || mode === "unknown" || entry.mode === mode), new Map(progress?.items.map(item => [item.id, item]))), [progress, mode]);
   const status = unavailable ? "Tracker connection unavailable" : snapshot ? labels[snapshot.health] : "Connecting to saved progress";
   const number = (value: number | null | undefined) => value == null ? "Unknown" : value.toLocaleString();
   return <footer ref={footer} className={`saved-status-dock${inFlow ? " saved-status-dock-in-flow" : ""}`}>
-    <div className="saved-status-line"><p role="status">{snapshot?.selection ? `Slot ${snapshot.selection.slot} · ` : ""}{status}{snapshot?.freshness === "cached" ? " · Cached progress" : ""}</p><button onClick={openSettings}>Save settings</button></div>
+    <div className="saved-status-line"><p role="status">{snapshot?.selection ? `Slot ${snapshot.selection.slot} · ` : ""}{status} · <strong className="dock-mode">{identity.label}</strong>{identity.context === "Last read progress" && " · Last read progress"}{snapshot?.freshness === "cached" ? " · Cached progress" : ""}</p><button onClick={openSettings}>Save settings</button></div>
     <div className="dock-instruments">
       <dl className="dock-stats"><div><dt>Game</dt><dd>{progress?.summary.completionPercentage == null ? "Unknown" : `${number(progress.summary.completionPercentage)}%`}</dd></div><div><dt>Saved play</dt><dd>{formatPlayTime(progress?.summary.playTime ?? null)}</dd></div><div><dt>Rosaries</dt><dd>{number(progress?.summary.rosaries)}</dd></div></dl>
       <nav className="navigation-dock" aria-label="Main navigation">{tabs.map(tab => <button key={tab} aria-current={active === tab ? "page" : undefined} onClick={() => navigate(tab)}>{tab === "Room atlas" ? "Atlas" : tab}</button>)}</nav>

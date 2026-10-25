@@ -13,6 +13,8 @@ import { HeaderActionsContext } from "../lib/headerActions";
 import { AppNavigationContext, type AppTab, type ProgressTarget } from "../lib/appNavigation";
 import { useTrackingSnapshot } from "../hooks/useTrackingSnapshot";
 import "../AppShell.css";
+import "../TrackedMode.css";
+import { trackedMode } from "../lib/trackedMode";
 
 const titles: Record<AppTab, string> = { Progress: "Progress overview", "Room atlas": "Silksong Tracker", "Save data": "Save data", Help: "Help & references" };
 export function AppMainLayout() {
@@ -23,12 +25,13 @@ export function AppMainLayout() {
   const [actionsHost, setActionsHost] = useState<HTMLDivElement | null>(null);
   const [dockHeight, setDockHeight] = useState(112);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const { snapshot } = useTrackingSnapshot();
+  const { snapshot, unavailable } = useTrackingSnapshot();
+  const mode = trackedMode(snapshot, unavailable);
   const showLocation = useCallback((sceneId: string, itemId: string) => { setMapTarget({ sceneId, itemId }); setTab("Room atlas"); }, []);
   const showProgress = useCallback((itemId: string) => { setProgressTarget({ itemId, requestId: ++progressRequest.current }); setTab("Progress"); }, []);
   const clearProgressTarget = useCallback(() => setProgressTarget(null), []);
   const navigation = useMemo(() => ({ showLocation, showProgress, progressTarget, clearProgressTarget }), [showLocation, showProgress, progressTarget, clearProgressTarget]);
-  return <AppNavigationContext value={navigation}><HeaderActionsContext value={actionsHost}>
+  return <AppNavigationContext value={navigation}><HeaderActionsContext value={actionsHost}><div className="tracked-save-theme" data-save-theme={mode.theme}>
     <SavedStatusDock onHeightChange={setDockHeight} active={tab} navigate={setTab} openSettings={() => setSettingsOpen(true)} />
     <main className={`app-shell app-view-${tab.replaceAll(" ", "-").toLowerCase()}`} style={{ paddingBottom: dockHeight + 32, "--app-dock-height": `${dockHeight}px` } as CSSProperties}>
       <PageHeader title={titles[tab]} subtitle={tab === "Room atlas" ? "Offline companion" : "Silksong Tracker · Offline companion"} actionsRef={setActionsHost} />
@@ -41,5 +44,5 @@ export function AppMainLayout() {
       </div>
     </main>
     {settingsOpen && <DetailsDialog title="Save settings" closeLabel="Close save settings" close={() => setSettingsOpen(false)}><SaveSelection /><SavedProgress /></DetailsDialog>}
-  </HeaderActionsContext></AppNavigationContext>;
+  </div></HeaderActionsContext></AppNavigationContext>;
 }
