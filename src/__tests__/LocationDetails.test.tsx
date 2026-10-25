@@ -50,7 +50,7 @@ describe("map location details", () => {
 
   it.each(["scene", "world"])("opens both linked and unlinked %s icons directly, restoring SVG focus", mode => {
     render(<RoomMap target={target} />);
-    fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Tut_02" } });
+    fireEvent.change(screen.getByRole("searchbox", { name: "Find item" }), { target: { value: "Tut_02" } });
     if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
     const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
     for (const marker of [unlinked, linked]) {
@@ -81,7 +81,7 @@ describe("map location details", () => {
   }, 20000);
   it.each(["scene", "world"])("opens %s keyboard icons and accessible list entries without navigating away", mode => {
     render(<RoomMap target={target} />);
-    fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "Tut_02" } });
+    fireEvent.change(screen.getByRole("searchbox", { name: "Find item" }), { target: { value: "Tut_02" } });
     if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
     const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
     const icon = within(canvas).getByRole("button", { name: `${unlinked.label}: unknown` });

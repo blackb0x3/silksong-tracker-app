@@ -82,7 +82,7 @@ export function RoomMap({ target = null }: { target?: { sceneId: string; itemId:
   const toolbar = <AtlasControls>
     <label>Map coverage<select value={unlockedOnly ? "unlocked" : "whole"} onChange={event => update({ mapUnlockedOnly: event.target.value === "unlocked" })}><option value="whole">Whole map</option><option value="unlocked">Unlocked sections</option></select></label>
     <label>Map group<select value={activeRegion} onChange={event => setRegion(event.target.value)}><option value="">All groups</option>{groups.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
-    <label>Find scene or visible item<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Scene or item…" /></label>
+    <label>Find item<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search items…" /></label>
     <fieldset><legend>Map view</legend><label><input type="radio" name="atlas-view" checked={mode === "scene"} onChange={() => setMode("scene")} />Individual scene</label><label><input type="radio" name="atlas-view" checked={mode === "world"} onChange={() => setMode("world")} />Full Pharloom atlas</label></fieldset>
   </AtlasControls>;
   const palette = <AtlasPalette>

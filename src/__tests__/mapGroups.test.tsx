@@ -30,7 +30,7 @@ it("limits group options to unlocked pieces and keeps them independent of search
   coverage("unlocked");
   expect(optionNames()).toEqual(["All groups", "Bone Bottom surroundings", "Moss Grotto"]);
   fireEvent.change(groups(), { target: { value: "Moss Grotto" } });
-  fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "no matching scene" } });
+  fireEvent.change(screen.getByRole("searchbox", { name: "Find item" }), { target: { value: "no matching scene" } });
   fireEvent.change(screen.getByRole("combobox", { name: "Status" }), { target: { value: "yes" } });
   expect(optionNames()).toEqual(["All groups", "Bone Bottom surroundings", "Moss Grotto"]);
   expect(groups()).toHaveValue("Moss Grotto");
@@ -75,7 +75,7 @@ it("discovers item types from unlocked pieces and restores all types in whole co
   expect(within(types()).getByRole("checkbox", { name: /Benches/ })).toBeInTheDocument();
   fireEvent.click(within(types()).getByRole("button", { name: "Hide all types" }));
   fireEvent.change(screen.getByRole("combobox", { name: "Status" }), { target: { value: "yes" } });
-  fireEvent.change(screen.getByRole("searchbox", { name: "Find scene or visible item" }), { target: { value: "nothing matches" } });
+  fireEvent.change(screen.getByRole("searchbox", { name: "Find item" }), { target: { value: "nothing matches" } });
   expect(within(types()).getAllByRole("checkbox")).toHaveLength(discoveredTypes.length);
   rerender(<Application progress={null} />);
   expect(within(types()).queryAllByRole("checkbox")).toHaveLength(0);
