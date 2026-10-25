@@ -27,7 +27,7 @@ git clone https://github.com/Br3zzly/silksong-completionist.git /path/to/source
 git -C /path/to/source checkout 7f85ff6146516f913065143c67e3402247557e8c
 node scripts/import-acquisition-guidance.mjs --source=/path/to/source
 node scripts/import-acquisition-guidance.mjs --source=/path/to/source --write
-node --test scripts/__tests__/import-guidance.test.mjs
+npm run test -- --maxWorkers=2 scripts/__tests__/import-guidance.test.mjs
 ```
 
 The default command is a dry-run coverage report. `--write` updates only the runtime pack and coverage manifest. The importer checks the exact Git revision, clean consumed source files and MIT license, then uses the TypeScript parser to read a narrow whitelist of literal fields. It never executes/imports upstream code, JSX or descriptions. A known repeated placeholder-only cache identity may be deduplicated; duplicate factual identities and duplicate authored overrides fail. Authored facts live in `scripts/data/acquisition-guidance-overrides.json`; reviewed location-only labels in the adjacent JSON file. Existing third-party notices cover the adapted facts and must remain distributed.
