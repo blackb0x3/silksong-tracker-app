@@ -32,7 +32,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run check:public
       - run: npx tauri build
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: silksong-tracker-app-${{ runner.os }}-${{ runner.arch }}
           if-no-files-found: error
