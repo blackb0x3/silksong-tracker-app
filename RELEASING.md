@@ -6,8 +6,10 @@ starts at 0.1.0; this does not represent a published release.
 ## Prepare
 
 1. Review the requested release scope and working tree. Run the complete gate in
-   AGENTS.md (`npm run check`), `npm audit --audit-level=high`, and
-   `npx tauri build` on the target OS.
+   AGENTS.md (`npm run check`), `npm audit --audit-level=high`,
+   `npm run check:public`, and `npx tauri build` on the target OS. Public
+   packages must be built from a clean checkout without the private map sheet;
+   the check refuses it without deleting local artwork.
 2. Native package smoke tests and desktop E2E testing are deferred to
    [GitHub issue #6](https://github.com/blackb0x3/silksong-tracker-app/issues/6).
    They are not a current gate. Do not claim installer/runtime compatibility from
@@ -32,7 +34,8 @@ download and installed size alongside runtime performance.
 
 Fully offline installation is not required. Installers may download WebView2 or
 other prerequisites. Do not embed an offline runtime installer solely to meet the
-offline-operation requirement. Game content and tracking remain future work.
+offline-operation requirement. Public builds include factual content and geometry;
+private local game artwork is not a public release input.
 
 ## Version changes (only when explicitly requested)
 

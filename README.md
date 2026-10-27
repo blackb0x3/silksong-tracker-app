@@ -2,16 +2,17 @@
 
 An offline Silksong desktop companion built with Tauri 2, React, TypeScript, and
 Rust. It remembers a Windows Steam save slot, refreshes persisted progress, and
-provides an offline completion tracker with 1,488 records, acquisition guidance,
-shared filters and a measured room atlas. The atlas contains individual scene
-schematics; a geographical Pharloom world map remains incomplete.
+provides completion guidance with shared filters and scene/world atlas views.
+Map geometry and factual metadata are bundled; optional game artwork is prepared
+locally for personal builds and is not distributed by this repository.
 
 ## Current tracking scope
 
 - Choose a discovered account/slot once; the choice is restored on relaunch.
   Switching slots in-game does not change the tracker selection automatically.
-- The decoder recognizes the observed save envelope and save-reported version
-  `1.0.30000`. Unknown formats/versions are reported explicitly. This is observed
+- The decoder recognizes the observed save envelope and save-reported versions
+  `1.0.29315` and `1.0.30000`. Unknown formats/versions are reported explicitly.
+  This is observed
   schema compatibility, not independent certification of an executable build.
 - Saved resources, play time, game completion, mapped items, wishes, journal
   research and 565 canonical scene visit records refresh automatically. Missing
@@ -19,10 +20,11 @@ schematics; a geographical Pharloom world map remains incomplete.
 - Browse 27 categories with multi-act/status filters, spoiler-safe search,
   alternative/upgrade relationships and offline acquisition hints. Catalog goal
   counts are separate from the game’s completion percentage.
-- Explore 136 measured locations in a searchable room atlas; 57 markers link to
-  canonical items, including all seven Mossberries. Pan/zoom, category visibility,
-  visited-only filtering and display preferences persist locally. Scene bounds
-  are not room outlines; ownership/reveal and unlinked states remain unknown.
+- Explore attributed map locations in searchable scene and geographic atlas views.
+  Pan/zoom, category visibility, saved-map coverage and display preferences persist
+  locally. Unknown or room-level placements remain distinct from exact points;
+  an unlinked marker does not establish completion. See the
+  [atlas audit](docs/atlas-content-audit.md) and [map scope](docs/world-atlas.md).
 - Reads are bounded and require two matching reads. Partial/unavailable saves
   retain the previous valid progress with a visible status. Cached progress from
   a prior launch is labelled separately from a fresh read.
@@ -44,7 +46,8 @@ existing instance before starting another against the same application directory
 
 ## Development
 
-Install Node.js 24 (see .nvmrc), npm, stable Rust (minimum 1.90), and the
+Install Node.js 24 (see .nvmrc), npm, Python 3.10+ for safety tests, stable Rust
+(minimum 1.90), and the
 [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/).
 Windows builds require the MSVC toolchain and WebView2; macOS requires Xcode
 command-line tools. Linux requires GTK/WebKit development packages.
@@ -95,7 +98,7 @@ src-tauri/
   clippy.toml                 Strict lint configuration
   tauri.conf.json             Desktop and bundle configuration
 .github/workflows/            CI, manual packaging, dependency audits
-scripts/                      Quality gate and version consistency checks
+scripts/                      Quality gate, content importers and safety checks
 AGENTS.md                     Architecture and agent working rules
 RELEASING.md                  Explicitly authorized release procedure
 ```
@@ -125,7 +128,10 @@ npm audit --audit-level=high
 npx tauri build
 ```
 
-The complete individual quality commands are in AGENTS.md.
+The complete individual quality commands are in AGENTS.md. The gate includes
+AST import boundaries, command/security configuration checks and synthetic Python
+preparation tests. Run `npm run check:public` before building public packages; it
+refuses local private artwork. See [guardrail status](docs/repository-guardrails.md).
 `npm run test:watch` enables frontend watch mode. CI runs the gate on Linux,
 Windows, and macOS. Dependabot proposes npm, Cargo, and workflow updates; dependency
 audits run weekly. Lockfiles are tracked for reproducible installs.
@@ -168,13 +174,16 @@ Check the generated icon at small sizes when editing the source.
 The app must load game content and track items/progress without Internet access.
 All required maps, item icons, descriptions, and other game content must ship
 locally; no CDN, remote API, or first-run content download may be needed for these
-workflows. The current saved-summary/inspection workflow is local; full game
-content and map coverage are not implemented yet.
+workflows. Tracking, inspection and bundled guidance/geometry work locally.
+Private artwork
+is optional; fresh checkouts render the documented geometry fallback. Coverage
+limitations are recorded in the linked atlas reports.
 
-Keep the eventual content bundle as small as practical: include only needed
+Keep the content bundle as small as practical: include only needed
 assets, remove duplicate content, use suitable compressed image/data formats,
-and measure download size, installed size, load time, and memory usage. Choose
-the content pipeline once permitted source data is known.
+and measure download size, installed size, load time, and memory usage. Use the
+existing
+[content maintenance workflow](docs/content-maintenance.md).
 
 Installation does not need to work entirely offline. Installers may download
 prerequisites such as WebView2, and development/build tools may fetch dependencies.
@@ -191,9 +200,9 @@ must consume those same snapshots.
 
 The remembered-slot workflow is the personal MVP adaptation. A future detector
 must establish which slot was actually loaded from the in-game menu. Choosing
-the newest modified save remains an invalid substitute. Full catalog, canonical
-room mapping, accurate permitted geometry and per-location completion evidence
-are still needed before the combined tracker/map can be completed.
+the newest modified save remains an invalid substitute. Per-location completion
+evidence, source coverage and world-state geometry still
+have limitations; do not infer them from the presence of a map marker.
 
 No code, maps, or game data from the reference tools are bundled. Review reuse
 permissions and attribution before importing any assets or datasets. Development

@@ -7,7 +7,7 @@ Store the results of every research or spike ticket in this repository-root dire
 - Write the main report as `docs/<ticket-id>-<topic>.md`, using the ticket filename where practical.
 - Put supporting research evidence (screenshots, measurements, sanitized transcripts and exploratory artifacts) in `docs/<ticket-id>/` and link it from the report.
 - Include the question, methods, sources, tested platform/game versions, findings, reproducible evidence, limitations, decision and follow-up work. Clearly separate observations from assumptions.
-- Link the report back to its task. Update the task with its status, a short outcome summary and a relative link to the report.
+- Explain the scope independently of local planning files. Link back to a task when available, but do not make untracked `tasks/` files the only durable source of requirements.
 - Keep reusable automated-test fixtures in the established test fixture locations and link them from the report; do not duplicate them just for documentation.
 - Do not include personal saves, credentials or sensitive raw logs. Record unavailable evidence honestly.
 
@@ -25,4 +25,10 @@ Create reports when results exist; this directory guide does not indicate that a
 | R06 | [Reference behavior](R06-verify-save-dependent-tracker-behavior.md) | Complete synthetic browser inspection; real game compatibility unproven |
 | R07 | [Recently recorded items](R07-recent-saved-item-observations.md) | Feasible as bounded in-session saved observations; nine synthetic policy checks; implementation proposed, not added |
 
-Negative research results do not satisfy positive downstream support prerequisites. The initial reports predate production integration. The subsequent authorized implementation adds remembered Windows Steam selection, bounded decoding and persisted refresh for the observed save schema; see the project README for current scope. No real map content pipeline or imported game assets have been added.
+Negative research results do not satisfy positive downstream support prerequisites. The initial reports predate production integration. The subsequent authorized implementation adds remembered Windows Steam selection, bounded decoding and persisted refresh for the observed save schema; see the project README for current scope. Subsequent content importers and scene/world geometry are documented in [content maintenance](content-maintenance.md). Optional private artwork is documented in [scene maps](scene-maps.md); it is not committed or publicly redistributed.
+
+## Repository maintenance
+
+- [Repository quality review](repository-quality-review.md) records the original findings.
+- [Implemented guardrails](repository-guardrails.md) distinguishes active checks from remaining work.
+- [Content maintenance](content-maintenance.md) records source and output ownership.

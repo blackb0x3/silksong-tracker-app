@@ -1,4 +1,10 @@
-# Completion tracker implementation status
+# Completion tracker implementation history
+
+This is historical implementation evidence. The original scope, counts, blockers
+and test totals below describe 24 October 2026 and are not the current support
+summary. Use [README](../README.md), [atlas audit](atlas-content-audit.md),
+[world atlas](world-atlas.md), [scene maps](scene-maps.md) and
+[guardrail status](repository-guardrails.md) for subsequent changes.
 
 24 October 2026. The rich completion tracker is implemented using the working persisted-save reader. This is not a claim that the entire geographic map backlog is finished. `tasks/` remains local and excluded from commits.
 

@@ -2,6 +2,8 @@ import { spawnSync } from "node:child_process";
 
 const commands = [
   ["node", ["scripts/check-versions.mjs"]],
+  ["node", ["scripts/check-boundaries.mjs"]],
+  ["node", ["scripts/test-python.mjs"]],
   ["npm", ["run", "lint"]],
   ["npm", ["run", "build"]],
   ["npm", ["run", "test"]],
