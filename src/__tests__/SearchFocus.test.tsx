@@ -1,3 +1,4 @@
+import type * as WorldAtlasModule from "../lib/worldAtlas";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
@@ -29,6 +30,13 @@ vi.mock("../lib/roomAtlas", async importOriginal => {
   return { ...actual, roomAtlas: { ...actual.roomAtlas,
     rooms: actual.roomAtlas.rooms.filter(room => scenes.has(room.id)),
     locations: actual.roomAtlas.locations.filter(marker => scenes.has(marker.sceneId)),
+  } };
+});
+vi.mock("../lib/worldAtlas", async importOriginal => {
+  const actual = await importOriginal<typeof WorldAtlasModule>();
+  const scenes = new Set(["Tut_01", "Tut_02"]);
+  return { ...actual, worldAtlas: { ...actual.worldAtlas,
+    pieces: actual.worldAtlas.pieces.filter(piece => scenes.has(piece.ownerSceneId ?? piece.sceneId)),
   } };
 });
 function Preferences({ children }: { children: ReactNode }) {

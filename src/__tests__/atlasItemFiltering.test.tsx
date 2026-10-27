@@ -1,3 +1,4 @@
+import type * as RoomAtlasModule from "../lib/roomAtlas";
 import { createContext, useContext, useState } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
@@ -10,7 +11,29 @@ const preferences = createContext({ value: defaults, update: (value: Partial<UiP
 const progress = savedProgressSchema.parse({ gameVersion: "1.0.30000", summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: null }, items: [], rooms: [], visitedScenesKnown: true, visitedSceneIds: ["Tut_02"], mapReveal: { mappedSceneIds: ["Tut_02"], hasQuill: true, allRooms: false, values: { HasMossGrottoMap: true } } });
 vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => useContext(preferences) }));
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { generation: 1, progress }, unavailable: false }) }));
-vi.mock("../lib/worldAtlas", async importOriginal => ({ ...await importOriginal<typeof WorldAtlasModule>(), worldAtlasImageUrl: "/synthetic-map-sheet.webp" }));
+// Filter interactions need multiple markers and real reveal geometry, not every
+// scene. Full atlas identities and coverage remain covered in companion tests.
+vi.mock("../lib/roomAtlas", async importOriginal => {
+  const actual = await importOriginal<typeof RoomAtlasModule>();
+  const scenes = new Set(["Tut_01", "Tut_02"]);
+  return { ...actual, roomAtlas: { ...actual.roomAtlas,
+    rooms: actual.roomAtlas.rooms.filter(room => scenes.has(room.id)),
+    locations: actual.roomAtlas.locations.filter(marker => scenes.has(marker.sceneId)),
+  } };
+});
+vi.mock("../lib/worldAtlas", async importOriginal => {
+  const actual = await importOriginal<typeof WorldAtlasModule>();
+  const scenes = new Set(["Tut_01", "Tut_02"]);
+  return { ...actual, worldAtlasImageUrl: "/synthetic-map-sheet.webp",
+    worldAtlas: { ...actual.worldAtlas,
+      pieces: actual.worldAtlas.pieces.filter(piece => scenes.has(piece.ownerSceneId ?? piece.sceneId)),
+    },
+  };
+});
+vi.mock("../lib/acquisitionGuidance", () => ({
+  guidancePack: { families: [] }, guidanceSources: new Map(),
+  guidanceForItem: () => undefined, guidanceForLocation: () => undefined, guidanceForFamily: () => undefined,
+}));
 function Application({ unlocked }: { unlocked: boolean }) {
   const [value, setValue] = useState({ ...defaults, mapUnlockedOnly: unlocked });
   return <preferences.Provider value={{ value, update: change => setValue(previous => ({ ...previous, ...change })), loaded: false, error: false }}><RoomMap target={{ sceneId: "Tut_02", itemId: "item.mossberries.mossberry-1" }} /></preferences.Provider>;
