@@ -26,7 +26,8 @@ describe("canonical content", () => {
 describe("bundled completion catalog", () => {
   it("validates all bundled identities, rules and relationships", async () => {
     const { catalog } = await import("../lib/catalog");
-    expect(catalog.entries).toHaveLength(1492);
+    // Eleven reviewed acquisitions from the comprehensive tracking coverage audit.
+    expect(catalog.entries).toHaveLength(1503);
     expect(catalog.categories).toHaveLength(27);
     expect(catalog.entries.every(entry => entry.rules.length > 0)).toBe(true);
     expect(catalog.entries.filter(entry => entry.categoryId === "category.mossberries")).toHaveLength(7);

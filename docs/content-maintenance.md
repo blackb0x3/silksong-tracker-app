@@ -43,6 +43,16 @@ After changes to those mappings, run the existing atlas importer, canonical
 guidance builder and final guidance importer in that order; do not edit the
 generated atlas links or guidance packs independently.
 
+The [tracking coverage audit](tracking-coverage-audit.md) adds reviewed acquisition
+annotations, compound reward alternatives and exact atlas links. The explicit
+link input is `scripts/data/reviewed-atlas-links.json`; changing one requires its
+expected source check, scene and catalog rules to remain consistent. The one
+legacy Crawbell location is annotated in the base room atlas. Inventory aliases
+are owned by `scripts/build-inventory-family-guidance.mjs`. Regenerate atlas,
+inventory families, canonical guidance and final guidance in that order for this
+set of annotations. The static `docs/tracking-coverage-inventory.json` is a grouped
+audit of bundled identities and rule support, not a personal-save fixture.
+
 ## Review and validation
 
 Run only the stages affected by a change, in dependency order: atlas before

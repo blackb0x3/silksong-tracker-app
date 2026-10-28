@@ -1,0 +1,97 @@
+{
+  "playerData": {
+    "version": "1.0.30000",
+    "UnlockedFastTravelTeleport": true,
+    "hasNeedolinMemoryPowerup": true,
+    "BelltownGreeterHouseFullDlg": true,
+    "BelltownHouseUnlocked": false,
+    "CollectedHeartClover": true,
+    "CrawbellInstalled": false,
+    "ConstructedFarsight": false,
+    "ConstructedMaterium": false,
+    "collectedWardKey": true,
+    "MerchantEnclaveWardKey": false,
+    "MetCaravanTroupeLeaderJudge": true,
+    "CaravanTroupeLocation": 0,
+    "Collectables": {
+      "savedData": [
+        {
+          "Name": "Ward Key",
+          "Data": {
+            "Amount": 0
+          }
+        },
+        {
+          "Name": "Crawbell",
+          "Data": {
+            "Amount": 0
+          }
+        }
+      ]
+    },
+    "QuestCompletionData": {
+      "savedData": [
+        {
+          "Name": "Rock Rollers",
+          "Data": {
+            "IsCompleted": false
+          }
+        },
+        {
+          "Name": "Extractor Blue Worms",
+          "Data": {
+            "IsCompleted": true
+          }
+        },
+        {
+          "Name": "Steel Sentinel Pt2",
+          "Data": {
+            "IsCompleted": true
+          }
+        }
+      ]
+    },
+    "MementosDeposited": {
+      "savedData": [
+        {
+          "Name": "Clover Heart",
+          "Data": {
+            "IsDeposited": false
+          }
+        }
+      ]
+    },
+    "hasJournal": true
+  },
+  "sceneData": {
+    "persistentBools": {
+      "serializedList": [
+        {
+          "SceneName": "Bone_10",
+          "ID": "Collectable Item Pickup Locket",
+          "Value": true
+        },
+        {
+          "SceneName": "Abyss_08",
+          "ID": "Collectable Item Pickup",
+          "Value": true
+        },
+        {
+          "SceneName": "Arborium_07",
+          "ID": "Collectable Item Pickup Materium",
+          "Value": true
+        },
+        {
+          "SceneName": "Room_CrowCourt_02",
+          "ID": "Collectable Item Pickup Crawbell",
+          "Value": true
+        },
+        {
+          "SceneName": "Under_20",
+          "ID": "Silk Grub Large Cocoon",
+          "Value": true
+        }
+      ]
+    }
+  }
+}

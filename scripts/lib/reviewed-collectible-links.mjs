@@ -1,6 +1,35 @@
 // Explicit reward identities: Pharloom PIECES kind + quest matches the existing
 // Completionist item rule. The same quest also has a task goal; do not link that goal.
 // Source: ebcc2e9b/js/collectibles.js PIECES and js/how.js / js/shop.js rewards.
+import { readFileSync } from 'node:fs';
+
+export const reviewedAtlasLinks = JSON.parse(readFileSync(new URL('../data/reviewed-atlas-links.json', import.meta.url), 'utf8'));
+
+export function equivalentSourceRules(check, translations) {
+  if (!check) return null;
+  if (check[0] === 'any') {
+    const alternatives = check.slice(1).map(child => equivalentSourceRules(child, translations));
+    return alternatives.length > 0 && alternatives.every(Boolean) ? alternatives.flat() : null;
+  }
+  const kind = translations[check[0]] ?? (check[0] === 'crest' ? 'crest' : null);
+  return kind ? [{ kind, args: check.slice(1) }] : null;
+}
+
+// A link joins a location to an acquisition identity; it does not claim that
+// every route to that item was used, or that an unlocked station is usable now.
+export function reviewedAtlasItemId(marker, check, entries) {
+  const link = reviewedAtlasLinks.find(link => link.markerId === marker.id);
+  if (!link) return null;
+  if (marker.sourceKey !== link.sourceKey || marker.sceneId !== link.sceneId || JSON.stringify(check) !== JSON.stringify(link.sourceCheck)) {
+    throw new Error('Reviewed atlas source identity changed');
+  }
+  const item = entries.find(entry => entry.id === link.itemId);
+  if (JSON.stringify(item?.rules) !== JSON.stringify(link.catalogRules)) {
+    throw new Error('Reviewed atlas catalog rule changed');
+  }
+  return link.itemId;
+}
+
 export const reviewedCollectibleLinks = [
   ['6', 'Beastfly Hunt', 'item.mask-shards.mask-shard-7'],
   ['16', 'Sprintmaster Race', 'item.mask-shards.mask-shard-17'],

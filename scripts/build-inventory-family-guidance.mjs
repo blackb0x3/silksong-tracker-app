@@ -59,16 +59,16 @@ const prefixes = (...values) => catalog.filter(item => values.some(value => item
 const aliases = {
   'mask-shard': category('mask-shards'), 'spool-fragment': category('spool-fragments'), 'memory-locket': category('memory-lockets'),
   'tool-pouch': prefixes('upgrades.tool-pouch-', 'upgrades.base-tool-pouch'), 'crafting-kit': prefixes('upgrades.crafting-kit-', 'upgrades.base-crafting-kit'),
-  'pale-oil': category('pale-oil'), craftmetal: category('craftmetals'), everbloom: ['item.abilities.everbloom'], farsight: ['item.bellhome.farsight'],
-  'hunters-journal': [], silkeater: category('silkeaters'), rosaries: [], 'shell-shards': [], 'beast-shard': [], 'shard-bundle': [], 'pristine-core': [],
-  'hornet-statuette': ['item.collectibles.hornet-statuette'], growstone: [], 'frayed-rosary-string': [], 'rosary-string': [], 'rosary-necklace': [], 'heavy-rosary-necklace': [], 'pale-rosary-necklace': [],
+  'pale-oil': category('pale-oil'), craftmetal: category('craftmetals'), everbloom: ['item.abilities.everbloom'], farsight: ['item.collectibles.farsight', 'item.bellhome.farsight'],
+  'hunters-journal': ['item.collectibles.hunter-s-journal'], silkeater: category('silkeaters'), rosaries: [], 'shell-shards': [], 'beast-shard': [], 'shard-bundle': [], 'pristine-core': [],
+  'hornet-statuette': ['item.collectibles.hornet-statuette'], growstone: ['item.collectibles.growstone'], 'frayed-rosary-string': [], 'rosary-string': [], 'rosary-necklace': [], 'heavy-rosary-necklace': [], 'pale-rosary-necklace': [],
   'bone-scroll': prefixes('relics.bone-scroll-'), 'weaver-effigy': prefixes('relics.weaver-effigy-'), 'choral-commandment': prefixes('relics.choral-commandment-'),
   'rune-harp': prefixes('relics.rune-harp-'), 'psalm-cylinder': prefixes('relics.psalm-cylinder-'), 'arcane-egg': ['item.relics.arcane-egg'],
   'grey-memento': ['item.mementos.grey-memento'], 'heros-memento': ['item.mementos.hero-s-memento'], 'surface-memento': ['item.mementos.surface-memento'],
   'hunters-memento': ['item.mementos.hunter-s-memento'], 'craw-memento': ['item.mementos.craw-memento'], 'sprintmaster-memento': ['item.mementos.sprintmaster-memento'], 'guardians-memento': ['item.mementos.guardian-s-memento'],
-  'plasmium-gland': [], materium: ['item.bellhome.materium'], crawbell: ['item.bellhome.crawbell'], 'simple-key': prefixes('keys.simple-key-'),
+  'plasmium-gland': ['item.collectibles.plasmium-gland'], materium: ['item.collectibles.materium', 'item.bellhome.materium'], crawbell: ['item.collectibles.crawbell', 'item.bellhome.crawbell'], 'simple-key': prefixes('keys.simple-key-'),
   'slab-keys': ['item.keys.key-of-indolent', 'item.keys.key-of-heretic', 'item.keys.key-of-apostate'], 'white-key': ['item.keys.white-key'],
-  'surgeons-key': ['item.keys.surgeon-s-key'], 'architects-key': ['item.keys.architect-s-key'], 'diving-bell-key': ['item.keys.diving-bell-key'], 'bellhome-key': [], 'craw-summons': [],
+  'surgeons-key': ['item.keys.surgeon-s-key'], 'architects-key': ['item.keys.architect-s-key'], 'diving-bell-key': ['item.keys.diving-bell-key'], 'bellhome-key': ['item.keys.bellhome-key'], 'craw-summons': [],
 };
 const fact = (kind, text, path, extra = {}) => ({ kind, text, sourceId: 'source.pharloom-latest', sourcePath: path, review: 'reviewed', ...extra });
 const researched = (kind, text, page, extra = {}) => fact(kind, text, `https://hollowknight.wiki/w/${page}`, { sourceId: 'source.inventory-review', ...extra });

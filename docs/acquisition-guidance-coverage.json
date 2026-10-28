@@ -4,13 +4,13 @@
   "categories": [
     {
       "categoryId": "category.abilities",
-      "total": 19,
+      "total": 21,
       "missing": 0,
       "placeholder": 0,
       "location-only": 0,
-      "hint": 19,
+      "hint": 21,
       "reviewed-route": 0,
-      "reviewed": 19
+      "reviewed": 21
     },
     {
       "categoryId": "category.bellhome",
@@ -94,13 +94,13 @@
     },
     {
       "categoryId": "category.keys",
-      "total": 11,
+      "total": 12,
       "missing": 0,
       "placeholder": 0,
       "location-only": 1,
-      "hint": 10,
+      "hint": 11,
       "reviewed-route": 0,
-      "reviewed": 0
+      "reviewed": 1
     },
     {
       "categoryId": "category.mapping-supplies",
@@ -184,13 +184,13 @@
     },
     {
       "categoryId": "category.silkeaters",
-      "total": 9,
+      "total": 10,
       "missing": 0,
       "placeholder": 0,
       "location-only": 1,
-      "hint": 8,
+      "hint": 9,
       "reviewed-route": 0,
-      "reviewed": 0
+      "reviewed": 1
     },
     {
       "categoryId": "category.spool-fragments",
@@ -264,140 +264,20 @@
     },
     {
       "categoryId": "category.collectibles",
-      "total": 5,
+      "total": 12,
       "missing": 0,
       "placeholder": 0,
       "location-only": 0,
-      "hint": 5,
+      "hint": 12,
       "reviewed-route": 0,
-      "reviewed": 4
+      "reviewed": 11
     }
   ],
   "unlinkedMarkers": [
     {
-      "markerId": "Room_CrowCourt_02|Crawbell",
-      "sceneId": "Room_CrowCourt_02",
-      "region": "Unknown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:26",
-      "sceneId": "Coral_Judge_Arena",
-      "region": "Blasted_Steps",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:44",
-      "sceneId": "Bonetown",
-      "region": "Bonetown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:44:found",
-      "sceneId": "Bone_10",
-      "region": "Bone",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:104",
-      "sceneId": "Bone_12",
-      "region": "Bone",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:piece:117",
-      "sceneId": "Clover_01",
-      "region": "Clover",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:arts:beastling-call",
-      "sceneId": "Belltown_basement",
-      "region": "Belltown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:arts:elegy-of-the-deep",
-      "sceneId": "Tut_04",
-      "region": "Tut",
-      "coverage": "missing"
-    },
-    {
       "markerId": "pharloom:everbloom",
       "sceneId": "Tut_04",
       "region": "Tut",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:0",
-      "sceneId": "Belltown",
-      "region": "Belltown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:1",
-      "sceneId": "Bellway_02",
-      "region": "Dock",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:2",
-      "sceneId": "Bellway_03",
-      "region": "Wilds",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:3",
-      "sceneId": "Bellway_04",
-      "region": "Greymoor",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:4",
-      "sceneId": "Bellway_08",
-      "region": "Blasted_Steps",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:5",
-      "sceneId": "Bellway_Aqueduct",
-      "region": "Aqueduct",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:6",
-      "sceneId": "Bellway_City",
-      "region": "Song",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:7",
-      "sceneId": "Bellway_Shadow",
-      "region": "Swamp",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:8",
-      "sceneId": "Bone_05",
-      "region": "Bone",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:9",
-      "sceneId": "Bonetown",
-      "region": "Bonetown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:10",
-      "sceneId": "Shellwood_19",
-      "region": "Shellwood",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:11",
-      "sceneId": "Slab_06",
-      "region": "Slab",
       "coverage": "missing"
     },
     {
@@ -854,48 +734,6 @@
       "markerId": "pharloom:pin:89",
       "sceneId": "Wisp_04",
       "region": "Wisp",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:90",
-      "sceneId": "Arborium_Tube",
-      "region": "Arborium",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:91",
-      "sceneId": "Bellway_City",
-      "region": "Song",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:92",
-      "sceneId": "Hang_06b",
-      "region": "Hang",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:93",
-      "sceneId": "Song_01b",
-      "region": "Song",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:94",
-      "sceneId": "Song_Enclave_Tube",
-      "region": "Song",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:96",
-      "sceneId": "Tube_Hub",
-      "region": "Cradle",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:pin:97",
-      "sceneId": "Under_22",
-      "region": "Under",
       "coverage": "missing"
     },
     {
@@ -1583,84 +1421,6 @@
       "coverage": "missing"
     },
     {
-      "markerId": "pharloom:task:44",
-      "sceneId": "Bellway_Aqueduct",
-      "region": "Aqueduct",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:45",
-      "sceneId": "Belltown",
-      "region": "Belltown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:46",
-      "sceneId": "Bone_05",
-      "region": "Bone",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:47",
-      "sceneId": "Bellway_03",
-      "region": "Wilds",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:48",
-      "sceneId": "Bonetown",
-      "region": "Bonetown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:49",
-      "sceneId": "Bellway_City",
-      "region": "Song",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:50",
-      "sceneId": "Bellway_08",
-      "region": "Blasted_Steps",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:51",
-      "sceneId": "Bellway_02",
-      "region": "Dock",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:52",
-      "sceneId": "Bellway_04",
-      "region": "Greymoor",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:53",
-      "sceneId": "Slab_06",
-      "region": "Slab",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:54",
-      "sceneId": "Bellway_Shadow",
-      "region": "Swamp",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:55",
-      "sceneId": "Shellwood_19",
-      "region": "Shellwood",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:56",
-      "sceneId": "Coral_Judge_Arena",
-      "region": "Blasted_Steps",
-      "coverage": "missing"
-    },
-    {
       "markerId": "pharloom:task:57",
       "sceneId": "Tut_04",
       "region": "Tut",
@@ -1721,19 +1481,7 @@
       "coverage": "missing"
     },
     {
-      "markerId": "pharloom:task:79",
-      "sceneId": "Belltown_Shrine",
-      "region": "Belltown",
-      "coverage": "missing"
-    },
-    {
       "markerId": "pharloom:task:80",
-      "sceneId": "Cradle_03",
-      "region": "Cradle",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:task:81",
       "sceneId": "Cradle_03",
       "region": "Cradle",
       "coverage": "missing"
@@ -2666,24 +2414,6 @@
       "markerId": "pharloom:npc:song-knight:song_24",
       "sceneId": "Song_24",
       "region": "Song",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:extra:150",
-      "sceneId": "Bonegrave",
-      "region": "Bonetown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:extra:151",
-      "sceneId": "Shellgrave",
-      "region": "Shellwood",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:extra:152",
-      "sceneId": "Shadow_23",
-      "region": "Swamp",
       "coverage": "missing"
     },
     {
@@ -4499,18 +4229,6 @@
       "coverage": "missing"
     },
     {
-      "markerId": "pharloom:extra:478",
-      "sceneId": "Abyss_09",
-      "region": "Abyss",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:extra:480",
-      "sceneId": "Abyss_09",
-      "region": "Abyss",
-      "coverage": "missing"
-    },
-    {
       "markerId": "pharloom:extra:499",
       "sceneId": "Arborium_08",
       "region": "Arborium",
@@ -6037,24 +5755,6 @@
     {
       "markerId": "pharloom:extra:1035",
       "sceneId": "Arborium_09",
-      "region": "Arborium",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "Song_Enclave|Ward Key",
-      "sceneId": "Song_Enclave",
-      "region": "Song",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "Abyss_08|Farsight",
-      "sceneId": "Abyss_08",
-      "region": "Abyss",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "Arborium_07|Materium",
-      "sceneId": "Arborium_07",
       "region": "Arborium",
       "coverage": "missing"
     },
@@ -8105,24 +7805,6 @@
       "coverage": "missing"
     },
     {
-      "markerId": "pharloom:extra:1395",
-      "sceneId": "Dock_12",
-      "region": "Dock",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:extra:1396",
-      "sceneId": "Belltown",
-      "region": "Belltown",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:extra:1397",
-      "sceneId": "Greymoor_15b",
-      "region": "Greymoor",
-      "coverage": "missing"
-    },
-    {
       "markerId": "pharloom:extra:1398",
       "sceneId": "Bonetown",
       "region": "Bonetown",
@@ -8156,12 +7838,6 @@
       "markerId": "pharloom:extra:1403",
       "sceneId": "Dock_01",
       "region": "Dock",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:extra:1404",
-      "sceneId": "Under_20",
-      "region": "Under",
       "coverage": "missing"
     }
   ],
@@ -8348,6 +8024,50 @@
     },
     {
       "itemId": "item.collectibles.ruined-tool",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.abilities.beastling-call",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.abilities.elegy-of-the-deep",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.keys.bellhome-key",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.farsight",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.materium",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.crawbell",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.silkeaters.silkeater-underworks",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.conjoined-heart",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.hunter-s-journal",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.plasmium-gland",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.growstone",
       "coverage": "hint"
     }
   ],

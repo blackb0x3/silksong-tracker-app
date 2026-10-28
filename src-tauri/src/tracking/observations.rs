@@ -260,6 +260,15 @@ mod tests {
         assert!(has("item.tools.curveclaw"));
         assert!(has("item.tools.curvesickle"));
         assert!(has("item.mapping-supplies.quill"));
+        // Reviewed additions use persistent ability, key or location evidence.
+        for id in [
+            "item.abilities.beastling-call",
+            "item.abilities.elegy-of-the-deep",
+            "item.keys.bellhome-key",
+            "item.silkeaters.silkeater-underworks",
+        ] {
+            assert!(has(id), "{id}");
+        }
         for id in [
             "item.tools.curveclaw-curvesickle",
             "item.mapping-supplies.quill-white",
@@ -267,12 +276,15 @@ mod tests {
             "item.upgrades.tool-pouch-upgrade-3",
             "item.abilities.everbloom",
             "item.abilities.silk-heart-1",
+            "item.collectibles.plasmium-gland",
+            "item.collectibles.growstone",
+            "item.memory-lockets.memory-locket-bone-bottom",
         ] {
             assert!(!has(id), "{id}");
         }
         assert_eq!(
             policy.len(),
-            285,
+            289,
             "Review policy coverage when the catalog changes"
         );
         Ok(())

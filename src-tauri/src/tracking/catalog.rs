@@ -399,6 +399,131 @@ mod tests {
     use super::*;
     use serde_json::json;
 
+    fn acquired(root: &Value, id: &str) -> Result<Fact, Box<dyn std::error::Error>> {
+        Ok(project(root)?
+            .into_iter()
+            .find(|item| item.id == id)
+            .ok_or("missing coverage item")?
+            .acquired)
+    }
+
+    #[test]
+    fn reviewed_coverage_separates_pickups_from_deposits_and_installation()
+    -> Result<(), Box<dyn std::error::Error>> {
+        // Entirely synthetic: no user-save data is embedded in this fixture.
+        let root: Value = serde_json::from_str(include_str!(
+            "../../../src/__tests__/fixtures/tracking-coverage.json"
+        ))?;
+        let ids = [
+            "item.abilities.beastling-call",
+            "item.abilities.elegy-of-the-deep",
+            "item.keys.bellhome-key",
+            "item.keys.white-key",
+            "item.collectibles.farsight",
+            "item.collectibles.materium",
+            "item.collectibles.crawbell",
+            "item.collectibles.conjoined-heart",
+            "item.silkeaters.silkeater-underworks",
+            "item.memory-lockets.memory-locket-bone-bottom",
+            "item.spool-fragments.spool-fragment-7",
+            "item.collectibles.hunter-s-journal",
+            "item.collectibles.plasmium-gland",
+            "item.collectibles.growstone",
+        ];
+        for id in ids {
+            assert_eq!(acquired(&root, id)?, Fact::Yes, "{id}");
+            assert_eq!(
+                acquired(&json!({"playerData": {}}), id)?,
+                Fact::Unknown,
+                "{id}"
+            );
+        }
+        for id in [
+            "item.bellhome.farsight",
+            "item.bellhome.materium",
+            "item.bellhome.crawbell",
+            "item.mementos.conjoined-heart",
+        ] {
+            assert_eq!(acquired(&root, id)?, Fact::No, "{id}");
+        }
+        // Rollback and malformed records never retain prior acquisition.
+        for (replacement, expected) in [(json!(false), Fact::No), (json!("true"), Fact::Unknown)] {
+            let mut changed = root.clone();
+            if let Some(player) = changed["playerData"].as_object_mut() {
+                for value in player.values_mut().filter(|value| value.is_boolean()) {
+                    *value = replacement.clone();
+                }
+            }
+            if let Some(records) =
+                changed["sceneData"]["persistentBools"]["serializedList"].as_array_mut()
+            {
+                for record in records {
+                    record["Value"] = replacement.clone();
+                }
+            }
+            if let Some(quests) =
+                changed["playerData"]["QuestCompletionData"]["savedData"].as_array_mut()
+            {
+                for quest in quests {
+                    quest["Data"]["IsCompleted"] = replacement.clone();
+                }
+            }
+            for id in ids {
+                assert_eq!(acquired(&changed, id)?, expected, "{id}");
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn alternate_locket_and_white_key_routes_do_not_require_current_inventory()
+    -> Result<(), Box<dyn std::error::Error>> {
+        for (quest, pickup) in [(true, false), (false, true), (true, true)] {
+            let root = json!({
+                "playerData": {"QuestCompletionData": {"savedData": [
+                    {"Name":"Rock Rollers", "Data":{"IsCompleted":quest}}
+                ]}},
+                "sceneData": {"persistentBools": {"serializedList": [
+                    {"SceneName":"Bone_10", "ID":"Collectable Item Pickup Locket", "Value":pickup}
+                ]}}
+            });
+            assert_eq!(
+                acquired(&root, "item.memory-lockets.memory-locket-bone-bottom")?,
+                Fact::Yes
+            );
+        }
+        for (found, bought) in [(true, false), (false, true)] {
+            let root =
+                json!({"playerData": {"collectedWardKey":found, "MerchantEnclaveWardKey":bought}});
+            assert_eq!(acquired(&root, "item.keys.white-key")?, Fact::Yes);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn troupe_location_is_not_spool_reward_evidence() -> Result<(), Box<dyn std::error::Error>> {
+        let id = "item.spool-fragments.spool-fragment-7";
+        assert_eq!(
+            acquired(&json!({"playerData":{"CaravanTroupeLocation":10}}), id)?,
+            Fact::Unknown
+        );
+        assert_eq!(
+            acquired(
+                &json!({"playerData":{"CaravanTroupeLocation":10,"MetCaravanTroupeLeaderJudge":false}}),
+                id
+            )?,
+            Fact::No
+        );
+        assert_eq!(
+            acquired(
+                &json!({"playerData":{"CaravanTroupeLocation":0,"MetCaravanTroupeLeaderJudge":true}}),
+                id
+            )?,
+            Fact::Yes
+        );
+        Ok(())
+    }
+
     const CONSUMED_PICKUPS: [(&str, &str); 4] = [
         ("item.collectibles.cogheart-piece-memorium", "Arborium_10"),
         (

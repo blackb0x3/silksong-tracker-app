@@ -1,0 +1,667 @@
+{
+  "version": 1,
+  "baselineCommit": "e00460f",
+  "scope": "Static bundled content coverage only; contains no user save values or paths.",
+  "catalogRecords": 1503,
+  "mapLocations": 3217,
+  "linkedLocations": 1956,
+  "categories": [
+    {
+      "id": "category.abilities",
+      "label": "Abilities",
+      "records": 21,
+      "recordsWithMarker": 20,
+      "unsupportedRules": 0,
+      "quantityOnly": 1
+    },
+    {
+      "id": "category.bellhome",
+      "label": "Bellhome",
+      "records": 8,
+      "recordsWithMarker": 8,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.bellways",
+      "label": "Bellways",
+      "records": 12,
+      "recordsWithMarker": 12,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.bosses",
+      "label": "Bosses",
+      "records": 44,
+      "recordsWithMarker": 44,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.caches-secrets",
+      "label": "Caches & Secrets",
+      "records": 680,
+      "recordsWithMarker": 339,
+      "unsupportedRules": 341,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.craftmetals",
+      "label": "Craftmetals",
+      "records": 8,
+      "recordsWithMarker": 8,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.crests",
+      "label": "Crests",
+      "records": 11,
+      "recordsWithMarker": 10,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.lost-fleas",
+      "label": "Lost Fleas",
+      "records": 30,
+      "recordsWithMarker": 30,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.hunter-s-journal",
+      "label": "Hunter's Journal",
+      "records": 237,
+      "recordsWithMarker": 237,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.keys",
+      "label": "Keys",
+      "records": 12,
+      "recordsWithMarker": 9,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.mapping-supplies",
+      "label": "Mapping Supplies",
+      "records": 41,
+      "recordsWithMarker": 14,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.mask-shards",
+      "label": "Mask Shards",
+      "records": 20,
+      "recordsWithMarker": 20,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.materium",
+      "label": "Materium",
+      "records": 43,
+      "recordsWithMarker": 0,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.mementos",
+      "label": "Mementos",
+      "records": 12,
+      "recordsWithMarker": 7,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.memory-lockets",
+      "label": "Memory Lockets",
+      "records": 20,
+      "recordsWithMarker": 20,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.mossberries",
+      "label": "Mossberries",
+      "records": 7,
+      "recordsWithMarker": 7,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.pale-oil",
+      "label": "Pale Oil",
+      "records": 3,
+      "recordsWithMarker": 3,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.relics",
+      "label": "Relics",
+      "records": 21,
+      "recordsWithMarker": 21,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.silkeaters",
+      "label": "Silkeaters",
+      "records": 10,
+      "recordsWithMarker": 10,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.spool-fragments",
+      "label": "Spool Fragments",
+      "records": 18,
+      "recordsWithMarker": 18,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.stats",
+      "label": "Stats",
+      "records": 4,
+      "recordsWithMarker": 0,
+      "unsupportedRules": 0,
+      "quantityOnly": 4
+    },
+    {
+      "id": "category.tasks",
+      "label": "Tasks",
+      "records": 85,
+      "recordsWithMarker": 25,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.tools",
+      "label": "Tools",
+      "records": 64,
+      "recordsWithMarker": 56,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.unique-spawns",
+      "label": "Unique Spawns",
+      "records": 58,
+      "recordsWithMarker": 46,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.upgrades",
+      "label": "Upgrades",
+      "records": 15,
+      "recordsWithMarker": 12,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.ventrica-stations",
+      "label": "Ventrica Stations",
+      "records": 7,
+      "recordsWithMarker": 7,
+      "unsupportedRules": 0,
+      "quantityOnly": 0
+    },
+    {
+      "id": "category.collectibles",
+      "label": "Miscellaneous Collectibles",
+      "records": 12,
+      "recordsWithMarker": 8,
+      "unsupportedRules": 0,
+      "quantityOnly": 1
+    }
+  ],
+  "unlinkedLocationsByType": {
+    "map-type.bead": 100,
+    "map-type.bells": 6,
+    "map-type.bench": 82,
+    "map-type.everbloom": 1,
+    "map-type.gate": 39,
+    "map-type.gauntlet": 39,
+    "map-type.giver": 14,
+    "map-type.goal": 10,
+    "map-type.lever": 109,
+    "map-type.lift": 7,
+    "map-type.lock": 24,
+    "map-type.masked": 216,
+    "map-type.npc": 120,
+    "map-type.person": 7,
+    "map-type.qitem": 30,
+    "map-type.rosaries": 32,
+    "map-type.rosary-cache": 149,
+    "map-type.shakra": 17,
+    "map-type.shard-cache": 155,
+    "map-type.shards": 17,
+    "map-type.shop": 14,
+    "map-type.shortcut": 23,
+    "map-type.silk-cocoon": 18,
+    "map-type.silkwall": 2,
+    "map-type.wall": 13,
+    "map-type.wishwall": 3,
+    "map-type.wspot": 14
+  },
+  "inventoryFamilies": [
+    {
+      "id": "inventory.arcane-egg",
+      "label": "Arcane Egg",
+      "canonicalIds": [
+        "item.relics.arcane-egg"
+      ]
+    },
+    {
+      "id": "inventory.architects-key",
+      "label": "Architect's Key",
+      "canonicalIds": [
+        "item.keys.architect-s-key"
+      ]
+    },
+    {
+      "id": "inventory.beast-shard",
+      "label": "Beast Shard",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.bellhome-key",
+      "label": "Bellhome Key",
+      "canonicalIds": [
+        "item.keys.bellhome-key"
+      ]
+    },
+    {
+      "id": "inventory.bone-scroll",
+      "label": "Bone Scroll",
+      "canonicalIds": [
+        "item.relics.bone-scroll-greymoor",
+        "item.relics.bone-scroll-far-fields",
+        "item.relics.bone-scroll-underworks",
+        "item.relics.bone-scroll-wisp-thicket"
+      ]
+    },
+    {
+      "id": "inventory.choral-commandment",
+      "label": "Choral Commandment",
+      "canonicalIds": [
+        "item.relics.choral-commandment-bone-bottom",
+        "item.relics.choral-commandment-whiteward",
+        "item.relics.choral-commandment-whiteward-2",
+        "item.relics.choral-commandment-songclave"
+      ]
+    },
+    {
+      "id": "inventory.crafting-kit",
+      "label": "Crafting Kit",
+      "canonicalIds": [
+        "item.upgrades.crafting-kit-upgrade-1",
+        "item.upgrades.crafting-kit-upgrade-2",
+        "item.upgrades.crafting-kit-upgrade-3",
+        "item.upgrades.crafting-kit-upgrade-4",
+        "item.upgrades.base-crafting-kit"
+      ]
+    },
+    {
+      "id": "inventory.craftmetal",
+      "label": "Craftmetal",
+      "canonicalIds": [
+        "item.craftmetals.craftmetal-1",
+        "item.craftmetals.craftmetal-2",
+        "item.craftmetals.craftmetal-3",
+        "item.craftmetals.craftmetal-4",
+        "item.craftmetals.craftmetal-5",
+        "item.craftmetals.craftmetal-6",
+        "item.craftmetals.craftmetal-7",
+        "item.craftmetals.craftmetal-8"
+      ]
+    },
+    {
+      "id": "inventory.craw-memento",
+      "label": "Craw Memento",
+      "canonicalIds": [
+        "item.mementos.craw-memento"
+      ]
+    },
+    {
+      "id": "inventory.craw-summons",
+      "label": "Craw Summons",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.crawbell",
+      "label": "Crawbell",
+      "canonicalIds": [
+        "item.collectibles.crawbell",
+        "item.bellhome.crawbell"
+      ]
+    },
+    {
+      "id": "inventory.diving-bell-key",
+      "label": "Diving Bell Key",
+      "canonicalIds": [
+        "item.keys.diving-bell-key"
+      ]
+    },
+    {
+      "id": "inventory.everbloom",
+      "label": "Everbloom",
+      "canonicalIds": [
+        "item.abilities.everbloom"
+      ]
+    },
+    {
+      "id": "inventory.farsight",
+      "label": "Farsight",
+      "canonicalIds": [
+        "item.collectibles.farsight",
+        "item.bellhome.farsight"
+      ]
+    },
+    {
+      "id": "inventory.frayed-rosary-string",
+      "label": "Frayed Rosary String",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.grey-memento",
+      "label": "Grey Memento",
+      "canonicalIds": [
+        "item.mementos.grey-memento"
+      ]
+    },
+    {
+      "id": "inventory.growstone",
+      "label": "Growstone",
+      "canonicalIds": [
+        "item.collectibles.growstone"
+      ]
+    },
+    {
+      "id": "inventory.guardians-memento",
+      "label": "Guardian's Memento",
+      "canonicalIds": [
+        "item.mementos.guardian-s-memento"
+      ]
+    },
+    {
+      "id": "inventory.heavy-rosary-necklace",
+      "label": "Heavy Rosary Necklace",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.heros-memento",
+      "label": "Hero's Memento",
+      "canonicalIds": [
+        "item.mementos.hero-s-memento"
+      ]
+    },
+    {
+      "id": "inventory.hornet-statuette",
+      "label": "Hornet Statuette",
+      "canonicalIds": [
+        "item.collectibles.hornet-statuette"
+      ]
+    },
+    {
+      "id": "inventory.hunters-journal",
+      "label": "Hunter's Journal",
+      "canonicalIds": [
+        "item.collectibles.hunter-s-journal"
+      ]
+    },
+    {
+      "id": "inventory.hunters-memento",
+      "label": "Hunter's Memento",
+      "canonicalIds": [
+        "item.mementos.hunter-s-memento"
+      ]
+    },
+    {
+      "id": "inventory.mask-shard",
+      "label": "Mask Shard",
+      "canonicalIds": [
+        "item.mask-shards.mask-shard-1",
+        "item.mask-shards.mask-shard-2",
+        "item.mask-shards.mask-shard-3",
+        "item.mask-shards.mask-shard-4",
+        "item.mask-shards.mask-shard-5",
+        "item.mask-shards.mask-shard-6",
+        "item.mask-shards.mask-shard-7",
+        "item.mask-shards.mask-shard-8",
+        "item.mask-shards.mask-shard-9",
+        "item.mask-shards.mask-shard-10",
+        "item.mask-shards.mask-shard-11",
+        "item.mask-shards.mask-shard-12",
+        "item.mask-shards.mask-shard-13",
+        "item.mask-shards.mask-shard-14",
+        "item.mask-shards.mask-shard-15",
+        "item.mask-shards.mask-shard-16",
+        "item.mask-shards.mask-shard-17",
+        "item.mask-shards.mask-shard-18",
+        "item.mask-shards.mask-shard-19",
+        "item.mask-shards.mask-shard-20"
+      ]
+    },
+    {
+      "id": "inventory.materium",
+      "label": "Materium",
+      "canonicalIds": [
+        "item.collectibles.materium",
+        "item.bellhome.materium"
+      ]
+    },
+    {
+      "id": "inventory.memory-locket",
+      "label": "Memory Locket",
+      "canonicalIds": [
+        "item.memory-lockets.memory-locket-far-fields",
+        "item.memory-lockets.memory-locket-hunter-s-march",
+        "item.memory-lockets.memory-locket-greymoor",
+        "item.memory-lockets.memory-locket-greymoor-2",
+        "item.memory-lockets.memory-locket-bellhart",
+        "item.memory-lockets.memory-locket-bellhart-2",
+        "item.memory-lockets.memory-locket-bone-bottom",
+        "item.memory-lockets.memory-locket-the-marrow",
+        "item.memory-lockets.memory-locket-choral-chambers",
+        "item.memory-lockets.memory-locket-wormways",
+        "item.memory-lockets.memory-locket-blasted-steps",
+        "item.memory-lockets.memory-locket-underworks",
+        "item.memory-lockets.memory-locket-whispering-vaults",
+        "item.memory-lockets.memory-locket-bilewater",
+        "item.memory-lockets.memory-locket-deep-docks",
+        "item.memory-lockets.memory-locket-bilewater-2",
+        "item.memory-lockets.memory-locket-the-slab",
+        "item.memory-lockets.memory-locket-memorium",
+        "item.memory-lockets.memory-locket-far-fields-2",
+        "item.memory-lockets.memory-locket-sands-of-karak"
+      ]
+    },
+    {
+      "id": "inventory.pale-oil",
+      "label": "Pale Oil",
+      "canonicalIds": [
+        "item.pale-oil.pale-oil-1",
+        "item.pale-oil.pale-oil-2",
+        "item.pale-oil.pale-oil-3"
+      ]
+    },
+    {
+      "id": "inventory.pale-rosary-necklace",
+      "label": "Pale Rosary Necklace",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.plasmium-gland",
+      "label": "Plasmium Gland",
+      "canonicalIds": [
+        "item.collectibles.plasmium-gland"
+      ]
+    },
+    {
+      "id": "inventory.pristine-core",
+      "label": "Pristine Core",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.psalm-cylinder",
+      "label": "Psalm Cylinder",
+      "canonicalIds": [
+        "item.relics.psalm-cylinder-blasted-steps",
+        "item.relics.psalm-cylinder-whispering-vaults",
+        "item.relics.psalm-cylinder-whispering-vaults-2",
+        "item.relics.psalm-cylinder-high-halls",
+        "item.relics.psalm-cylinder-underworks"
+      ]
+    },
+    {
+      "id": "inventory.rosaries",
+      "label": "Rosaries",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.rosary-necklace",
+      "label": "Rosary Necklace",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.rosary-string",
+      "label": "Rosary String",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.rune-harp",
+      "label": "Rune Harp",
+      "canonicalIds": [
+        "item.relics.rune-harp-weavernest-atla",
+        "item.relics.rune-harp-far-fields",
+        "item.relics.rune-harp-high-halls"
+      ]
+    },
+    {
+      "id": "inventory.shard-bundle",
+      "label": "Shard Bundle",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.shell-shards",
+      "label": "Shell Shards",
+      "canonicalIds": []
+    },
+    {
+      "id": "inventory.silkeater",
+      "label": "Silkeater",
+      "canonicalIds": [
+        "item.silkeaters.silkeater-deep-docks",
+        "item.silkeaters.silkeater-greymoor",
+        "item.silkeaters.silkeater-blasted-steps",
+        "item.silkeaters.silkeater-exhaust-organ",
+        "item.silkeaters.silkeater-choral-chambers",
+        "item.silkeaters.silkeater-choral-chambers-2",
+        "item.silkeaters.silkeater-whispering-vaults",
+        "item.silkeaters.silkeater-whiteward",
+        "item.silkeaters.silkeater-the-cradle",
+        "item.silkeaters.silkeater-underworks"
+      ]
+    },
+    {
+      "id": "inventory.simple-key",
+      "label": "Simple Key",
+      "canonicalIds": [
+        "item.keys.simple-key-1",
+        "item.keys.simple-key-2",
+        "item.keys.simple-key-3",
+        "item.keys.simple-key-4"
+      ]
+    },
+    {
+      "id": "inventory.slab-keys",
+      "label": "Slab Keys",
+      "canonicalIds": [
+        "item.keys.key-of-indolent",
+        "item.keys.key-of-heretic",
+        "item.keys.key-of-apostate"
+      ]
+    },
+    {
+      "id": "inventory.spool-fragment",
+      "label": "Spool Fragment",
+      "canonicalIds": [
+        "item.spool-fragments.spool-fragment-1",
+        "item.spool-fragments.spool-fragment-2",
+        "item.spool-fragments.spool-fragment-3",
+        "item.spool-fragments.spool-fragment-4",
+        "item.spool-fragments.spool-fragment-5",
+        "item.spool-fragments.spool-fragment-6",
+        "item.spool-fragments.spool-fragment-7",
+        "item.spool-fragments.spool-fragment-8",
+        "item.spool-fragments.spool-fragment-9",
+        "item.spool-fragments.spool-fragment-10",
+        "item.spool-fragments.spool-fragment-11",
+        "item.spool-fragments.spool-fragment-12",
+        "item.spool-fragments.spool-fragment-13",
+        "item.spool-fragments.spool-fragment-14",
+        "item.spool-fragments.spool-fragment-15",
+        "item.spool-fragments.spool-fragment-16",
+        "item.spool-fragments.spool-fragment-17",
+        "item.spool-fragments.spool-fragment-18"
+      ]
+    },
+    {
+      "id": "inventory.sprintmaster-memento",
+      "label": "Sprintmaster Memento",
+      "canonicalIds": [
+        "item.mementos.sprintmaster-memento"
+      ]
+    },
+    {
+      "id": "inventory.surface-memento",
+      "label": "Surface Memento",
+      "canonicalIds": [
+        "item.mementos.surface-memento"
+      ]
+    },
+    {
+      "id": "inventory.surgeons-key",
+      "label": "Surgeon's Key",
+      "canonicalIds": [
+        "item.keys.surgeon-s-key"
+      ]
+    },
+    {
+      "id": "inventory.tool-pouch",
+      "label": "Tool Pouch",
+      "canonicalIds": [
+        "item.upgrades.tool-pouch-upgrade-1",
+        "item.upgrades.tool-pouch-upgrade-2",
+        "item.upgrades.tool-pouch-upgrade-3",
+        "item.upgrades.tool-pouch-upgrade-4",
+        "item.upgrades.base-tool-pouch"
+      ]
+    },
+    {
+      "id": "inventory.weaver-effigy",
+      "label": "Weaver Effigy",
+      "canonicalIds": [
+        "item.relics.weaver-effigy-bone-bottom",
+        "item.relics.weaver-effigy-shellwood",
+        "item.relics.weaver-effigy-the-slab"
+      ]
+    },
+    {
+      "id": "inventory.white-key",
+      "label": "White Key",
+      "canonicalIds": [
+        "item.keys.white-key"
+      ]
+    }
+  ]
+}

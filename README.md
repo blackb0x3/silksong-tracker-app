@@ -20,6 +20,11 @@ locally for personal builds and is not distributed by this repository.
 - Ruined Tool and the three Cogheart Piece locations use persistent pickup
   records, so using them does not erase completion. Missing pickup evidence
   remains unknown; activating Second Sentinel is separate from defeating it.
+- Atlas markers share recorded acquisition with Progress, including White Key,
+  both Bone Bottom Memory Locket routes, travel-station unlocks and reviewed
+  quest rewards. Pickups remain separate from Bellhome installation or memento
+  deposit. See the [tracking coverage audit](docs/tracking-coverage-audit.md)
+  for the complete review and remaining unknowns.
 - Browse 27 categories with multi-act/status filters, spoiler-safe search,
   alternative/upgrade relationships and offline acquisition hints. Catalog goal
   counts are separate from the game’s completion percentage.

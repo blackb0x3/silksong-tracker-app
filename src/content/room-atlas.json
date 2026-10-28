@@ -3505,7 +3505,7 @@
       "id": "Room_CrowCourt_02|Crawbell",
       "sceneId": "Room_CrowCourt_02",
       "label": "Crawbell",
-      "itemId": null,
+      "itemId": "item.collectibles.crawbell",
       "x": 19.41,
       "y": 44.2774925
     },

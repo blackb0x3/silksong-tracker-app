@@ -1141,5 +1141,279 @@
         ]
       }
     ]
+  },
+  {
+    "itemId": "item.abilities.beastling-call",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bellhart · Belltown_basement. The pin identifies the room; an exact object position and entrance route are not verified.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Obtain Beastling Call at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "caveat",
+        "text": "This map occurrence is listed from Act 3; conversations and quest state may impose further conditions.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed",
+        "acts": [
+          "3"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.abilities.elegy-of-the-deep",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Moss Grotto · Tut_04. The pin identifies the room; an exact object position and entrance route are not verified.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Obtain Elegy of the Deep at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "caveat",
+        "text": "This map occurrence is listed from Act 3; conversations and quest state may impose further conditions.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed",
+        "acts": [
+          "3"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.keys.bellhome-key",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bellhart · Belltown. The map pin is in the lower right part of this room's bounds; use the map position for orientation, not as a verified entrance route.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Bellhome Key at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "use",
+        "text": "This key unlocks Bellhome in Bellhart.",
+        "sourceId": "source.pharloom-latest",
+        "sourcePath": "js/data.js",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.farsight",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "The Abyss · Abyss_08. The map pin is in the upper right part of this room's bounds; use the map position for orientation, not as a verified entrance route.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Farsight at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "caveat",
+        "text": "This map occurrence is listed from Act 3; conversations and quest state may impose further conditions.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed",
+        "acts": [
+          "3"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.materium",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Memorium · Arborium_07. The map pin is in the middle central part of this room's bounds; use the map position for orientation, not as a verified entrance route.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Materium at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.crawbell",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Greymoor · Greymoor_15b. The pin identifies the room; an exact object position and entrance route are not verified.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Crawbell at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "use",
+        "text": "Install the Crawbell outside Bellhome; visiting Craws leave Rosaries and Shell Shards in it.",
+        "sourceId": "source.pharloom-latest",
+        "sourcePath": "js/data.js",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.silkeaters.silkeater-underworks",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Underworks · Under_20. The pin identifies the room; an exact object position and entrance route are not verified.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Silkeater at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "caveat",
+        "text": "This map occurrence is listed from Act 2; conversations and quest state may impose further conditions.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed",
+        "acts": [
+          "2"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.conjoined-heart",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Verdania · Clover_01. The map pin is in the lower right part of this room's bounds; use the map position for orientation, not as a verified entrance route.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Conjoined Heart at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/collectibles.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "caveat",
+        "text": "This map occurrence is listed from Act 3; conversations and quest state may impose further conditions.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/collectibles.js",
+        "review": "reviewed",
+        "acts": [
+          "3"
+        ]
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.hunter-s-journal",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "step",
+        "text": "Obtain the Hunter’s Journal from the Hunter. Possessing the book is separate from researching its entries.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/savefile.js",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.plasmium-gland",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "step",
+        "text": "Complete Advanced Alchemy for the Plasmium Gland reward. The completed reward wish remains evidence after inventory changes.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/shop.js#REWARDS",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.growstone",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "step",
+        "text": "Complete A Vassal Lost in Steel Soul mode for the Growstone reward. Its current Shell Shard contents do not determine acquisition.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/shop.js#REWARDS",
+        "review": "reviewed"
+      }
+    ]
   }
 ]

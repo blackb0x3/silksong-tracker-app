@@ -4,7 +4,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
-import { reviewedCollectibleItemId } from './lib/reviewed-collectible-links.mjs';
+import { reviewedCollectibleItemId, reviewedAtlasItemId, equivalentSourceRules } from './lib/reviewed-collectible-links.mjs';
+import { extractLiteralTables } from './lib/load-pharloom-knowledge.mjs';
 
 const revision = 'ebcc2e9bda3c84ba3529d982d429a724b94597eb';
 const source = resolve(process.argv[2] ?? '');
@@ -26,6 +27,7 @@ const rooms = new Map(base.rooms.map(r => [r.id.toLowerCase(), r]));
 const placed = new Map(world.rooms.map(r => [r.sceneId.toLowerCase(), r]));
 const owners = new Map(read('src/content/map-reveal-rules.json').pieces.filter(p => p.ownerSceneId).map(p => [p.s.toLowerCase(), p.ownerSceneId]));
 const entries = catalog.entries;
+const { ART_PD } = extractLiteralTables(readFileSync(join(source, 'js/savefile.js'), 'utf8'), ['ART_PD']);
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 const translations = { bool: 'sceneDataBool', flag: 'flag', min: 'flagMin', quest: 'quest', relic: 'relic', memento: 'mementoDeposit', visited: 'sceneVisited', tool: 'tool', geo: 'sceneDataGeo', int: 'sceneDataInt' };
 function sourceCheck(m) {
@@ -37,10 +39,17 @@ function sourceCheck(m) {
   if (key[0] === 'bell') return ['flag', key[1]];
   if (key[0] === 'tools') return ['tool', S.collectibles.TOOLS[key[1]]?.[0]];
   if (key[0] === 'crests') return ['crest', S.collectibles.CRESTS[key[1]]];
+  if (key[0] === 'arts' && ART_PD[key[1]]) return ['flag', ART_PD[key[1]]];
+  if (key[0] === 'pin') return S.map.PINS[Number(key[1])]?.[4] ?? null;
   return null;
 }
 function linked(m) {
   const check = sourceCheck(m);
+  // Exact compound alternatives and exact object identities take precedence
+  // over legacy punctuation-normalized matching, which can collide.
+  const rules = equivalentSourceRules(check, translations);
+  const exact = rules ? entries.filter(entry => JSON.stringify(entry.rules) === JSON.stringify(rules)) : [];
+  if (exact.length === 1) return exact[0];
   if (check && (translations[check[0]] || check[0] === 'crest')) {
     const kind = translations[check[0]] ?? check[0];
     const args = check.slice(1);
@@ -128,6 +137,8 @@ for (const location of locations) {
   const mark = marks.find(mark => mark.key === location.sourceKey);
   const reviewed = reviewedCollectibleItemId(location.id, location.sourceKey, mark && sourceCheck(mark), entries);
   if (reviewed) location.itemId = reviewed;
+  const atlasReview = reviewedAtlasItemId(location, mark && sourceCheck(mark), entries);
+  if (atlasReview) location.itemId = atlasReview;
 }
 // Remembered catalog-level type choices still enable their more specific map families.
 for (const type of types) {

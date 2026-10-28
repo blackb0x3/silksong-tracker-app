@@ -3,6 +3,9 @@
 The original milestone counts and validation below are historical. The
 [consumed quest pickup correction](#consumed-quest-pickup-correction) records
 the subsequent four-entry addition and its evidence boundary.
+The later [tracking coverage audit](tracking-coverage-audit.md) adds eleven
+reviewed acquisitions and corrects atlas joins and alternate reward evidence;
+its totals supersede the historical counts on this page.
 
 24 October 2026. This expands the original save-reader MVP into a completion tracker.
 

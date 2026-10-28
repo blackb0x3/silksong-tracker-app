@@ -3,7 +3,7 @@
   "sourceRevision": "ebcc2e9bda3c84ba3529d982d429a724b94597eb",
   "completionistRevision": "7f85ff6146516f913065143c67e3402247557e8c",
   "counts": {
-    "collectible": 362,
+    "collectible": 373,
     "context": 362,
     "resource-pickup": 377,
     "world-interaction": 303,
@@ -564,10 +564,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:9"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -579,10 +581,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:8"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -594,10 +598,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:1"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -609,10 +615,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:2"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -624,10 +632,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:3"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -639,10 +649,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:0"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -654,10 +666,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:10"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -669,10 +683,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:4"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -684,10 +700,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:11"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -699,10 +717,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:7"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -714,10 +734,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:6"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -729,10 +751,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:5"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -2465,7 +2489,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:extra:150"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "approach",
@@ -2486,7 +2512,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:extra:151"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "approach",
@@ -2507,7 +2535,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:extra:152"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "approach",
@@ -9582,7 +9612,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:extra:478"
+      ],
       "acquisitionApplicable": false,
       "unresolved": [
         "approach",
@@ -9622,7 +9654,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:extra:480"
+      ],
       "acquisitionApplicable": false,
       "unresolved": [
         "approach",
@@ -21871,10 +21905,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "Song_Enclave|Ward Key"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -21910,7 +21946,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:extra:1395"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -24017,10 +24055,13 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:piece:44",
+        "pharloom:piece:44:found"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -25165,13 +25206,17 @@
       "categoryId": "category.spool-fragments",
       "disposition": "collectible",
       "coverage": "hint",
-      "sourceTargets": [],
+      "sourceTargets": [
+        "pieces:26"
+      ],
       "familyIds": [],
-      "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasStructuredAction": true,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:piece:26"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -25496,7 +25541,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:task:79"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -25513,7 +25560,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:task:56"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -25623,7 +25672,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:task:81"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -25674,7 +25725,20 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:task:44",
+        "pharloom:task:45",
+        "pharloom:task:46",
+        "pharloom:task:47",
+        "pharloom:task:48",
+        "pharloom:task:49",
+        "pharloom:task:50",
+        "pharloom:task:51",
+        "pharloom:task:52",
+        "pharloom:task:53",
+        "pharloom:task:54",
+        "pharloom:task:55"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -28980,13 +29044,17 @@
       "categoryId": "category.upgrades",
       "disposition": "collectible",
       "coverage": "hint",
-      "sourceTargets": [],
+      "sourceTargets": [
+        "pieces:104"
+      ],
       "familyIds": [],
       "hasStructuredAction": true,
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:piece:104"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -29126,10 +29194,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:96"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -29141,10 +29211,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:90"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -29156,10 +29228,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:92"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -29171,10 +29245,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:94"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -29186,10 +29262,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:93"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -29201,10 +29279,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:91"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -29216,10 +29296,12 @@
       "sourceTargets": [],
       "familyIds": [],
       "hasStructuredAction": false,
-      "hasLocation": false,
+      "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": false,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:pin:97"
+      ],
       "acquisitionApplicable": false,
       "unresolved": []
     },
@@ -29880,6 +29962,210 @@
       "linkedLocations": [
         "Shadow_Weavehome|Broken SilkShot"
       ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.abilities.beastling-call",
+      "categoryId": "category.abilities",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "pharloom:arts:beastling-call"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.abilities.elegy-of-the-deep",
+      "categoryId": "category.abilities",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "pharloom:arts:elegy-of-the-deep"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.keys.bellhome-key",
+      "categoryId": "category.keys",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "pharloom:extra:1396"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.farsight",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "Abyss_08|Farsight"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.materium",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "Arborium_07|Materium"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.crawbell",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "Room_CrowCourt_02|Crawbell",
+        "pharloom:extra:1397"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.silkeaters.silkeater-underworks",
+      "categoryId": "category.silkeaters",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "pharloom:extra:1404"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.conjoined-heart",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "pharloom:piece:117"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.hunter-s-journal",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": false,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.plasmium-gland",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": false,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.growstone",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": false,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"

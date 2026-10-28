@@ -1,0 +1,679 @@
+[
+  {
+    "markerId": "Song_Enclave|Ward Key",
+    "sourceKey": "extra:1042",
+    "sceneId": "Song_Enclave",
+    "itemId": "item.keys.white-key",
+    "sourceCheck": [
+      "flag",
+      "collectedWardKey"
+    ],
+    "catalogRules": [
+      {
+        "kind": "flagAnyOf",
+        "args": [
+          "collectedWardKey",
+          "MerchantEnclaveWardKey"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:piece:44",
+    "sourceKey": "piece:44",
+    "sceneId": "Bonetown",
+    "itemId": "item.memory-lockets.memory-locket-bone-bottom",
+    "sourceCheck": [
+      "any",
+      [
+        "quest",
+        "Rock Rollers"
+      ],
+      [
+        "bool",
+        "Bone_10",
+        "Collectable Item Pickup Locket"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "quest",
+        "args": [
+          "Rock Rollers"
+        ]
+      },
+      {
+        "kind": "sceneDataBool",
+        "args": [
+          "Bone_10",
+          "Collectable Item Pickup Locket"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:piece:44:found",
+    "sourceKey": "piece:44:found",
+    "sceneId": "Bone_10",
+    "itemId": "item.memory-lockets.memory-locket-bone-bottom",
+    "sourceCheck": [
+      "any",
+      [
+        "quest",
+        "Rock Rollers"
+      ],
+      [
+        "bool",
+        "Bone_10",
+        "Collectable Item Pickup Locket"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "quest",
+        "args": [
+          "Rock Rollers"
+        ]
+      },
+      {
+        "kind": "sceneDataBool",
+        "args": [
+          "Bone_10",
+          "Collectable Item Pickup Locket"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:extra:1395",
+    "sourceKey": "extra:1395",
+    "sceneId": "Dock_12",
+    "itemId": "item.keys.diving-bell-key",
+    "sourceCheck": [
+      "any",
+      [
+        "flag",
+        "BallowGivenKey"
+      ],
+      [
+        "held",
+        "Dock Key"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "BallowGivenKey"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:extra:1396",
+    "sourceKey": "extra:1396",
+    "sceneId": "Belltown",
+    "itemId": "item.keys.bellhome-key",
+    "sourceCheck": [
+      "any",
+      [
+        "flag",
+        "BelltownGreeterHouseFullDlg"
+      ],
+      [
+        "flag",
+        "BelltownHouseUnlocked"
+      ],
+      [
+        "held",
+        "Belltown House Key"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flagAnyOf",
+        "args": [
+          "BelltownGreeterHouseFullDlg",
+          "BelltownHouseUnlocked"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:extra:1397",
+    "sourceKey": "extra:1397",
+    "sceneId": "Greymoor_15b",
+    "itemId": "item.collectibles.crawbell",
+    "sourceCheck": [
+      "any",
+      [
+        "bool",
+        "Room_CrowCourt_02",
+        "Collectable Item Pickup Crawbell"
+      ],
+      [
+        "held",
+        "Crawbell"
+      ],
+      [
+        "flag",
+        "CrawbellInstalled"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "sceneDataBool",
+        "args": [
+          "Room_CrowCourt_02",
+          "Collectable Item Pickup Crawbell"
+        ]
+      },
+      {
+        "kind": "flag",
+        "args": [
+          "CrawbellInstalled"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:0",
+    "sourceKey": "pin:0",
+    "sceneId": "Belltown",
+    "itemId": "item.bellways.bellhart",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedBelltownStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedBelltownStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:1",
+    "sourceKey": "pin:1",
+    "sceneId": "Bellway_02",
+    "itemId": "item.bellways.deep-docks",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedDocksStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedDocksStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:2",
+    "sourceKey": "pin:2",
+    "sceneId": "Bellway_03",
+    "itemId": "item.bellways.far-fields",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedBoneforestEastStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedBoneforestEastStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:3",
+    "sourceKey": "pin:3",
+    "sceneId": "Bellway_04",
+    "itemId": "item.bellways.greymoor",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedGreymoorStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedGreymoorStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:4",
+    "sourceKey": "pin:4",
+    "sceneId": "Bellway_08",
+    "itemId": "item.bellways.blasted-steps",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedCoralTowerStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedCoralTowerStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:5",
+    "sourceKey": "pin:5",
+    "sceneId": "Bellway_Aqueduct",
+    "itemId": "item.bellways.putrified-ducts",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedAqueductStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedAqueductStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:6",
+    "sourceKey": "pin:6",
+    "sceneId": "Bellway_City",
+    "itemId": "item.bellways.grand-bellway",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedCityStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedCityStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:7",
+    "sourceKey": "pin:7",
+    "sceneId": "Bellway_Shadow",
+    "itemId": "item.bellways.bilewater",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedShadowStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedShadowStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:8",
+    "sourceKey": "pin:8",
+    "sceneId": "Bone_05",
+    "itemId": "item.bellways.the-marrow",
+    "sourceCheck": [
+      "flag",
+      "UnlockedFastTravel"
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedFastTravel"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:9",
+    "sourceKey": "pin:9",
+    "sceneId": "Bonetown",
+    "itemId": "item.bellways.bone-bottom",
+    "sourceCheck": [
+      "flag",
+      "UnlockedFastTravel"
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedFastTravel"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:10",
+    "sourceKey": "pin:10",
+    "sceneId": "Shellwood_19",
+    "itemId": "item.bellways.shellwood",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedShellwoodStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedShellwoodStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:11",
+    "sourceKey": "pin:11",
+    "sceneId": "Slab_06",
+    "itemId": "item.bellways.the-slab",
+    "sourceCheck": [
+      "all",
+      [
+        "flag",
+        "UnlockedFastTravel"
+      ],
+      [
+        "flag",
+        "UnlockedPeakStation"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedPeakStation"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:90",
+    "sourceKey": "pin:90",
+    "sceneId": "Arborium_Tube",
+    "itemId": "item.ventrica-stations.memorium",
+    "sourceCheck": [
+      "flag",
+      "UnlockedArboriumTube"
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedArboriumTube"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:91",
+    "sourceKey": "pin:91",
+    "sceneId": "Bellway_City",
+    "itemId": "item.ventrica-stations.grand-bellway",
+    "sourceCheck": [
+      "flag",
+      "UnlockedCityBellwayTube"
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedCityBellwayTube"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:92",
+    "sourceKey": "pin:92",
+    "sceneId": "Hang_06b",
+    "itemId": "item.ventrica-stations.high-halls",
+    "sourceCheck": [
+      "flag",
+      "UnlockedHangTube"
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedHangTube"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:93",
+    "sourceKey": "pin:93",
+    "sceneId": "Song_01b",
+    "itemId": "item.ventrica-stations.choral-chambers",
+    "sourceCheck": [
+      "flag",
+      "UnlockedSongTube"
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedSongTube"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:94",
+    "sourceKey": "pin:94",
+    "sceneId": "Song_Enclave_Tube",
+    "itemId": "item.ventrica-stations.first-shrine",
+    "sourceCheck": [
+      "flag",
+      "UnlockedEnclaveTube"
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedEnclaveTube"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:96",
+    "sourceKey": "pin:96",
+    "sceneId": "Tube_Hub",
+    "itemId": "item.ventrica-stations.terminus",
+    "sourceCheck": [
+      "any",
+      [
+        "flag",
+        "UnlockedArboriumTube"
+      ],
+      [
+        "flag",
+        "UnlockedEnclaveTube"
+      ],
+      [
+        "flag",
+        "UnlockedHangTube"
+      ],
+      [
+        "flag",
+        "UnlockedSongTube"
+      ],
+      [
+        "flag",
+        "UnlockedUnderTube"
+      ],
+      [
+        "flag",
+        "UnlockedCityBellwayTube"
+      ]
+    ],
+    "catalogRules": [
+      {
+        "kind": "flagAnyOf",
+        "args": [
+          "UnlockedArboriumTube",
+          "UnlockedHangTube",
+          "UnlockedSongTube",
+          "UnlockedCityBellwayTube",
+          "UnlockedUnderTube",
+          "UnlockedEnclaveTube"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:pin:97",
+    "sourceKey": "pin:97",
+    "sceneId": "Under_22",
+    "itemId": "item.ventrica-stations.underworks",
+    "sourceCheck": [
+      "flag",
+      "UnlockedUnderTube"
+    ],
+    "catalogRules": [
+      {
+        "kind": "flag",
+        "args": [
+          "UnlockedUnderTube"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:extra:150",
+    "sourceKey": "extra:150",
+    "sceneId": "Bonegrave",
+    "itemId": "item.caches-secrets.rosary-pilgrim-bonegrave",
+    "sourceCheck": [
+      "bool",
+      "Bonegrave",
+      "Rosary Pilgrim"
+    ],
+    "catalogRules": [
+      {
+        "kind": "sceneDataBool",
+        "args": [
+          "Bonegrave",
+          "Rosary Pilgrim"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:extra:151",
+    "sourceKey": "extra:151",
+    "sceneId": "Shellgrave",
+    "itemId": "item.caches-secrets.rosary-pilgrim-shellgrave",
+    "sourceCheck": [
+      "bool",
+      "Shellgrave",
+      "Rosary Pilgrim"
+    ],
+    "catalogRules": [
+      {
+        "kind": "sceneDataBool",
+        "args": [
+          "Shellgrave",
+          "Rosary Pilgrim"
+        ]
+      }
+    ]
+  },
+  {
+    "markerId": "pharloom:extra:152",
+    "sourceKey": "extra:152",
+    "sceneId": "Shadow_23",
+    "itemId": "item.caches-secrets.rosary-pilgrim-shadow-23",
+    "sourceCheck": [
+      "bool",
+      "Shadow_23",
+      "Rosary Pilgrim"
+    ],
+    "catalogRules": [
+      {
+        "kind": "sceneDataBool",
+        "args": [
+          "Shadow_23",
+          "Rosary Pilgrim"
+        ]
+      }
+    ]
+  }
+]

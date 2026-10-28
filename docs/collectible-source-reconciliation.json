@@ -227,8 +227,9 @@
       "familyId": "inventory.farsight",
       "label": "Farsight",
       "addedSincePin": false,
-      "disposition": "existing-canonical-identity",
+      "disposition": "numbered-or-variant-family",
       "itemIds": [
+        "item.collectibles.farsight",
         "item.bellhome.farsight"
       ],
       "owner": "CC01-CC02",
@@ -238,8 +239,10 @@
       "familyId": "inventory.hunters-journal",
       "label": "Hunter's Journal",
       "addedSincePin": false,
-      "disposition": "knowledge-only-inventory-family",
-      "itemIds": [],
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.collectibles.hunter-s-journal"
+      ],
       "owner": "CC01-CC02",
       "sourcePath": "js/data.js#ITEMS.hunters-journal"
     },
@@ -257,7 +260,8 @@
         "item.silkeaters.silkeater-choral-chambers-2",
         "item.silkeaters.silkeater-whispering-vaults",
         "item.silkeaters.silkeater-whiteward",
-        "item.silkeaters.silkeater-the-cradle"
+        "item.silkeaters.silkeater-the-cradle",
+        "item.silkeaters.silkeater-underworks"
       ],
       "owner": "CC01-CC02",
       "sourcePath": "js/data.js#ITEMS.silkeater"
@@ -322,8 +326,10 @@
       "familyId": "inventory.growstone",
       "label": "Growstone",
       "addedSincePin": false,
-      "disposition": "knowledge-only-inventory-family",
-      "itemIds": [],
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.collectibles.growstone"
+      ],
       "owner": "CC01-CC02",
       "sourcePath": "js/data.js#ITEMS.growstone"
     },
@@ -533,8 +539,10 @@
       "familyId": "inventory.plasmium-gland",
       "label": "Plasmium Gland",
       "addedSincePin": true,
-      "disposition": "knowledge-only-inventory-family",
-      "itemIds": [],
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.collectibles.plasmium-gland"
+      ],
       "owner": "CC01-CC02",
       "sourcePath": "js/data.js#ITEMS.plasmium-gland"
     },
@@ -542,8 +550,9 @@
       "familyId": "inventory.materium",
       "label": "Materium",
       "addedSincePin": true,
-      "disposition": "existing-canonical-identity",
+      "disposition": "numbered-or-variant-family",
       "itemIds": [
+        "item.collectibles.materium",
         "item.bellhome.materium"
       ],
       "owner": "CC01-CC02",
@@ -553,8 +562,9 @@
       "familyId": "inventory.crawbell",
       "label": "Crawbell",
       "addedSincePin": true,
-      "disposition": "existing-canonical-identity",
+      "disposition": "numbered-or-variant-family",
       "itemIds": [
+        "item.collectibles.crawbell",
         "item.bellhome.crawbell"
       ],
       "owner": "CC01-CC02",
@@ -635,8 +645,10 @@
       "familyId": "inventory.bellhome-key",
       "label": "Bellhome Key",
       "addedSincePin": true,
-      "disposition": "knowledge-only-inventory-family",
-      "itemIds": [],
+      "disposition": "existing-canonical-identity",
+      "itemIds": [
+        "item.keys.bellhome-key"
+      ],
       "owner": "CC01-CC02",
       "sourcePath": "js/data.js#ITEMS.bellhome-key"
     },
