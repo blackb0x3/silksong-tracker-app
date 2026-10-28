@@ -1040,5 +1040,106 @@
         "review": "reviewed"
       }
     ]
+  },
+  {
+    "itemId": "item.collectibles.cogheart-piece-memorium",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Memorium · Arborium_10. The map pin is in the lower central part of this room's bounds; use the map position for orientation, not as a verified entrance route.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Cogheart Piece at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.cogheart-piece-whispering-vaults",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Whispering Vaults · Library_16. The map pin is in the lower right part of this room's bounds; use the map position for orientation, not as a verified entrance route.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Cogheart Piece at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.cogheart-piece-citadel-halls",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Citadel halls · Song_26. The map pin is in the lower central part of this room's bounds; use the map position for orientation, not as a verified entrance route.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Cogheart Piece at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      }
+    ]
+  },
+  {
+    "itemId": "item.collectibles.ruined-tool",
+    "coverage": "hint",
+    "reviewed": true,
+    "blocks": [
+      {
+        "kind": "location",
+        "text": "Bilewater · Shadow_Weavehome. The map pin is in the upper central part of this room's bounds; use the map position for orientation, not as a verified entrance route.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "step",
+        "text": "Collect Ruined Tool at this marked location.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "use",
+        "text": "Take the Ruined Tool to a Silkshot repair location. The Forge Daughter, Twelfth Architect and Mount Fay repair routes are alternatives; only the chosen repair becomes available.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/how.js",
+        "review": "reviewed"
+      },
+      {
+        "kind": "caveat",
+        "text": "This map occurrence is listed from Act 1; conversations and quest state may impose further conditions.",
+        "sourceId": "source.pharloom",
+        "sourcePath": "js/spots.js",
+        "review": "reviewed",
+        "acts": [
+          "1"
+        ]
+      }
+    ]
   }
 ]

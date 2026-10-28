@@ -3,7 +3,7 @@
   "sourceRevision": "ebcc2e9bda3c84ba3529d982d429a724b94597eb",
   "completionistRevision": "7f85ff6146516f913065143c67e3402247557e8c",
   "counts": {
-    "collectible": 358,
+    "collectible": 362,
     "context": 362,
     "resource-pickup": 377,
     "world-interaction": 303,
@@ -29804,6 +29804,82 @@
       "hasRequirements": false,
       "hasCosts": false,
       "linkedLocations": [],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.cogheart-piece-memorium",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "pharloom:extra:1044"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.cogheart-piece-whispering-vaults",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "pharloom:extra:1045"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.cogheart-piece-citadel-halls",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "pharloom:extra:1046"
+      ],
+      "acquisitionApplicable": true,
+      "unresolved": [
+        "route-completeness-not-established"
+      ]
+    },
+    {
+      "itemId": "item.collectibles.ruined-tool",
+      "categoryId": "category.collectibles",
+      "disposition": "collectible",
+      "coverage": "hint",
+      "sourceTargets": [],
+      "familyIds": [],
+      "hasStructuredAction": true,
+      "hasLocation": true,
+      "hasRequirements": false,
+      "hasCosts": false,
+      "linkedLocations": [
+        "Shadow_Weavehome|Broken SilkShot"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"

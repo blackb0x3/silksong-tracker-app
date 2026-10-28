@@ -17,6 +17,9 @@ locally for personal builds and is not distributed by this repository.
 - Saved resources, play time, game completion, mapped items, wishes, journal
   research and 565 canonical scene visit records refresh automatically. Missing
   evidence remains unknown; current quantities are separate from acquisition.
+- Ruined Tool and the three Cogheart Piece locations use persistent pickup
+  records, so using them does not erase completion. Missing pickup evidence
+  remains unknown; activating Second Sentinel is separate from defeating it.
 - Browse 27 categories with multi-act/status filters, spoiler-safe search,
   alternative/upgrade relationships and offline acquisition hints. Catalog goal
   counts are separate from the game’s completion percentage.

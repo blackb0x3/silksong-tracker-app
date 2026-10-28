@@ -36,6 +36,13 @@ have provenance in [catalog](C01-completion-catalog.md),
 content tests. There is no single checked-in command reproducing every base input.
 Do not claim complete reproducibility or invent a generator for missing inputs.
 
+The four consumed quest pickup entries are reviewed base-catalog annotations,
+documented in [the catalog correction](C01-completion-catalog.md#consumed-quest-pickup-correction).
+Their guidance inputs live in `scripts/data/acquisition-guidance-overrides.json`.
+After changes to those mappings, run the existing atlas importer, canonical
+guidance builder and final guidance importer in that order; do not edit the
+generated atlas links or guidance packs independently.
+
 ## Review and validation
 
 Run only the stages affected by a change, in dependency order: atlas before

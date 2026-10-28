@@ -399,6 +399,132 @@ mod tests {
     use super::*;
     use serde_json::json;
 
+    const CONSUMED_PICKUPS: [(&str, &str); 4] = [
+        ("item.collectibles.cogheart-piece-memorium", "Arborium_10"),
+        (
+            "item.collectibles.cogheart-piece-whispering-vaults",
+            "Library_16",
+        ),
+        ("item.collectibles.cogheart-piece-citadel-halls", "Song_26"),
+        ("item.collectibles.ruined-tool", "Shadow_Weavehome"),
+    ];
+
+    #[test]
+    fn consumed_quest_pickups_use_persistent_location_evidence()
+    -> Result<(), Box<dyn std::error::Error>> {
+        // Synthetic snapshots: inventory can empty after use without erasing
+        // the per-location pickup. Each profile is projected independently.
+        for (collected, amount, expected) in [
+            (false, 0, Fact::No),
+            (true, 1, Fact::Yes),
+            (true, 0, Fact::Yes),
+            (false, 0, Fact::No),
+        ] {
+            let pickups: Vec<_> = CONSUMED_PICKUPS
+                .iter()
+                .map(|(_, scene)| {
+                    json!({"SceneName": scene, "ID": "Collectable Item Pickup", "Value": collected})
+                })
+                .collect();
+            let root = json!({
+                "playerData": {
+                    "Collectables": {"savedData": [
+                        {"Name": "Broken SilkShot", "Data": {"Amount": amount}},
+                        {"Name": "Cog Heart Pieces", "Data": {"Amount": amount * 3}}
+                    ]},
+                    "Tools": {"savedData": [
+                        {"Name": "WebShot Forge", "Data": {"IsUnlocked": collected && amount == 0}}
+                    ]},
+                    "defeatedSongChevalierBoss": false
+                },
+                "sceneData": {"persistentBools": {"serializedList": pickups}}
+            });
+            let items = project(&root)?;
+            for (id, _) in CONSUMED_PICKUPS {
+                let item = items
+                    .iter()
+                    .find(|item| item.id == id)
+                    .ok_or("missing pickup")?;
+                assert_eq!(item.acquired, expected, "{id}");
+                assert_eq!(item.quantity, None);
+            }
+            // Collecting/using the Cogheart is not evidence of a boss defeat.
+            assert_eq!(
+                items
+                    .iter()
+                    .find(|item| item.id == "item.bosses.second-sentinel")
+                    .ok_or("missing boss")?
+                    .acquired,
+                Fact::No
+            );
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn quest_pickups_require_the_exact_scene_and_boolean() -> Result<(), Box<dyn std::error::Error>>
+    {
+        for (id, scene) in CONSUMED_PICKUPS {
+            for value in [Value::Null, json!("true"), json!(1), json!({})] {
+                let root = json!({
+                    "playerData": {},
+                    "sceneData": {"persistentBools": {"serializedList": [
+                        {"SceneName": scene, "ID": "Collectable Item Pickup", "Value": value},
+                        {"SceneName": "Other_Room", "ID": "Collectable Item Pickup", "Value": true}
+                    ]}}
+                });
+                assert_eq!(
+                    project(&root)?
+                        .iter()
+                        .find(|item| item.id == id)
+                        .ok_or("missing pickup")?
+                        .acquired,
+                    Fact::Unknown
+                );
+            }
+            let root = json!({"playerData": {}, "sceneData": {"persistentBools": {"serializedList": [
+                {"SceneName": scene, "ID": "Collectable Item Pickup", "Value": true}
+            ]}}});
+            let items = project(&root)?;
+            for (other_id, _) in CONSUMED_PICKUPS {
+                assert_eq!(
+                    items
+                        .iter()
+                        .find(|item| item.id == other_id)
+                        .ok_or("missing pickup")?
+                        .acquired,
+                    if other_id == id {
+                        Fact::Yes
+                    } else {
+                        Fact::Unknown
+                    }
+                );
+            }
+        }
+        // Inventory, tool completion and boss defeat alone do not fabricate
+        // per-location pickup evidence when those records are unavailable.
+        let root = json!({"playerData": {
+            "Collectables": {"savedData": [
+                {"Name": "Broken SilkShot", "Data": {"Amount": 1}},
+                {"Name": "Cog Heart Pieces", "Data": {"Amount": 3}}
+            ]},
+            "Tools": {"savedData": [{"Name": "WebShot Forge", "Data": {"IsUnlocked": true}}]},
+            "defeatedSongChevalierBoss": true
+        }});
+        let items = project(&root)?;
+        for (id, _) in CONSUMED_PICKUPS {
+            assert_eq!(
+                items
+                    .iter()
+                    .find(|item| item.id == id)
+                    .ok_or("missing pickup")?
+                    .acquired,
+                Fact::Unknown
+            );
+        }
+        Ok(())
+    }
+
     #[test]
     fn quill_variants_require_owned_quill_and_exact_state() -> Result<(), Box<dyn std::error::Error>>
     {

@@ -264,13 +264,13 @@
     },
     {
       "categoryId": "category.collectibles",
-      "total": 1,
+      "total": 5,
       "missing": 0,
       "placeholder": 0,
       "location-only": 0,
-      "hint": 1,
+      "hint": 5,
       "reviewed-route": 0,
-      "reviewed": 0
+      "reviewed": 4
     }
   ],
   "unlinkedMarkers": [
@@ -6047,30 +6047,6 @@
       "coverage": "missing"
     },
     {
-      "markerId": "pharloom:extra:1044",
-      "sceneId": "Arborium_10",
-      "region": "Arborium",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:extra:1045",
-      "sceneId": "Library_16",
-      "region": "Library",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "pharloom:extra:1046",
-      "sceneId": "Song_26",
-      "region": "Song",
-      "coverage": "missing"
-    },
-    {
-      "markerId": "Shadow_Weavehome|Broken SilkShot",
-      "sceneId": "Shadow_Weavehome",
-      "region": "Swamp",
-      "coverage": "missing"
-    },
-    {
       "markerId": "Abyss_08|Farsight",
       "sceneId": "Abyss_08",
       "region": "Abyss",
@@ -8357,6 +8333,22 @@
     {
       "itemId": "item.upgrades.base-crafting-kit",
       "coverage": "missing"
+    },
+    {
+      "itemId": "item.collectibles.cogheart-piece-memorium",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.cogheart-piece-whispering-vaults",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.cogheart-piece-citadel-halls",
+      "coverage": "hint"
+    },
+    {
+      "itemId": "item.collectibles.ruined-tool",
+      "coverage": "hint"
     }
   ],
   "remaining": [

@@ -1,5 +1,9 @@
 # Permitted completion catalog and saved-state projection
 
+The original milestone counts and validation below are historical. The
+[consumed quest pickup correction](#consumed-quest-pickup-correction) records
+the subsequent four-entry addition and its evidence boundary.
+
 24 October 2026. This expands the original save-reader MVP into a completion tracker.
 
 The bundled `src/content/catalog.json` derives factual names, categories, acts, prerequisites and save-field references from [Br3zzly/silksong-completionist at 7f85ff6146516f913065143c67e3402247557e8c](https://github.com/Br3zzly/silksong-completionist/tree/7f85ff6146516f913065143c67e3402247557e8c), whose MIT notice is included in THIRD_PARTY_NOTICES.txt. Static TypeScript object literals were inspected without executing upstream code. Category flavour descriptions, JSX, images and external map embeds were excluded; authored factual acquisition hints were subsequently added as documented below. Thirteen exact repeated category/name/rule records were deduplicated, leaving 1,455 records across 26 categories. This is a catalog of records, not the game's completion denominator.
@@ -14,7 +18,7 @@ Initial milestone validation: all 58 frontend tests pass, production build and l
 
 ## Factual family and relationship enrichment
 
-The catalog now contains **1,488 records across 27 categories**, including 18 explicit variant children. Existing canonical IDs are retained. Variant children provide detail for an existing collection goal; they must not be added to that goal's denominator. These records, including base equipment tiers and wish stages, are not independent percentages of game completion.
+At this enrichment milestone, the catalog contained **1,488 records across 27 categories**, including 18 explicit variant children. Existing canonical IDs are retained. Variant children provide detail for an existing collection goal; they must not be added to that goal's denominator. These records, including base equipment tiers and wish stages, are not independent percentages of game completion.
 
 Thirty-three original annotations were added after consulting the pinned reference's [`main.json`](https://github.com/th3r3dfox/silksong-tracker/blob/3a2e568020cc19ee02cb85a7a0c72089b8f96f5f/src/data/main.json), [`completion.json`](https://github.com/th3r3dfox/silksong-tracker/blob/3a2e568020cc19ee02cb85a7a0c72089b8f96f5f/src/data/completion.json), and [`wishes.json`](https://github.com/th3r3dfox/silksong-tracker/blob/3a2e568020cc19ee02cb85a7a0c72089b8f96f5f/src/data/wishes.json). Only factual names, field associations, branch relationships and act metadata informed these records. No reference implementation, descriptions, artwork, map pixels or coordinates were copied. New descriptions are project-authored summaries of factual acquisition conditions or the limits of the available saved evidence. The `source.reference-facts` provenance distinguishes these annotations from the MIT catalog derivative; it does not claim that the reference's third-party assets are MIT licensed.
 
@@ -32,3 +36,80 @@ The journal-backed boss rules use one recorded defeat when no research threshold
 ## Offline acquisition guidance
 
 The authored factual `completionDetails` hints in the same MIT source are now bundled for 1214 matching records, with its full notice retained. These give local places, requirements and costs where recorded. Extraction reads literal strings only; JSX/category flavour descriptions, images and remote embeds remain excluded. The details panel displays this guidance only after spoiler opt-in. Original tracking explanations remain available for added variants and fields whose acquisition requirements are unknown.
+
+## Consumed quest pickup correction
+
+28 October 2026. Ruined Tool and all three Cogheart Piece map markers had
+`itemId: null`, and the catalog had no corresponding acquisition entries. The
+renderer therefore always reported their completion as unknown. The defect was
+missing canonical mappings, not a flag being cleared by the projection after use.
+
+The four new entries in Miscellaneous Collectibles read the existing
+`sceneDataBool` rule with object ID `Collectable Item Pickup` in these exact
+scenes:
+
+| Item | Scene | Stable marker |
+| --- | --- | --- |
+| Cogheart Piece in Memorium | `Arborium_10` | `pharloom:extra:1044` |
+| Cogheart Piece in Whispering Vaults | `Library_16` | `pharloom:extra:1045` |
+| Cogheart Piece in Citadel Halls | `Song_26` | `pharloom:extra:1046` |
+| Ruined Tool | `Shadow_Weavehome` | `Shadow_Weavehome\|Broken SilkShot` |
+
+These associations are explicit in the pinned Pharloom source's
+[`EXTRAS` pickup checks](https://github.com/betorzdev/pharloom-calculator/blob/ebcc2e9bda3c84ba3529d982d429a724b94597eb/js/spots.js#L5326-L5370).
+Its [extracted pickup inventory](https://github.com/betorzdev/pharloom-calculator/blob/ebcc2e9bda3c84ba3529d982d429a724b94597eb/kb/data/game/pickups.json)
+also identifies the scene/object pairs for `Broken SilkShot` and `Cog Heart Pieces`.
+The source's MIT notice already exists in THIRD_PARTY_NOTICES.txt; catalog
+provenance `source.pharloom-pickups` records this mapping source.
+
+The base catalog owns these reviewed annotations, as with the earlier factual
+enrichment; it has no complete checked-in generator. Guidance source overrides
+were updated, and the existing atlas importer, canonical-guidance builder and
+final guidance importer regenerated their outputs and audit reports. The catalog
+now has 1,492 entries. All existing entry IDs, marker IDs and coordinates are
+unchanged. The atlas importer links the four exact scene/object rules and updates
+the associated category aliases. No backend evaluation code or IPC schema changed.
+
+An explicit true pickup stays acquired regardless of current inventory amount.
+False stays uncollected; absent, malformed or wrong-scene evidence stays unknown.
+The correction does not infer pickup completion from Silkshot ownership, aggregate
+Cogheart amounts or boss state. Activating Second Sentinel does not establish its
+defeat; the existing boss entry continues to read `defeatedSongChevalierBoss`.
+Unknown markers can therefore remain when a save lacks the recorded pickup fields.
+
+Rust regression tests project synthetic collected, consumed and rolled-back
+snapshots and distinguish all four scenes sharing the same object ID. Frontend
+tests assert the canonical links, bundled guidance, tick glyphs and status filters,
+including rollback and missing snapshots. No real save was inspected, so actual
+post-use fields in the reported user's save remain unverified. If these locations
+remain unknown after a fresh saved snapshot, the next diagnostic is the four
+specific scene/object boolean records, not a complete personal save.
+
+A narrow audit of other unlinked `keyitem` markers using this same pickup object
+found Farsight in `Abyss_08`. It remains outside this reported consumed-item fix;
+this change does not claim all previously unlinked atlas markers are trackable.
+
+The existing content microbenchmark on Node 24.18.0/Linux measured 87.6 ms for
+the first parse/validation and 23.9 ms mean across 30 warm runs, with 5,297,800
+retained heap bytes after garbage collection. It remains a partial content
+benchmark, not native startup/memory evidence. Compared with commit `9206934`,
+the catalog, expanded atlas and guidance grew by 2,476, 252 and 2,567 raw bytes
+respectively (5,295 bytes total). The measured personal Vite build included the
+existing private artwork: application JavaScript was 3,933,111 bytes, gzip
+423,086 bytes, and the unchanged image was 2,628,746 bytes. No public package
+or native game test was run for this content correction.
+
+Validation: boundary checks, four Python safety tests, lint and production build
+passed. Two `npm run check` attempts each stopped at six Vitest timeouts (230
+passed), in existing atlas/progress interaction tests. The complete suite then
+passed with `npm run test -- --maxWorkers=1`: 236 tests across 61 files. Rust
+formatting, strict Clippy and all 44 Rust tests passed separately. No timeout,
+assertion or runner configuration was changed. The default concurrent gate is
+therefore not reported as passing; its timing sensitivity remains unresolved.
+
+Before committing and pushing, every gate step was rerun sequentially and passed:
+version consistency, boundaries, Python, lint, build, the full Vitest suite with
+`--maxWorkers=1`, Rust formatting, Clippy and Rust tests. This worker limit changes
+concurrency only; all 236 frontend and 44 Rust tests ran, with no assertion or
+timeout changes. The earlier default-concurrency failures remain part of the
+validation record.
