@@ -3507,7 +3507,10 @@
       "label": "Crawbell",
       "itemId": "item.collectibles.crawbell",
       "x": 19.41,
-      "y": 44.2774925
+      "y": 44.2774925,
+      "acts": [
+        "3"
+      ]
     },
     {
       "id": "Room_Forge|Shard Pouch",

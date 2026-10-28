@@ -38,10 +38,20 @@ export function reviewedAtlasItemId(marker, check, entries) {
     throw new Error('Reviewed atlas source identity changed');
   }
   const item = entries.find(entry => entry.id === link.itemId);
-  if (JSON.stringify(item?.rules) !== JSON.stringify(link.catalogRules)) {
+  if (JSON.stringify(item?.rules) !== JSON.stringify(link.catalogRules)
+    || (link.acts && JSON.stringify(item?.acts) !== JSON.stringify(link.acts))) {
     throw new Error('Reviewed atlas catalog rule changed');
   }
   return link.itemId;
+}
+
+export function reviewedAtlasActs(marker) {
+  const link = reviewedAtlasLinks.find(link => link.markerId === marker.id);
+  if (!link?.acts) return marker.acts;
+  if (marker.acts && JSON.stringify(marker.acts) !== JSON.stringify(link.acts)) {
+    throw new Error('Reviewed atlas act contradicts source metadata');
+  }
+  return [...link.acts];
 }
 
 export const reviewedCollectibleLinks = [

@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
-import { reviewedCollectibleItemId, reviewedAtlasItemId, equivalentSourceRules, sourceToolCheck } from './lib/reviewed-collectible-links.mjs';
+import { reviewedCollectibleItemId, reviewedAtlasItemId, equivalentSourceRules, sourceToolCheck, reviewedAtlasActs } from './lib/reviewed-collectible-links.mjs';
 import { extractLiteralTables } from './lib/load-pharloom-knowledge.mjs';
 
 const revision = 'ebcc2e9bda3c84ba3529d982d429a724b94597eb';
@@ -138,7 +138,11 @@ for (const location of locations) {
   const reviewed = reviewedCollectibleItemId(location.id, location.sourceKey, mark && sourceCheck(mark), entries);
   if (reviewed) location.itemId = reviewed;
   const atlasReview = reviewedAtlasItemId(location, mark && sourceCheck(mark), entries);
-  if (atlasReview) location.itemId = atlasReview;
+  if (atlasReview) {
+    location.itemId = atlasReview;
+    const acts = reviewedAtlasActs(location);
+    if (acts) location.acts = acts;
+  }
 }
 // Remembered catalog-level type choices still enable their more specific map families.
 for (const type of types) {

@@ -81,3 +81,10 @@ variants. Changing a source pin requires reviewing these tables against the
 source paths recorded in that file; do not update them from current generated
 atlas links. Save identifiers are literal: display-name normalization must never
 be used to rewrite a scene object, tool, crest or player flag identity.
+
+Reviewed atlas links may supply `acts` with `actEvidence` when the pinned source
+omits availability metadata. Crawbell's Act 3 correction is the first such entry.
+The importer requires matching catalog acts and rejects contradictory explicit
+source acts. A missing source act is not proof of availability in every act.
+Keep corresponding legacy base-point metadata aligned and regenerate occurrence
+guidance after the atlas, so its availability caveats reflect the corrected input.

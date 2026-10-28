@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { reviewedCollectibleLinks, reviewedCollectibleItemId, reviewedAtlasLinks, reviewedAtlasItemId, equivalentSourceRules, sourceToolCheck } from '../lib/reviewed-collectible-links.mjs';
+import { reviewedCollectibleLinks, reviewedCollectibleItemId, reviewedAtlasLinks, reviewedAtlasItemId, equivalentSourceRules, sourceToolCheck, reviewedAtlasActs } from '../lib/reviewed-collectible-links.mjs';
 const catalog = JSON.parse(readFileSync(new URL('../../src/content/catalog.json', import.meta.url), 'utf8'));
 const atlas = JSON.parse(readFileSync(new URL('../../src/content/atlas-locations.json', import.meta.url), 'utf8'));
 test('reviewed piece identities select reward goals, not the task sharing the quest rule', () => {
@@ -90,4 +90,16 @@ test('every reviewed equipment identity has a canonical rule and map joins retai
     expect(entry, marker.id).toBeDefined();
     expect(check.slice(1).some(name => hasRule(entry, check[0], name)), marker.id).toBe(true);
   }
+});
+
+
+test('reviewed Crawbell act fills missing source metadata without accepting contradictory acts', () => {
+  const marker = atlas.locations.find(marker => marker.id === 'pharloom:extra:1397');
+  expect(marker.acts).toEqual(['3']);
+  expect(reviewedAtlasActs({ ...marker, acts: undefined })).toEqual(['3']);
+  expect(reviewedAtlasActs(marker)).toEqual(['3']);
+  expect(() => reviewedAtlasActs({ ...marker, acts: ['1'] })).toThrow('contradicts source metadata');
+  const link = reviewedAtlasLinks.find(link => link.markerId === marker.id);
+  const changed = catalog.entries.map(entry => entry.id === marker.itemId ? { ...entry, acts: ['1', '2', '3'] } : entry);
+  expect(() => reviewedAtlasItemId(marker, link.sourceCheck, changed)).toThrow('catalog rule changed');
 });

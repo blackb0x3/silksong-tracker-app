@@ -174,7 +174,19 @@
           "CrawbellInstalled"
         ]
       }
-    ]
+    ],
+    "acts": [
+      "3"
+    ],
+    "actEvidence": {
+      "reviewed": "2026-10-28",
+      "sources": [
+        "https://hollowknight.wiki/w/Greymoor#Court_of_Craws",
+        "https://hollowknight.wiki/w/Crawbell#How_to_Acquire",
+        "ebcc2e9b:js/spots.js BOSSES.crawfather"
+      ],
+      "reason": "Crawbell follows the Act 3 Court of Craws encounter. EXTRAS[1397] has unspecified act, not evidence of early acquisition."
+    }
   },
   {
     "markerId": "pharloom:pin:0",

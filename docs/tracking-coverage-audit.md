@@ -375,18 +375,18 @@ rules, goal counts and pickup links are unchanged. The atlas and guidance were
 regenerated using their existing pinned-source pipeline.
 
 The saved preferences selected Acts 1/2 and all states, with spoilers enabled.
-That allows the pickup record but excludes the Act-3 installation record. This
-is expected filtering, not acquisition loss. Synthetic rendered tests exercise
+At that point the pickup incorrectly remained visible while the Act-3 installation
+was excluded. The first focused pass mistook this for expected filtering; the
+Act-classification correction below supersedes that conclusion. Synthetic rendered tests exercise
 both Progress categories, all three Crawbell map markers, completed/spoiler
 filters, the act distinction, and unavailable-snapshot tick clearing. Rust tests
 exercise uncollected/unknown, picked up, quantity consumed, installed without a
 pickup row, explicit negative, malformed, held-only and unrelated memento/wrong
 scene evidence. The audit did not automate an installed native application.
 
-If the user expects a Crawbell tick despite the current saved evidence, the
-remaining clarification is the exact view/record and whether the item is believed
-to be carried or installed. This report does not assume their report refers to
-one of those stages, another item, or the slot currently loaded in-game.
+The user subsequently clarified that the concern was Act 1/2 visibility, not an
+expected acquired tick. The saved-evidence findings above remain valid, but they
+did not answer that concern; the following correction does.
 The investigation kept decoded data in memory; no real-save fixture, account/path
 or raw decoded payload was written to the repository or a temporary file.
 
@@ -400,3 +400,73 @@ remains; no public package/native startup claim is made. The source report's
 Crawbell disposition was also corrected to pickup-and-installation, and lint was
 rerun after extracting that report classification into a small helper. No personal
 data artifacts were created, and the task-owned source-build log was removed.
+
+
+## Crawbell Act 3 visibility correction
+
+The user correctly identified Crawbell as an Act 3 item. The earlier pickup
+annotation used `acts: ["1", "2", "3"]` and `anyAct: true`, while pinned
+`EXTRAS[1397]` had a null act and the legacy point had no act metadata. The atlas
+therefore inherited the incorrect catalog allowance. Null source metadata was
+mistakenly treated as all-act availability. The previous focused audit checked
+acquisition state and reinforced that mistaken expectation in a test; this
+correction replaces that test with the evidence-backed act matrix.
+
+Evidence reviewed on 28 October 2026:
+
+- [Crawbell acquisition](https://hollowknight.wiki/w/Crawbell#How_to_Acquire)
+  identifies the pickup beyond the Court of Craws arena after defeating the court.
+- [Greymoor: Court of Craws](https://hollowknight.wiki/w/Greymoor#Court_of_Craws)
+  places the summons/entry encounter in Act 3 and identifies Crawbell among its
+  rewards. [Crawfather](https://hollowknight.wiki/w/Crawfather) independently
+  describes that Act-3 summons and the Crawbell reward.
+- The pinned `ebcc2e9b` `js/spots.js` `BOSSES` entry is exactly
+  `["crawfather", "Room_CrowCourt_02", ["flag", "defeatedCrowCourt"], 3]`.
+  `EXTRAS[50]` already assigns installation to Act 3; `EXTRAS[1397]`'s null act
+  establishes no early pickup route.
+
+These sources support Act 3 for normal acquisition, not merely installation.
+Greymoor being accessible earlier does not establish access to this reward. No
+Act-1/2 alternative acquisition was found in the reviewed sources; glitches,
+mods and sequence breaks were not assessed. The wiki is community-maintained,
+not an official Team Cherry compatibility guarantee. Bundled guidance uses
+original factual annotations with source URLs and the review date, not copied
+walkthrough text or runtime network access.
+
+Corrected identities:
+
+| Record | Result |
+| --- | --- |
+| `item.collectibles.crawbell` | Act 3 only, `anyAct: false` |
+| `Room_CrowCourt_02\|Crawbell` | Act 3 on the reviewed base interior point |
+| `pharloom:extra:1397` | Act 3 from the reviewed atlas override |
+| `item.bellhome.crawbell`, `pharloom:extra:50` | Existing Act 3 classification retained |
+| `inventory.crawbell` | Explicit Act-3 entry requirement and post-Crawfather pickup guidance |
+
+The true override is `scripts/data/reviewed-atlas-links.json`, which records the
+Crawbell act, source evidence and why upstream metadata needs filling. The
+importer applies it after validating source/check/catalog identities and rejects
+contradictory explicit source acts or a mismatching catalog act. The base catalog
+and legacy atlas remain their documented reviewed inputs. Atlas, occurrence,
+inventory-family, canonical and final guidance outputs were regenerated; stable
+IDs, coordinates, completion rules and save/cache handling are unchanged.
+
+Deterministic tests cover Acts 1 only, 2 only, 3 only and all acts: both Progress
+records and all three map markers are absent for 1/2 and present for 3/all (subject
+to the existing state/spoiler filters). The reference library has no act-filter
+input and intentionally remains browsable when spoilers are enabled; its rendered
+Crawbell guidance now explicitly requires Act 3 in every view. This is knowledge
+access, not an early obtainable-item claim. Existing acquisition-state regressions
+continue to distinguish pickup from installation. No real save or app preference
+was read or changed for this metadata correction.
+
+Act-correction validation passed: version consistency, boundaries, four Python
+safety tests, lint, build, `npm run test -- --maxWorkers=1` (256 tests / 63 files,
+97.56 s), Rust formatting, strict all-target Clippy and 52 Rust tests. No assertion
+was weakened to hide a failure: the former Act-1 expectation was a demonstrated
+incorrect requirement and was replaced by the four-case availability matrix.
+The content microbenchmark was 76.66 ms cold, 24.68 ms warm mean and 5,319,240
+retained heap bytes; application JS was 3,948,161 bytes (425,484 gzip), with private
+artwork present locally. The existing chunk-size warning remains; native package
+and startup behavior were not measured. The temporary public build report was
+removed. Excluded folders were not edited or staged.

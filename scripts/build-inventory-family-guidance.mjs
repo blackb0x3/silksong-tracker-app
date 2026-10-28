@@ -8,6 +8,7 @@ const source = loadPharloomKnowledge(checkout, PHARLOOM_LATEST_REVIEWED);
 const prior = loadPharloomKnowledge(oldCheckout);
 const catalog = JSON.parse(readFileSync('src/content/catalog.json', 'utf8')).entries;
 const sources = [
+  { id: 'source.crawbell-act-review', label: 'Project factual review: Crawbell acquisition', url: 'https://hollowknight.wiki/w/Crawbell', revision: 'facts-reviewed-2026-10-28', license: 'Original factual annotations' },
   { id: 'source.pharloom-latest', label: 'Pharloom Calculator (inventory review)', url: 'https://github.com/betorzdev/pharloom-calculator', revision: PHARLOOM_LATEST_REVIEWED, license: 'MIT' },
   { id: 'source.inventory-review', label: 'Project factual review: inventory acquisition', url: 'https://hollowknight.wiki/w/Items_(Silksong)', revision: 'facts-reviewed-2026-10-25', license: 'Original factual annotations' },
 ];
@@ -73,6 +74,7 @@ const aliases = {
 const fact = (kind, text, path, extra = {}) => ({ kind, text, sourceId: 'source.pharloom-latest', sourcePath: path, review: 'reviewed', ...extra });
 const researched = (kind, text, page, extra = {}) => fact(kind, text, `https://hollowknight.wiki/w/${page}`, { sourceId: 'source.inventory-review', ...extra });
 const extra = {
+  crawbell: [researched('requirement', 'Reach Act 3 and use Craw Summons to enter the Court of Craws.', 'Greymoor#Court_of_Craws', { acts: ['3'], sourceId: 'source.crawbell-act-review' }), researched('step', 'Defeat Crawfather, then collect the Crawbell in the room beyond the arena.', 'Crawbell#How_to_Acquire', { acts: ['3'], sourceId: 'source.crawbell-act-review' })],
   'hunters-journal': [researched('step', 'Speak with Nuu at Halfway Home in Greymoor to receive the Journal.', 'Hunter%27s_Journal_(Silksong)')],
   'plasmium-gland': [fact('step', 'Complete Advanced Alchemy for Alchemist Zylotol in the Wormways to receive the Plasmium Gland.', 'js/shop.js#REWARDS.Extractor Blue Worms', { acts: ['3'] }), researched('requirement', 'First finish Alchemist’s Assistant and reach Act 3. Deliver ten Plasmified Blood samples extracted with charged Needle Phial attacks.', 'Advanced_Alchemy')],
   growstone: [fact('step', 'Complete A Vassal Lost in Steel Soul mode for the Growstone reward.', 'js/shop.js#REWARDS.Steel Sentinel Pt2', { mode: 'steel', acts: ['2'] }), fact('repeatability', 'The Growstone can replenish after it is broken, unlike ordinary one-use shard containers.', 'js/data.js#ITEMS.growstone')],

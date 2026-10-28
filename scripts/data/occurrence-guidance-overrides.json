@@ -699,6 +699,16 @@
           "sourceId": "source.pharloom-latest",
           "sourcePath": "js/data.js",
           "review": "reviewed"
+        },
+        {
+          "kind": "caveat",
+          "text": "This map occurrence is listed from Act 3; conversations and quest state may impose further conditions.",
+          "sourceId": "source.pharloom",
+          "sourcePath": "js/spots.js",
+          "review": "reviewed",
+          "acts": [
+            "3"
+          ]
         }
       ]
     },
@@ -21018,6 +21028,16 @@
           "sourceId": "source.pharloom-latest",
           "sourcePath": "js/data.js",
           "review": "reviewed"
+        },
+        {
+          "kind": "caveat",
+          "text": "This map occurrence is listed from Act 3; conversations and quest state may impose further conditions.",
+          "sourceId": "source.pharloom",
+          "sourcePath": "js/spots.js",
+          "review": "reviewed",
+          "acts": [
+            "3"
+          ]
         }
       ]
     },
