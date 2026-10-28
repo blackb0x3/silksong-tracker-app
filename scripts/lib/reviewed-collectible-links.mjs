@@ -5,6 +5,20 @@ import { readFileSync } from 'node:fs';
 
 export const reviewedAtlasLinks = JSON.parse(readFileSync(new URL('../data/reviewed-atlas-links.json', import.meta.url), 'utf8'));
 
+// A repair location represents one mutually exclusive tool, not the first save
+// identity in the family. Require both its source scene and optional suffix.
+export function sourceToolCheck(marker, tools, variants) {
+  const [, id, suffix] = marker.key.split(':');
+  const names = tools[id];
+  if (!names?.length) return null;
+  const variant = variants[`tools:${id}`];
+  if (!variant) return ['tool', ...names];
+  const matches = variant.at.filter(([key, name, scene]) =>
+    scene === marker.scene && (!suffix || key === suffix) && names.includes(name));
+  if (matches.length !== 1) throw new Error('Ambiguous tool variant source identity');
+  return ['tool', matches[0][1]];
+}
+
 export function equivalentSourceRules(check, translations) {
   if (!check) return null;
   if (check[0] === 'any') {

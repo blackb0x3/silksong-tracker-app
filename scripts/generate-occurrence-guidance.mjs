@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { loadPharloomKnowledge, PHARLOOM_REVISION, PHARLOOM_LATEST_REVIEWED } from './lib/load-pharloom-knowledge.mjs';
 import { mergedLocations, isCollectibleLocation } from './lib/collectible-inventory.mjs';
 import { acquisitionWays, acquisitionNeeds, fact, plainName } from './lib/occurrence-guidance.mjs';
+import { sourceToolCheck } from './lib/reviewed-collectible-links.mjs';
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const tables = loadPharloomKnowledge(process.argv[2]);
 const latest = loadPharloomKnowledge(process.argv[3], PHARLOOM_LATEST_REVIEWED);
@@ -60,7 +61,7 @@ function sourceEntry(location) {
   if (kind === 'piece') return { kind, id, check: co.PIECES[id]?.[2], path: 'js/collectibles.js', data: co.PIECES[id] };
   if (kind === 'extra') return { kind, id, check: spots.EXTRAS[id]?.[2], path: 'js/spots.js', data: spots.EXTRAS[id] };
   if (kind === 'task') return { kind, id, check: spots.TASKS[id]?.[2], path: 'js/spots.js', data: spots.TASKS[id] };
-  if (kind === 'tools') return { kind, id, check: co.TOOLS[id]?.length === 1 ? ['tool', co.TOOLS[id][0]] : null, path: 'js/collectibles.js' };
+  if (kind === 'tools') return { kind, id, check: sourceToolCheck({ key: location.sourceKey, scene: location.sourceSceneId ?? location.sceneId }, co.TOOLS, spots.VARIANTS), path: 'js/collectibles.js' };
   if (kind === 'crests') return { kind, id, check: ['crest', co.CRESTS[id]], path: 'js/collectibles.js' };
   if (location.id === 'Room_CrowCourt_02|Crawbell') {
     const index = spots.EXTRAS.findIndex(row => row[0] === 'keyitem' && plainName(row[4]) === 'Crawbell');
@@ -87,10 +88,16 @@ for (const location of locations) {
   const blocks = [locationBlock(location)];
   const familyId = kind === 'task' && questFacts[data[1]] ? `family.quest-${data[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : resourceActions[type] ? `family.${type}` : extra.item && families.has(`family.${extra.item}`) ? `family.${extra.item}` : undefined;
   const group = kind === 'piece' ? 'pieces' : kind;
-  const ways = kind === 'everbloom' ? how.HOW.everbloom : how.HOW[group]?.[id];
+  let ways = kind === 'everbloom' ? how.HOW.everbloom : how.HOW[group]?.[id];
   const suffix = location.sourceKey?.split(':').slice(2).join(':');
   const also = spots.ALSO[`${kind}:${id}`];
   const variant = spots.VARIANTS[`${kind}:${id}`];
+  if (variant) {
+    const repairs = how.TRAPS.find(trap => trap.thing?.[0] === group && trap.thing?.[1] === id)?.variants;
+    const matches = repairs?.filter(repair => repair.save === check?.[1]);
+    if (matches?.length !== 1 || !matches[0].way) throw new Error('Unreviewed tool repair method');
+    ways = [matches[0].way];
+  }
   // The alternate pin describes that alternate only, not a second required collectible.
   if (suffix && also?.[2]) blocks.push(...acquisitionWays([also[2]], tables, { label, path: 'js/spots.js' }));
   else if (suffix === 'found' && also) blocks.push(...acquisitionWays([{ kind: 'found' }], tables, { label, path: 'js/spots.js' }), fact('caveat', 'This is the later pickup alternative after its vendor is gone, not another required copy.', 'js/spots.js'));

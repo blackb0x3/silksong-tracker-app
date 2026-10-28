@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { reviewedCollectibleLinks, reviewedCollectibleItemId, reviewedAtlasLinks, reviewedAtlasItemId, equivalentSourceRules } from '../lib/reviewed-collectible-links.mjs';
+import { reviewedCollectibleLinks, reviewedCollectibleItemId, reviewedAtlasLinks, reviewedAtlasItemId, equivalentSourceRules, sourceToolCheck } from '../lib/reviewed-collectible-links.mjs';
 const catalog = JSON.parse(readFileSync(new URL('../../src/content/catalog.json', import.meta.url), 'utf8'));
 const atlas = JSON.parse(readFileSync(new URL('../../src/content/atlas-locations.json', import.meta.url), 'utf8'));
 test('reviewed piece identities select reward goals, not the task sharing the quest rule', () => {
@@ -43,4 +43,25 @@ test('only equivalent any-of source checks become catalog alternatives', () => {
   for (const check of [null, ['any'], ['all', ['flag', 'A'], ['flag', 'B']], ['any', ['flag', 'A'], ['held', 'Key']]]) {
     expect(equivalentSourceRules(check, translations)).toBeNull();
   }
+});
+
+
+test('tool repair markers retain their exact variant and reject changed scene identities', () => {
+  const tools = { silkshot: ['WebShot Forge', 'WebShot Architect', 'WebShot Weaver'] };
+  const at = [
+    ['forge', 'WebShot Forge', 'Room_Forge'],
+    ['architect', 'WebShot Architect', 'Under_17'],
+    ['original', 'WebShot Weaver', 'Peak_12'],
+  ];
+  const variants = { 'tools:silkshot': { at } };
+  for (const [variant, name, scene] of at) {
+    const key = variant === 'forge' ? 'tools:silkshot' : `tools:silkshot:${variant}`;
+    expect(sourceToolCheck({ key, scene }, tools, variants)).toEqual(['tool', name]);
+    expect(atlas.locations.find(marker => marker.id === `pharloom:${key}`)?.itemId)
+      .toBe(`item.tools.silkshot-${variant === 'original' ? 'weaver' : variant}`);
+    expect(() => sourceToolCheck({ key, scene: 'Wrong_Scene' }, tools, variants)).toThrow('variant source identity');
+  }
+  expect(() => sourceToolCheck({ key: 'tools:silkshot:architect', scene: 'Peak_12' }, tools, variants)).toThrow('variant source identity');
+  expect(sourceToolCheck({ key: 'tools:missing', scene: 'Room' }, tools, variants)).toBeNull();
+  expect(sourceToolCheck({ key: 'tools:family', scene: 'Room' }, { family: ['A', 'B'] }, {})).toEqual(['tool', 'A', 'B']);
 });

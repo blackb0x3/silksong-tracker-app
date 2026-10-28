@@ -6,7 +6,7 @@
     {
       "markerId": "Room_CrowCourt_02|Crawbell",
       "sourceKey": null,
-      "itemId": null,
+      "itemId": "item.collectibles.crawbell",
       "check": [
         "any",
         [
@@ -24,7 +24,7 @@
         ]
       ],
       "candidates": [],
-      "disposition": "composite-or-held-evidence-not-pickup-proof",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -655,13 +655,15 @@
     {
       "markerId": "pharloom:piece:26",
       "sourceKey": "piece:26",
-      "itemId": null,
+      "itemId": "item.spool-fragments.spool-fragment-7",
       "check": [
         "flag",
         "MetCaravanTroupeLeaderJudge"
       ],
-      "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "candidates": [
+        "item.spool-fragments.spool-fragment-7"
+      ],
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "structured-acquisition",
       "available": {
         "method": true,
@@ -1084,7 +1086,7 @@
     {
       "markerId": "pharloom:piece:44",
       "sourceKey": "piece:44",
-      "itemId": null,
+      "itemId": "item.memory-lockets.memory-locket-bone-bottom",
       "check": [
         "any",
         [
@@ -1098,7 +1100,7 @@
         ]
       ],
       "candidates": [],
-      "disposition": "composite-or-held-evidence-not-pickup-proof",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -1112,7 +1114,7 @@
     {
       "markerId": "pharloom:piece:44:found",
       "sourceKey": "piece:44:found",
-      "itemId": null,
+      "itemId": "item.memory-lockets.memory-locket-bone-bottom",
       "check": [
         "any",
         [
@@ -1126,7 +1128,7 @@
         ]
       ],
       "candidates": [],
-      "disposition": "composite-or-held-evidence-not-pickup-proof",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -2600,7 +2602,7 @@
     {
       "markerId": "pharloom:piece:104",
       "sourceKey": "piece:104",
-      "itemId": null,
+      "itemId": "item.upgrades.tool-pouch-upgrade-2",
       "check": [
         "any",
         [
@@ -2615,7 +2617,7 @@
         ]
       ],
       "candidates": [],
-      "disposition": "composite-or-held-evidence-not-pickup-proof",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "structured-acquisition",
       "available": {
         "method": true,
@@ -2896,13 +2898,15 @@
     {
       "markerId": "pharloom:piece:117",
       "sourceKey": "piece:117",
-      "itemId": null,
+      "itemId": "item.collectibles.conjoined-heart",
       "check": [
         "flag",
         "CollectedHeartClover"
       ],
-      "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "candidates": [
+        "item.collectibles.conjoined-heart"
+      ],
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -3203,8 +3207,13 @@
       "markerId": "pharloom:tools:silkshot",
       "sourceKey": "tools:silkshot",
       "itemId": "item.tools.silkshot-forge",
-      "check": null,
-      "candidates": [],
+      "check": [
+        "tool",
+        "WebShot Forge"
+      ],
+      "candidates": [
+        "item.tools.silkshot-forge"
+      ],
       "disposition": "existing-link-preserved",
       "methodSpecificity": "structured-acquisition",
       "available": {
@@ -3212,16 +3221,21 @@
         "location": true,
         "cost": true,
         "requirements": true,
-        "alternatives": true,
+        "alternatives": false,
         "routeVerified": false
       }
     },
     {
       "markerId": "pharloom:tools:silkshot:architect",
       "sourceKey": "tools:silkshot:architect",
-      "itemId": "item.tools.silkshot-forge",
-      "check": null,
-      "candidates": [],
+      "itemId": "item.tools.silkshot-architect",
+      "check": [
+        "tool",
+        "WebShot Architect"
+      ],
+      "candidates": [
+        "item.tools.silkshot-architect"
+      ],
       "disposition": "existing-link-preserved",
       "methodSpecificity": "structured-acquisition",
       "available": {
@@ -3229,24 +3243,29 @@
         "location": true,
         "cost": true,
         "requirements": true,
-        "alternatives": true,
+        "alternatives": false,
         "routeVerified": false
       }
     },
     {
       "markerId": "pharloom:tools:silkshot:original",
       "sourceKey": "tools:silkshot:original",
-      "itemId": "item.tools.silkshot-forge",
-      "check": null,
-      "candidates": [],
+      "itemId": "item.tools.silkshot-weaver",
+      "check": [
+        "tool",
+        "WebShot Weaver"
+      ],
+      "candidates": [
+        "item.tools.silkshot-weaver"
+      ],
       "disposition": "existing-link-preserved",
       "methodSpecificity": "structured-acquisition",
       "available": {
         "method": true,
         "location": true,
         "cost": true,
-        "requirements": true,
-        "alternatives": true,
+        "requirements": false,
+        "alternatives": false,
         "routeVerified": false
       }
     },
@@ -4762,10 +4781,10 @@
     {
       "markerId": "pharloom:arts:beastling-call",
       "sourceKey": "arts:beastling-call",
-      "itemId": null,
+      "itemId": "item.abilities.beastling-call",
       "check": null,
       "candidates": [],
-      "disposition": "no-supported-source-check",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -4779,10 +4798,10 @@
     {
       "markerId": "pharloom:arts:elegy-of-the-deep",
       "sourceKey": "arts:elegy-of-the-deep",
-      "itemId": null,
+      "itemId": "item.abilities.elegy-of-the-deep",
       "check": null,
       "candidates": [],
-      "disposition": "no-supported-source-check",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -7939,7 +7958,7 @@
     {
       "markerId": "pharloom:extra:150",
       "sourceKey": "extra:150",
-      "itemId": null,
+      "itemId": "item.caches-secrets.rosary-pilgrim-bonegrave",
       "check": [
         "bool",
         "Bonegrave",
@@ -7949,7 +7968,7 @@
         "item.caches-secrets.rosary-pilgrim-bonegrave",
         "item.unique-spawns.covetous-pilgrim-3"
       ],
-      "disposition": "ambiguous-existing-goals",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "resource-interaction",
       "available": {
         "method": true,
@@ -7963,7 +7982,7 @@
     {
       "markerId": "pharloom:extra:151",
       "sourceKey": "extra:151",
-      "itemId": null,
+      "itemId": "item.caches-secrets.rosary-pilgrim-shellgrave",
       "check": [
         "bool",
         "Shellgrave",
@@ -7973,7 +7992,7 @@
         "item.caches-secrets.rosary-pilgrim-shellgrave",
         "item.unique-spawns.covetous-pilgrim-1"
       ],
-      "disposition": "ambiguous-existing-goals",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "resource-interaction",
       "available": {
         "method": true,
@@ -7987,7 +8006,7 @@
     {
       "markerId": "pharloom:extra:152",
       "sourceKey": "extra:152",
-      "itemId": null,
+      "itemId": "item.caches-secrets.rosary-pilgrim-shadow-23",
       "check": [
         "bool",
         "Shadow_23",
@@ -7997,7 +8016,7 @@
         "item.caches-secrets.rosary-pilgrim-shadow-23",
         "item.unique-spawns.covetous-pilgrim-2"
       ],
-      "disposition": "ambiguous-existing-goals",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "resource-interaction",
       "available": {
         "method": true,
@@ -17634,13 +17653,13 @@
     {
       "markerId": "Song_Enclave|Ward Key",
       "sourceKey": "extra:1042",
-      "itemId": null,
+      "itemId": "item.keys.white-key",
       "check": [
         "flag",
         "collectedWardKey"
       ],
       "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -17676,14 +17695,16 @@
     {
       "markerId": "pharloom:extra:1044",
       "sourceKey": "extra:1044",
-      "itemId": null,
+      "itemId": "item.collectibles.cogheart-piece-memorium",
       "check": [
         "bool",
         "Arborium_10",
         "Collectable Item Pickup"
       ],
-      "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "candidates": [
+        "item.collectibles.cogheart-piece-memorium"
+      ],
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -17697,14 +17718,16 @@
     {
       "markerId": "pharloom:extra:1045",
       "sourceKey": "extra:1045",
-      "itemId": null,
+      "itemId": "item.collectibles.cogheart-piece-whispering-vaults",
       "check": [
         "bool",
         "Library_16",
         "Collectable Item Pickup"
       ],
-      "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "candidates": [
+        "item.collectibles.cogheart-piece-whispering-vaults"
+      ],
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -17718,14 +17741,16 @@
     {
       "markerId": "pharloom:extra:1046",
       "sourceKey": "extra:1046",
-      "itemId": null,
+      "itemId": "item.collectibles.cogheart-piece-citadel-halls",
       "check": [
         "bool",
         "Song_26",
         "Collectable Item Pickup"
       ],
-      "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "candidates": [
+        "item.collectibles.cogheart-piece-citadel-halls"
+      ],
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -17739,14 +17764,16 @@
     {
       "markerId": "Shadow_Weavehome|Broken SilkShot",
       "sourceKey": "extra:1047",
-      "itemId": null,
+      "itemId": "item.collectibles.ruined-tool",
       "check": [
         "bool",
         "Shadow_Weavehome",
         "Collectable Item Pickup"
       ],
-      "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "candidates": [
+        "item.collectibles.ruined-tool"
+      ],
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -17760,14 +17787,16 @@
     {
       "markerId": "Abyss_08|Farsight",
       "sourceKey": "extra:1048",
-      "itemId": null,
+      "itemId": "item.collectibles.farsight",
       "check": [
         "bool",
         "Abyss_08",
         "Collectable Item Pickup"
       ],
-      "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "candidates": [
+        "item.collectibles.farsight"
+      ],
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -17781,14 +17810,16 @@
     {
       "markerId": "Arborium_07|Materium",
       "sourceKey": "extra:1049",
-      "itemId": null,
+      "itemId": "item.collectibles.materium",
       "check": [
         "bool",
         "Arborium_07",
         "Collectable Item Pickup Materium"
       ],
-      "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "candidates": [
+        "item.collectibles.materium"
+      ],
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -20368,7 +20399,7 @@
     {
       "markerId": "pharloom:extra:1395",
       "sourceKey": "extra:1395",
-      "itemId": null,
+      "itemId": "item.keys.diving-bell-key",
       "check": [
         "any",
         [
@@ -20381,7 +20412,7 @@
         ]
       ],
       "candidates": [],
-      "disposition": "composite-or-held-evidence-not-pickup-proof",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -20395,7 +20426,7 @@
     {
       "markerId": "pharloom:extra:1396",
       "sourceKey": "extra:1396",
-      "itemId": null,
+      "itemId": "item.keys.bellhome-key",
       "check": [
         "any",
         [
@@ -20412,7 +20443,7 @@
         ]
       ],
       "candidates": [],
-      "disposition": "composite-or-held-evidence-not-pickup-proof",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -20426,7 +20457,7 @@
     {
       "markerId": "pharloom:extra:1397",
       "sourceKey": "extra:1397",
-      "itemId": null,
+      "itemId": "item.collectibles.crawbell",
       "check": [
         "any",
         [
@@ -20444,7 +20475,7 @@
         ]
       ],
       "candidates": [],
-      "disposition": "composite-or-held-evidence-not-pickup-proof",
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,
@@ -20582,14 +20613,16 @@
     {
       "markerId": "pharloom:extra:1404",
       "sourceKey": "extra:1404",
-      "itemId": null,
+      "itemId": "item.silkeaters.silkeater-underworks",
       "check": [
         "bool",
         "Under_20",
         "Silk Grub Large Cocoon"
       ],
-      "candidates": [],
-      "disposition": "new-evidence-candidate-not-runtime-validated",
+      "candidates": [
+        "item.silkeaters.silkeater-underworks"
+      ],
+      "disposition": "existing-link-preserved",
       "methodSpecificity": "pickup-action-and-map-position",
       "available": {
         "method": true,

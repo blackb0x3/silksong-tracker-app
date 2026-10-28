@@ -17,8 +17,8 @@ every map object or resource quantity now has reliable completion evidence.
 
 ## Scope and method
 
-The review covered all 1,492 baseline catalog records, all 3,217 merged atlas
-locations, all 47 inventory-reference families, the backend rule evaluator,
+The first pass structurally inventoried all 1,492 baseline catalog records and all 3,217 merged atlas
+locations and all 47 inventory-reference families. It also inspected the backend rule evaluator,
 normalized cached progress, marker rendering/filtering, and the pinned knowledge
 sources. The resulting catalog has 1,503 records. The
 [structural inventory](tracking-coverage-inventory.json) enumerates all 27
@@ -168,3 +168,52 @@ build included the unchanged private artwork; application JavaScript measured
 3,948,357 bytes, gzip 425,183 using the measurement script. The existing large
 chunk warning remains. No public package was produced, and no native gameplay or
 package compatibility claim is made.
+
+
+## Follow-up: Silkshot variant mismatch
+
+The first pass checked counts, supported rule families, missing joins and selected
+rendered examples. It did **not** validate every tool variant against its exact map
+marker. Its broad scope statement was not evidence of an exhaustive end-to-end
+audit. In particular, the Ruined Tool consumed-pickup fix did not establish that
+Silkshot itself was displayed correctly.
+
+A fresh read-only slot-2 inspection found `WebShot Weaver` unlocked and visible in
+`Tools.savedData`; the other repairs were absent. The production Rust projector
+and existing selected-slot cache both already reported the Silkshot parent and
+Weaver child acquired. However, all three atlas repair locations linked to the
+Forge child. The importer selected `TOOLS.silkshot[0]`, discarding the source's
+explicit scene/variant identity. The Weaver marker consequently displayed unknown.
+The current selected acts included both 1 and 2 and the state filter was all, so
+those filters did not explain this discrepancy. This proves the map false negative;
+it does not prove what an already-running installed binary displayed in Progress.
+The aggregate Progress entry is independently exercised by rendering tests.
+
+The importer now requires the exact variant scene and optional source-key suffix
+from pinned `spots.VARIANTS`, then selects the corresponding save identity. Forge,
+Architect and Weaver map to different canonical children. Each occurrence's guide
+now uses only that repair's source method and costs; previously each showed all
+three repair methods under the wrong variant name. Synthetic Rust tests cover all
+three ownership branches; rendered Progress/atlas tests cover the aggregate tick,
+individual marker tick, completed filtering and mutually exclusive alternatives.
+
+Regenerating occurrence evidence also catches up 22 links introduced by earlier
+commits (including the four consumed pickups). Its 881 occurrence total is unchanged;
+the unlinked baseline changes from 524 to 502 because those specific links now
+appear in the evidence report, not because a coverage assertion was relaxed.
+
+The deeper per-family saved-evidence comparison remains in progress. In particular,
+reference-only resource quantities, quest-item occurrence evidence and unlinked
+world interactions must not be confused with supported lifetime acquisition.
+
+Silkshot milestone validation: version consistency, boundaries, Python safety
+(4 tests), ESLint, production build, full Vitest with
+`npm run test -- --maxWorkers=1` (245 tests / 62 files, 88.29 s), Rust formatting,
+Clippy with `--all-targets -- -D warnings`, and Rust tests (48) passed. Initial
+new UI assertions used the wrong accessible-label format and were corrected;
+the complete suite then passed. Rustfmt first requested formatting of the new
+test conditional, then passed after formatting. No assertions were weakened.
+The build retained its existing large-chunk warning. The content microbenchmark
+reported 69.63 ms cold, 23.15 ms warm mean and 5,314,616 retained heap bytes;
+application JS was 3,946,624 bytes (425,174 gzip). Private artwork was present
+locally; these are not public package, native WebView or installed-memory results.

@@ -535,6 +535,33 @@ mod tests {
     ];
 
     #[test]
+    fn silkshot_variants_complete_the_parent_without_completing_other_repairs()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let variants = [
+            ("WebShot Forge", "item.tools.silkshot-forge"),
+            ("WebShot Architect", "item.tools.silkshot-architect"),
+            ("WebShot Weaver", "item.tools.silkshot-weaver"),
+        ];
+        for (name, owned_id) in variants {
+            let root = json!({"playerData":{"Tools":{"savedData":[
+                {"Name":name,"Data":{"IsUnlocked":true,"IsHidden":false}}
+            ]}}});
+            assert_eq!(acquired(&root, "item.tools.silkshot")?, Fact::Yes);
+            for (_, id) in variants {
+                assert_eq!(
+                    acquired(&root, id)?,
+                    if id == owned_id {
+                        Fact::Yes
+                    } else {
+                        Fact::Unknown
+                    }
+                );
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
     fn consumed_quest_pickups_use_persistent_location_evidence()
     -> Result<(), Box<dyn std::error::Error>> {
         // Synthetic snapshots: inventory can empty after use without erasing

@@ -1614,7 +1614,7 @@
         },
         {
           "kind": "step",
-          "text": "Rescue 12 Lost Fleas, then collect Spool Fragment from Mooshka.",
+          "text": "Rescue 12 Lost Fleas, then collect Spool Fragment #7 from Mooshka.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/how.js",
           "review": "reviewed"
@@ -2264,7 +2264,7 @@
         },
         {
           "kind": "step",
-          "text": "Collect Memory Locket at this marked location.",
+          "text": "Collect Memory Locket · Bone Bottom at this marked location.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/collectibles.js",
           "review": "reviewed"
@@ -2295,7 +2295,7 @@
         },
         {
           "kind": "step",
-          "text": "Memory Locket moves to this location in Act 3.",
+          "text": "Memory Locket · Bone Bottom moves to this location in Act 3.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/spots.js",
           "review": "reviewed",
@@ -2305,7 +2305,7 @@
         },
         {
           "kind": "step",
-          "text": "Collect Memory Locket at this marked location.",
+          "text": "Collect Memory Locket · Bone Bottom at this marked location.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/collectibles.js",
           "review": "reviewed"
@@ -4468,14 +4468,14 @@
         },
         {
           "kind": "alternative",
-          "text": "Complete Loddie's challenge to receive Tool Pouch.",
+          "text": "Complete Loddie's challenge to receive Tool Pouch Upgrade #2.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/how.js",
           "review": "reviewed"
         },
         {
           "kind": "alternative",
-          "text": "Collect Tool Pouch at its marked pickup location.",
+          "text": "Collect Tool Pouch Upgrade #2 at its marked pickup location.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/how.js",
           "review": "reviewed",
@@ -4915,7 +4915,7 @@
         },
         {
           "kind": "step",
-          "text": "Collect Conjoined Heart at this marked location.",
+          "text": "Collect Conjoined Heart (pickup) at this marked location.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/collectibles.js",
           "review": "reviewed"
@@ -5442,8 +5442,15 @@
           "review": "reviewed"
         },
         {
-          "kind": "alternative",
+          "kind": "step",
           "text": "Purchase Silkshot (Forge) from Forge Daughter.",
+          "sourceId": "source.pharloom",
+          "sourcePath": "js/how.js",
+          "review": "reviewed"
+        },
+        {
+          "kind": "cost",
+          "text": "Forge Daughter purchase.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/how.js",
           "review": "reviewed",
@@ -5465,38 +5472,6 @@
           "sourceId": "source.pharloom",
           "sourcePath": "js/how.js",
           "review": "reviewed"
-        },
-        {
-          "kind": "alternative",
-          "text": "Purchase Silkshot (Forge) from Twelfth Architect.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed",
-          "amount": 130,
-          "currency": "Rosaries"
-        },
-        {
-          "kind": "requirement",
-          "text": "Discuss the Ruined Tool repair with the Twelfth Architect.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed"
-        },
-        {
-          "kind": "alternative",
-          "text": "Craft Silkshot (Forge) at a crafting table.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed"
-        },
-        {
-          "kind": "cost",
-          "text": "Crafting material required.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed",
-          "amount": 1,
-          "currency": "Craftmetal"
         },
         {
           "kind": "caveat",
@@ -5530,12 +5505,19 @@
           "review": "reviewed"
         },
         {
-          "kind": "alternative",
-          "text": "Purchase Silkshot (Forge) from Forge Daughter.",
+          "kind": "step",
+          "text": "Purchase Silkshot (Architect) from Twelfth Architect.",
+          "sourceId": "source.pharloom",
+          "sourcePath": "js/how.js",
+          "review": "reviewed"
+        },
+        {
+          "kind": "cost",
+          "text": "Twelfth Architect purchase.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/how.js",
           "review": "reviewed",
-          "amount": 240,
+          "amount": 130,
           "currency": "Rosaries"
         },
         {
@@ -5549,42 +5531,10 @@
         },
         {
           "kind": "requirement",
-          "text": "Discuss the Ruined Tool repair with the Forge Daughter.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed"
-        },
-        {
-          "kind": "alternative",
-          "text": "Purchase Silkshot (Forge) from Twelfth Architect.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed",
-          "amount": 130,
-          "currency": "Rosaries"
-        },
-        {
-          "kind": "requirement",
           "text": "Discuss the Ruined Tool repair with the Twelfth Architect.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/how.js",
           "review": "reviewed"
-        },
-        {
-          "kind": "alternative",
-          "text": "Craft Silkshot (Forge) at a crafting table.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed"
-        },
-        {
-          "kind": "cost",
-          "text": "Crafting material required.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed",
-          "amount": 1,
-          "currency": "Craftmetal"
         },
         {
           "kind": "caveat",
@@ -5618,49 +5568,8 @@
           "review": "reviewed"
         },
         {
-          "kind": "alternative",
-          "text": "Purchase Silkshot (Forge) from Forge Daughter.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed",
-          "amount": 240,
-          "currency": "Rosaries"
-        },
-        {
-          "kind": "cost",
-          "text": "The purchase also requires Craftmetal.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed",
-          "amount": 1,
-          "currency": "Craftmetal"
-        },
-        {
-          "kind": "requirement",
-          "text": "Discuss the Ruined Tool repair with the Forge Daughter.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed"
-        },
-        {
-          "kind": "alternative",
-          "text": "Purchase Silkshot (Forge) from Twelfth Architect.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed",
-          "amount": 130,
-          "currency": "Rosaries"
-        },
-        {
-          "kind": "requirement",
-          "text": "Discuss the Ruined Tool repair with the Twelfth Architect.",
-          "sourceId": "source.pharloom",
-          "sourcePath": "js/how.js",
-          "review": "reviewed"
-        },
-        {
-          "kind": "alternative",
-          "text": "Craft Silkshot (Forge) at a crafting table.",
+          "kind": "step",
+          "text": "Craft Silkshot (Weaver) at a crafting table.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/how.js",
           "review": "reviewed"
@@ -21222,7 +21131,7 @@
         },
         {
           "kind": "step",
-          "text": "Collect Silkeater at this marked location.",
+          "text": "Collect Silkeater · Underworks at this marked location.",
           "sourceId": "source.pharloom",
           "sourcePath": "js/spots.js",
           "review": "reviewed"

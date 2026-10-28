@@ -39,7 +39,23 @@ test('structured methods use source names and preserve unknown requirements with
 test('source evidence audit never promotes quantity or composite checks to runtime collection state', () => {
   const audit = read('../../docs/collectible-occurrence-evidence.json');
   expect(audit.entries).toHaveLength(881);
-  expect(audit.entries.filter(row => !row.itemId)).toHaveLength(524);
+  expect(audit.entries.filter(row => !row.itemId)).toHaveLength(502);
   expect(audit.entries.filter(row => row.disposition === 'composite-or-held-evidence-not-pickup-proof')).not.toHaveLength(0);
   expect(audit.entries.every(row => !('acquired' in row))).toBe(true);
+});
+
+
+test('Silkshot occurrence guidance contains only its own repair method and price', () => {
+  for (const [id, name, cost] of [
+    ['pharloom:tools:silkshot', 'Forge Daughter', 240],
+    ['pharloom:tools:silkshot:architect', 'Twelfth Architect', 130],
+    ['pharloom:tools:silkshot:original', 'crafting table', null],
+  ]) {
+    const blocks = pack.occurrences.find(row => row.markerId === id)?.blocks ?? [];
+    const actions = blocks.filter(block => ['step', 'alternative'].includes(block.kind));
+    expect(actions).toHaveLength(1);
+    expect(actions[0].text).toContain(name);
+    expect(blocks.filter(block => block.currency === 'Rosaries').map(block => block.amount)).toEqual(cost == null ? [] : [cost]);
+    expect(blocks.filter(block => block.currency === 'Craftmetal').map(block => block.amount)).toEqual([1]);
+  }
 });

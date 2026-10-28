@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
-import { reviewedCollectibleItemId, reviewedAtlasItemId, equivalentSourceRules } from './lib/reviewed-collectible-links.mjs';
+import { reviewedCollectibleItemId, reviewedAtlasItemId, equivalentSourceRules, sourceToolCheck } from './lib/reviewed-collectible-links.mjs';
 import { extractLiteralTables } from './lib/load-pharloom-knowledge.mjs';
 
 const revision = 'ebcc2e9bda3c84ba3529d982d429a724b94597eb';
@@ -37,7 +37,7 @@ function sourceCheck(m) {
   if (key[0] === 'boss') return S.spots.BOSSES.find(x => x[0] === key[1])?.[2];
   if (key[0] === 'task') return S.spots.TASKS[Number(key[1])]?.[2];
   if (key[0] === 'bell') return ['flag', key[1]];
-  if (key[0] === 'tools') return ['tool', S.collectibles.TOOLS[key[1]]?.[0]];
+  if (key[0] === 'tools') return sourceToolCheck(m, S.collectibles.TOOLS, S.spots.VARIANTS ?? {});
   if (key[0] === 'crests') return ['crest', S.collectibles.CRESTS[key[1]]];
   if (key[0] === 'arts' && ART_PD[key[1]]) return ['flag', ART_PD[key[1]]];
   if (key[0] === 'pin') return S.map.PINS[Number(key[1])]?.[4] ?? null;

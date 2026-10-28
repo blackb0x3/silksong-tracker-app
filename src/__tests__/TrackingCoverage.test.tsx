@@ -1,3 +1,5 @@
+import { ProgressCategory } from "../components/ProgressCategory";
+import { goalCounts, unavailableAlternative } from "../lib/progressSelectors";
 import { render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { WorldMapMarkers } from "../components/WorldMapLayers";
@@ -58,5 +60,42 @@ it("ticks and filters White Key and both Memory Locket routes using the shared s
   for (const { marker } of markers) {
     expect(markerState(marker, null)).toBe("unknown");
     expect(visibleMarker(marker, null, filters)).toBe(false);
+  }
+});
+
+it.each([
+  ["forge", "pharloom:tools:silkshot"],
+  ["architect", "pharloom:tools:silkshot:architect"],
+  ["weaver", "pharloom:tools:silkshot:original"],
+])("shows the owned %s repair on the atlas and the aggregate in Progress", (variant, ownedMarkerId) => {
+  const entries = catalog.entries.filter(entry => entry.id === "item.tools.silkshot" || entry.variantOf === "item.tools.silkshot");
+  const items = entries.map(entry => ({
+    id: entry.id,
+    acquired: entry.id === "item.tools.silkshot" || entry.id === `item.tools.silkshot-${variant}` ? "yes" : "unknown",
+    quantity: null,
+  }));
+  const progress = savedProgressSchema.parse({
+    gameVersion: "1.0.30000",
+    summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: null },
+    visitedScenesKnown: false, visitedSceneIds: [], rooms: [], items,
+  });
+  const states = new Map(progress.items.map(item => [item.id, item]));
+  const category = catalog.categories.find(category => category.id === "category.tools");
+  if (!category) throw new Error("Missing tools category");
+  const markers = roomAtlas.locations.filter(marker => marker.id.startsWith("pharloom:tools:silkshot"));
+  expect(markers).toHaveLength(3);
+  render(<>
+    <ProgressCategory category={category} all={entries} entries={entries} applicable={entries} states={states} spoilers={false} selectedId={null} select={vi.fn()} />
+    <svg><WorldMapMarkers markers={markers.map(marker => ({ marker, point: { x: marker.x, y: marker.y } }))} progress={progress} selectMarker={vi.fn()} /></svg>
+  </>);
+  expect(screen.getByRole("button", { name: "Silkshot: Completed" })).toHaveTextContent("✓");
+  expect(goalCounts(entries, states)).toEqual({ total: 1, yes: 1, no: 0, unknown: 0 });
+  expect(entries.filter(entry => unavailableAlternative(entry, entries, states))).toHaveLength(2);
+  for (const marker of markers) {
+    const owned = marker.id === ownedMarkerId;
+    expect(markerState(marker, progress)).toBe(owned ? "yes" : "unknown");
+    expect(visibleMarker(marker, progress, { acts: ["1", "2", "3"], status: "yes", query: "", spoilers: false })).toBe(owned);
+    const button = screen.getByRole("button", { name: `${marker.label}: ${owned ? "yes" : "unknown"}` });
+    expect(button.querySelector("text")?.textContent === "✓").toBe(owned);
   }
 });

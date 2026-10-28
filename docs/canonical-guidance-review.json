@@ -29484,7 +29484,9 @@
       "hasLocation": true,
       "hasRequirements": true,
       "hasCosts": true,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:tools:silkshot:architect"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
@@ -29504,9 +29506,7 @@
       "hasRequirements": true,
       "hasCosts": true,
       "linkedLocations": [
-        "pharloom:tools:silkshot",
-        "pharloom:tools:silkshot:architect",
-        "pharloom:tools:silkshot:original"
+        "pharloom:tools:silkshot"
       ],
       "acquisitionApplicable": true,
       "unresolved": [
@@ -29526,7 +29526,9 @@
       "hasLocation": true,
       "hasRequirements": false,
       "hasCosts": true,
-      "linkedLocations": [],
+      "linkedLocations": [
+        "pharloom:tools:silkshot:original"
+      ],
       "acquisitionApplicable": true,
       "unresolved": [
         "route-completeness-not-established"
