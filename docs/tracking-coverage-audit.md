@@ -202,7 +202,7 @@ commits (including the four consumed pickups). Its 881 occurrence total is uncha
 the unlinked baseline changes from 524 to 502 because those specific links now
 appear in the evidence report, not because a coverage assertion was relaxed.
 
-The deeper per-family saved-evidence comparison remains in progress. In particular,
+At this milestone the deeper per-family saved-evidence comparison was still in progress (the completed follow-up is below). In particular,
 reference-only resource quantities, quest-item occurrence evidence and unlinked
 world interactions must not be confused with supported lifetime acquisition.
 
@@ -217,3 +217,115 @@ The build retained its existing large-chunk warning. The content microbenchmark
 reported 69.63 ms cold, 23.15 ms warm mean and 5,314,616 retained heap bytes;
 application JS was 3,946,624 bytes (425,174 gzip). Private artwork was present
 locally; these are not public package, native WebView or installed-memory results.
+
+## Expanded evidence comparison
+
+This follow-up is an ownership and display audit of one saved state, not a claim
+that every field in every supported game version has a known meaning. The first
+pass's structural inventory is retained, but it cannot establish correct joins.
+
+The comparison used a disposable Rust executable importing the production
+`tracking::catalog` module, not a second approximation of the projector. It
+projected the authorized decoded save in memory/outside the repository. Before
+these follow-up corrections, all 1,503 acquisition/quantity pairs matched the
+app-owned selected-slot cache. Thus the Silkshot discrepancy was reproducible
+without blaming stale cache contents. No installed native UI was automated; the
+actual Progress category and atlas marker components were rendered with minimal
+synthetic equivalents. Runtime snapshot ordering/stale-response behavior remains
+covered by the existing store/backend tests, not inferred from this one snapshot.
+
+A separate read-only source comparison evaluated the reviewed `PIECES`, `EXTRAS`,
+`TASKS`, `BOSSES`, tool/crest identities, skill/ability flags and variant scenes
+against the saved evidence, then followed each corresponding map link into the
+production projection. It examined 1,744 source-addressable markers; 1,711 used
+operators evaluated in this comparison, and 1,159 were source-positive. After the
+Silkshot and exact-wall corrections, all 541 linked source-positive markers
+projected acquired. The other 618 have no canonical link. The comparison did not
+interpret provisional `geo`, unsupported Steel Sentinel selection checks, or
+other unreviewed operators as acquisition; composite source checks were used for
+audit classification only, not added to the runtime evaluator. Pins, unnamed
+reference locations and other markers outside those source tables were included
+in the structural inventory but are not counted as semantically verified here.
+
+| Saved evidence family | What was actually compared | Result and limitation |
+| --- | --- | --- |
+| `Tools.savedData` | Every row's unlock evidence, exact name, catalog rules, upgrade/variant groups, reviewed source tool families and corresponding atlas item IDs | All 52 unlocked identities have acquired canonical records. Hidden/unlocked tools retain lifetime acquisition; equipment visibility is a different fact. Silkshot's two wrong map joins were fixed. All three mutually exclusive branches now have synthetic projection and rendered UI tests. |
+| `ToolEquips.savedData` | All nine crest identities and unlock flags against catalog rules; nested slot shape inspected separately | All eight unlocked crests project acquired. The 53 slot records describe unlock/equipping state; slot availability and the equipped build are not projected as additional acquisition goals. |
+| `ExtraToolEquips`, `ToolLiquids` | Both records in each collection and their field shapes | Extra seats and refill/usage state are not canonical item acquisitions. No positive extra-seat unlock was present; liquid/refill values do not prove a new pickup. No new semantics were inferred. |
+| `Relics.savedData` | All 17 collected identities against matching rules and projected facts | All project acquired. No actual row depended on the `HasSeenInRelicBoard` fallback. Pinned Pharloom and Completionist use `IsCollected` for relic ownership; the pre-existing seen-board fallback therefore remains a source-evidence limitation, not independently certified by this save. |
+| `MateriumCollected.savedData` | All 26 records, both collection/seen-board flags and board construction | Two have `IsCollected`; 24 rely on seen-board evidence. All 26 are represented. Pinned Completionist explicitly requires `ConstructedMaterium` as well: the evaluator now preserves that prerequisite, with positive/negative/malformed/missing tests. The inspected save has the board constructed, so this was a latent false-positive correction. Physical Materium pickup and installation remain separate. |
+| `MementosDeposited.savedData` | Collection presence plus held collectable identities against deposit goals | No deposit rows were present. Deposit tracking is not a claim to track every held memento; no held memento in this snapshot established an additional mismatch. Synthetic tests retain pickup/deposit separation. |
+| `QuestCompletionData.savedData` | All 45 identities, completed/accepted evidence, exact source quest checks and projected task/reward records | All 41 completed quests have acquired records. Accepted/active is separate. `WasEverCompleted` and completion counts were not substituted for the reviewed `IsCompleted` contract. Completing a wish does not identify every alternative ingredient location. |
+| `QuestRumourData.savedData` | Presence and schema | Empty in this save; rumour/visibility state is not ownership. No positive-case compatibility claim. |
+| `Collectables.savedData` | All 52 names, current positive amounts, source purse/quest mappings, quantity rules and persistent pickup alternatives | Seven identities have positive held quantities. Hornet Statuette has a quantity projection; six do not (listed below). The consumed Ruined Tool/Cogheart and White Key/locket cases are compared through their persistent evidence, never current quantities. Zero inventory was not treated as never acquired. |
+| `EnemyJournalKillData.list` | Every listed identity, kill count, catalog kill target, quantity and discovered/acquired distinction | All 171 positive-kill identities are represented. Every target satisfied by the save projected acquired; below-target entries remain encountered/incomplete, not false negatives. Seen-only zero-kill compatibility is not established by this save. |
+| Skill and ability flags | All six `SKILL_PD` and 11 `ART_PD` mappings, actual positive flags, tool equivalents and rendered filtering | All four positive Silk Skills and eight positive abilities already projected acquired. Six skills now additionally accept the documented persistent flags because source restore points can precede `Tools` writes. This timing case is synthetic, not observed in slot 2. |
+| Scalar upgrades and resource totals | Needle thresholds; separate pouch/kit acquisition goals against totals; quantity-only stats; mask/spool/heart aggregate availability | Pouch and kit acquisition counts agree with saved totals. Totals cannot identify which interchangeable mask/spool pickup route was used. Health/silk capacity and individual pickup evidence remain different facts; no aggregate total was spread across location ticks. |
+| `persistentBools`, `persistentInts`, `geoRocks` | All list shapes inventoried (1,672 / 380 / 33 rows); exact reviewed source identities evaluated as described above | Source-linked positives found the significant-whitespace wall error. 1,267 positive booleans are not 1,267 item acquisitions: they also encode world interactions and progression. Cache/rock depletion semantics remain provisional. |
+| Visits, maps and other arrays | All 11 array families classified | `scenesVisited`/`scenesMapped` are exploration, not pickup evidence. Empty encountered-bench/cocoon arrays, placed map markers, mossberry/mimic value lists, generic courier quests, Steel Quest spots, flea target order and StoryEvents are not promoted into acquisition facts without reviewed meanings. |
+| Remaining scalar/object state | Typed inventory of all player fields; public source mappings used to distinguish ownership from mechanics | The save has 1,152 booleans, 121 numeric fields, 15 strings and 16 objects. There are 616 true booleans; only 189 distinct scalar flags are catalog acquisition references. This does **not** mean the remaining flags are missing items. Unknown event, combat, dialogue and positional semantics remain unverified. Pre-memory, death-position and playback objects were classified as non-inventory state, not copied into the report. |
+
+The public equipment identity fixture now supplies a repeatable guard: every
+reviewed tool/crest/skill/ability identity must have a canonical rule, and every
+corresponding atlas link must retain that identity. It would have caught Silkshot's
+wrong variant joins without depending on the user's save. The static inventory
+JSON records this methodology and the remaining semantic limits, not a real-save
+fixture or a complete list of personal progress.
+
+### Additional corrections from the broader review
+
+The Song_10 second wall's saved identity contains two spaces before `second`.
+The previous catalog removed one; normalized importer matching concealed the
+mistake. Its literal identity is corrected and both importer/evidence candidate
+matching now compare exact saved arguments. A regression distinguishes the
+correct name from the visually similar wrong name.
+
+The pinned Silkshot variant table also assigns Forge repair to Act 1. Its catalog
+child and parent had been Act 2 only, despite the map already placing Forge in
+Act 1. The child now uses Act 1 and the parent Acts 1/2. Rendered/selector tests
+verify each repair and aggregate remain visible under their source act filter.
+
+### Remaining gaps, prioritized by user-visible impact
+
+1. **Held inventory quantities:** Beast Shard (`Great Shard`), Shard Bundle
+   (`Shard Pouch`), Silkeater (`Silk Grub`), skewered/seared morsels and the Swamp
+   Soul Snare component have positive inventory evidence without quantity
+   projection. This is a known coverage gap. Resource/reference families and
+   quest ingredient guides are not an inventory panel. Add an explicit
+   held-quantity presentation before promising lifetime ticks; consuming an item
+   must not turn a prior acquisition into a negative.
+2. **Quest ingredient occurrences:** 23 source-positive quest-item markers are
+   unlinked. Most checks combine a local pickup, current possession and/or an
+   entire quest's completion. Those are not interchangeable claims about a
+   particular location. Review persistent per-occurrence predicates individually;
+   use an independent aggregate ingredient fact where only possession/turn-in is
+   known. Do not link all ingredient markers directly to the completed wish.
+3. **World/reference completion:** the remaining source-positive unlinked types
+   are 3 objectives, 7 wish spots, 129 rosary caches, 11 shard caches, 13 walls,
+   20 shortcuts, 93 levers, 26 gates, 19 locks, 2 silk barriers, 11 shard pickups,
+   24 rosary bundles, 91 loose-rosary positions, 11 silk cocoons, 7 lifts and
+   128 hidden corners. Some have supported boolean state but no defined canonical
+   goal; others have provisional depletion/respawn semantics. Extending this
+   coverage requires explicit tick meanings, not a new blanket true/false rule.
+4. **Unobserved states/source disagreement:** empty deposit/rumour families,
+   future act branches, absent items, zero-kill journal states, relic seen-board
+   fallback and non-ownership scalar fields are not verified by this save.
+   Preserve unknowns and add independent fixtures/source evidence before claiming
+   support. This audit does not certify every game schema or every possible run.
+
+No personal save or complete projected progress was committed. Temporary decoded
+and projected inputs are task-owned and removed after the investigation; all
+regressions use synthetic input or the pinned public factual tables.
+
+Expanded-audit validation: `npm run check:versions`, `npm run check:boundaries`,
+`npm run test:python` (4), `npm run lint`, `npm run build`,
+`npm run test -- --maxWorkers=1` (246 tests / 62 files, 92.03 s),
+`cargo fmt --check --manifest-path src-tauri/Cargo.toml`,
+`cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`,
+and `cargo test --manifest-path src-tauri/Cargo.toml` (51 tests) all passed.
+The existing large-chunk warning remains. Content measurement was 53.70 ms cold,
+19.86 ms warm mean and 5,321,408 retained heap bytes; application JS was 3,946,877
+bytes (425,251 gzip), with private artwork present locally. No native package or
+public-distribution build was claimed. Task-owned decoded/projected data and the
+disposable projection executable were removed; real saves and app-owned state
+were never modified. `concept-art/` and `tasks/` were not edited or staged.

@@ -157,16 +157,21 @@ fn evaluate(root: &Value, rule: &Rule, target: Option<u64>) -> (Fact, Option<u64
                 collection(player, "Relics", id).and_then(|data| data.get("HasSeenInRelicBoard")),
             ),
         ]),
-        "materium" => any([
-            boolean(
-                collection(player, "MateriumCollected", id)
-                    .and_then(|data| data.get("IsCollected")),
-            ),
-            boolean(
-                collection(player, "MateriumCollected", id)
-                    .and_then(|data| data.get("HasSeenInRelicBoard")),
-            ),
-        ]),
+        // Entries are a constructed Materium board's collection, distinct from
+        // obtaining the physical Materium pickup. Missing construction is unknown.
+        "materium" => match boolean(player.get("ConstructedMaterium")) {
+            Fact::Yes => any([
+                boolean(
+                    collection(player, "MateriumCollected", id)
+                        .and_then(|data| data.get("IsCollected")),
+                ),
+                boolean(
+                    collection(player, "MateriumCollected", id)
+                        .and_then(|data| data.get("HasSeenInRelicBoard")),
+                ),
+            ]),
+            other => other,
+        },
         "mementoDeposit" => boolean(
             collection(player, "MementosDeposited", id).and_then(|data| data.get("IsDeposited")),
         ),
@@ -562,6 +567,84 @@ mod tests {
     }
 
     #[test]
+    fn silk_skill_flags_cover_restore_points_before_tool_records()
+    -> Result<(), Box<dyn std::error::Error>> {
+        for (skill, flag, tool) in [
+            ("silkspear", "hasNeedleThrow", "Silk Spear"),
+            ("thread-storm", "hasThreadSphere", "Thread Sphere"),
+            ("cross-stitch", "hasParry", "Parry"),
+            ("sharpdart", "hasSilkCharge", "Silk Charge"),
+            ("rune-rage", "hasSilkBomb", "Silk Bomb"),
+            ("pale-nails", "hasSilkBossNeedle", "Silk Boss Needle"),
+        ] {
+            let id = format!("item.abilities.{skill}");
+            let flag_only = json!({"playerData": {flag: true}});
+            assert_eq!(acquired(&flag_only, &id)?, Fact::Yes);
+            let tool_only = json!({"playerData": {"Tools":{"savedData":[
+                {"Name":tool,"Data":{"IsUnlocked":true}}
+            ]}}});
+            assert_eq!(acquired(&tool_only, &id)?, Fact::Yes);
+            let negative = json!({"playerData": {flag: false,"Tools":{"savedData":[
+                {"Name":tool,"Data":{"IsUnlocked":false}}
+            ]}}});
+            assert_eq!(acquired(&negative, &id)?, Fact::No);
+            assert_eq!(
+                acquired(&json!({"playerData": {flag: "true"}}), &id)?,
+                Fact::Unknown
+            );
+            assert_eq!(acquired(&json!({"playerData": {}}), &id)?, Fact::Unknown);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn scene_object_identity_preserves_significant_whitespace()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let id = "item.caches-secrets.breakable-wall-second-song-10";
+        for (object, expected) in [
+            ("Breakable Wall  second", Fact::Yes),
+            ("Breakable Wall second", Fact::Unknown),
+        ] {
+            let root = json!({"playerData":{},"sceneData":{"persistentBools":{"serializedList":[
+                {"SceneName":"Song_10","ID":object,"Value":true}
+            ]}}});
+            assert_eq!(acquired(&root, id)?, expected);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn materium_entries_require_the_constructed_board() -> Result<(), Box<dyn std::error::Error>> {
+        for evidence in ["IsCollected", "HasSeenInRelicBoard"] {
+            for (built, expected) in [
+                (json!(true), Fact::Yes),
+                (json!(false), Fact::No),
+                (Value::Null, Fact::Unknown),
+                (json!("true"), Fact::Unknown),
+            ] {
+                let root = json!({"playerData":{
+                    "ConstructedMaterium":built,
+                    "MateriumCollected":{"savedData":[{"Name":"Silk","Data":{evidence:true}}]}
+                }});
+                assert_eq!(acquired(&root, "item.materium.silk")?, expected);
+                // A board entry cannot prove the physical pickup was collected.
+                assert_eq!(
+                    acquired(&root, "item.collectibles.materium")?,
+                    Fact::Unknown
+                );
+            }
+        }
+        assert_eq!(
+            acquired(
+                &json!({"playerData":{"ConstructedMaterium":true}}),
+                "item.materium.silk"
+            )?,
+            Fact::Unknown
+        );
+        Ok(())
+    }
+
+    #[test]
     fn consumed_quest_pickups_use_persistent_location_evidence()
     -> Result<(), Box<dyn std::error::Error>> {
         // Synthetic snapshots: inventory can empty after use without erasing
@@ -769,7 +852,7 @@ mod tests {
             "ToolEquips":{"savedData":[{"Name":"Crest","Data":{"IsUnlocked":false}}]},
             "QuestCompletionData":{"savedData":[{"Name":"Quest","Data":{"IsCompleted":false,"IsAccepted":true}}]},
             "Relics":{"savedData":[{"Name":"Relic","Data":{"IsCollected":true}}]},
-            "MateriumCollected":{"savedData":[{"Name":"Material","Data":{"HasSeenInRelicBoard":true}}]},
+            "ConstructedMaterium":true,"MateriumCollected":{"savedData":[{"Name":"Material","Data":{"HasSeenInRelicBoard":true}}]},
             "MementosDeposited":{"savedData":[{"Name":"Memory","Data":{"IsDeposited":true}}]},
             "EnemyJournalKillData":{"list":[{"Name":"Enemy","Record":{"Kills":3}}]}
         },"sceneData":{"persistentBools":{"serializedList":[{"SceneName":"Room","ID":"Pickup","Value":true}]},"persistentInts":{"serializedList":[{"SceneName":"Room","ID":"Mimic","Value":-1}]}}});

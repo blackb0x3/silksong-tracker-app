@@ -1,5 +1,5 @@
 import { ProgressCategory } from "../components/ProgressCategory";
-import { goalCounts, unavailableAlternative } from "../lib/progressSelectors";
+import { goalCounts, unavailableAlternative, matchesFilters } from "../lib/progressSelectors";
 import { render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { WorldMapMarkers } from "../components/WorldMapLayers";
@@ -91,6 +91,9 @@ it.each([
   expect(screen.getByRole("button", { name: "Silkshot: Completed" })).toHaveTextContent("✓");
   expect(goalCounts(entries, states)).toEqual({ total: 1, yes: 1, no: 0, unknown: 0 });
   expect(entries.filter(entry => unavailableAlternative(entry, entries, states))).toHaveLength(2);
+  const act = variant === "forge" ? "1" : "2";
+  const visible = entries.filter(entry => matchesFilters(entry, states.get(entry.id), { acts: [act], status: "yes", query: "", spoilers: false }));
+  expect(visible.map(entry => entry.id).sort()).toEqual(["item.tools.silkshot", `item.tools.silkshot-${variant}`].sort());
   for (const marker of markers) {
     const owned = marker.id === ownedMarkerId;
     expect(markerState(marker, progress)).toBe(owned ? "yes" : "unknown");

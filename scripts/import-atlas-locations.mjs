@@ -46,14 +46,14 @@ function sourceCheck(m) {
 function linked(m) {
   const check = sourceCheck(m);
   // Exact compound alternatives and exact object identities take precedence
-  // over legacy punctuation-normalized matching, which can collide.
+  // over display-name matching. Save identifiers retain significant whitespace.
   const rules = equivalentSourceRules(check, translations);
   const exact = rules ? entries.filter(entry => JSON.stringify(entry.rules) === JSON.stringify(rules)) : [];
   if (exact.length === 1) return exact[0];
   if (check && (translations[check[0]] || check[0] === 'crest')) {
     const kind = translations[check[0]] ?? check[0];
     const args = check.slice(1);
-    const matches = entries.filter(e => e.rules.length === 1 && e.rules[0].kind === kind && JSON.stringify(e.rules[0].args.map(norm)) === JSON.stringify(args.map(norm)));
+    const matches = entries.filter(e => e.rules.length === 1 && e.rules[0].kind === kind && JSON.stringify(e.rules[0].args) === JSON.stringify(args));
     if (matches.length === 1) return matches[0];
     const sameName = matches.filter(e => norm(e.label) === norm(m.name));
     if (sameName.length === 1) return sameName[0];

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "baselineCommit": "e00460f",
-  "scope": "Static bundled content coverage only; contains no user save values or paths.",
+  "scope": "Static bundled content inventory and documented audit methodology; no raw or normalized personal-save payloads. Counts and joins alone do not prove semantic correctness.",
   "catalogRecords": 1503,
   "mapLocations": 3217,
   "linkedLocations": 1956,
@@ -663,5 +663,120 @@
         "item.keys.white-key"
       ]
     }
-  ]
+  ],
+  "ownershipAudit": {
+    "revision": "follow-up-to-491bb82",
+    "method": [
+      "read-only authorized Steam slot 2 with bounded stable reads",
+      "production Rust catalog projection compared with selected-slot cache",
+      "pinned source predicates compared with projected facts and linked marker identities",
+      "synthetic rendering of ProgressCategory and WorldMapMarkers; not installed-native UI automation"
+    ],
+    "reviewedEquipmentIdentities": "../scripts/data/reviewed-equipment-identities.json",
+    "families": [
+      {
+        "name": "Tools",
+        "contract": "IsUnlocked lifetime acquisition; exact tool and variant identities",
+        "limitation": "IsHidden/current equipment is distinct"
+      },
+      {
+        "name": "ToolEquips",
+        "contract": "crest unlock",
+        "limitation": "nested slot availability/equipped build not acquisition goals"
+      },
+      {
+        "name": "ExtraToolEquips",
+        "contract": "extra seat state",
+        "limitation": "not projected as item acquisition"
+      },
+      {
+        "name": "ToolLiquids",
+        "contract": "refill/usage state",
+        "limitation": "not acquisition"
+      },
+      {
+        "name": "Relics",
+        "contract": "collected/seen-board rule",
+        "limitation": "seen-board fallback not independently corroborated by this save"
+      },
+      {
+        "name": "MateriumCollected",
+        "contract": "constructed board AND collected/seen-board evidence",
+        "limitation": "separate physical pickup and construction goals"
+      },
+      {
+        "name": "MementosDeposited",
+        "contract": "deposit flags",
+        "limitation": "held memento is not a deposit"
+      },
+      {
+        "name": "QuestCompletionData",
+        "contract": "completed and accepted flags",
+        "limitation": "WasEverCompleted not substituted; quest completion does not identify alternate pickup"
+      },
+      {
+        "name": "QuestRumourData",
+        "contract": "rumour/visibility state",
+        "limitation": "not acquisition; no positive actual sample"
+      },
+      {
+        "name": "Collectables",
+        "contract": "current quantities where catalog supports them",
+        "limitation": "no lifetime acquisition inferred from quantity"
+      },
+      {
+        "name": "EnemyJournalKillData",
+        "contract": "kill count and per-entry target",
+        "limitation": "discovery and target completion differ"
+      },
+      {
+        "name": "skill/ability flags",
+        "contract": "reviewed SKILL_PD/ART_PD persistent acquisition",
+        "limitation": "six restore-point skill timing cases covered synthetically"
+      },
+      {
+        "name": "upgrade/resource scalars",
+        "contract": "thresholds or current totals",
+        "limitation": "aggregate count does not identify pickup route"
+      },
+      {
+        "name": "scene state lists",
+        "contract": "exact reviewed per-scene object identities",
+        "limitation": "cache/rock depletion provisional"
+      },
+      {
+        "name": "exploration arrays",
+        "contract": "visits/map coverage",
+        "limitation": "not pickup evidence"
+      },
+      {
+        "name": "other arrays/scalars/objects",
+        "contract": "typed classification only",
+        "limitation": "unreviewed gameplay meanings remain unknown"
+      }
+    ],
+    "knownHeldQuantityGaps": [
+      "Great Shard",
+      "Shard Pouch",
+      "Silk Grub",
+      "Enemy Morsel Speared",
+      "Enemy Morsel Seared",
+      "Snare Soul Swamp Bug"
+    ],
+    "fixedDefects": [
+      "Silkshot Architect/Weaver atlas links incorrectly pointed to Forge",
+      "Silkshot occurrence guidance mixed repair methods",
+      "Silkshot Forge and aggregate Act 1 filtering metadata",
+      "six Silk Skills lacked documented persistent-flag alternatives",
+      "Song_10 wall object identity lost significant whitespace",
+      "Materium collection omitted constructed-board prerequisite"
+    ],
+    "limitations": [
+      "one saved state is not exhaustive game/schema compatibility",
+      "not every positive source predicate denotes permanent acquisition",
+      "unlinked quest/world markers need separately reviewed tick semantics",
+      "no native installed-UI automation",
+      "source disagreement and unobserved fields are not claimed verified"
+    ]
+  }
 }

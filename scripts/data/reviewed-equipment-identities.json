@@ -1,0 +1,238 @@
+{
+  "sourceRevision": "ebcc2e9bda3c84ba3529d982d429a724b94597eb",
+  "sourcePaths": [
+    "js/collectibles.js",
+    "js/spots.js",
+    "js/savefile.js"
+  ],
+  "tools": {
+    "straight-pin": [
+      "Straight Pin"
+    ],
+    "threefold-pin": [
+      "Tri Pin"
+    ],
+    "sting-shard": [
+      "Sting Shard"
+    ],
+    "tacks": [
+      "Tack"
+    ],
+    "longpin": [
+      "Harpoon"
+    ],
+    "curveclaw": [
+      "Curve Claws"
+    ],
+    "curvesickle": [
+      "Curve Claws Upgraded"
+    ],
+    "throwing-ring": [
+      "Shakra Ring"
+    ],
+    "pimpillo": [
+      "Pimpilo"
+    ],
+    "conchcutter": [
+      "Conch Drill"
+    ],
+    "silkshot": [
+      "WebShot Forge",
+      "WebShot Architect",
+      "WebShot Weaver"
+    ],
+    "delvers-drill": [
+      "Screw Attack"
+    ],
+    "cogwork-wheel": [
+      "Cogwork Saw"
+    ],
+    "cogfly": [
+      "Cogwork Flier"
+    ],
+    "rosary-cannon": [
+      "Rosary Cannon"
+    ],
+    "voltvessels": [
+      "Lightning Rod"
+    ],
+    "flintslate": [
+      "Flintstone"
+    ],
+    "flea-brew": [
+      "Flea Brew"
+    ],
+    "plasmium-phial": [
+      "Lifeblood Syringe"
+    ],
+    "needle-phial": [
+      "Extractor"
+    ],
+    "snare-setter": [
+      "Silk Snare"
+    ],
+    "druids-eye": [
+      "Mosscreep Tool 1"
+    ],
+    "druids-eyes": [
+      "Mosscreep Tool 2"
+    ],
+    "magma-bell": [
+      "Lava Charm"
+    ],
+    "warding-bell": [
+      "Bell Bind"
+    ],
+    "pollip-pouch": [
+      "Poison Pouch"
+    ],
+    "fractured-mask": [
+      "Fractured Mask"
+    ],
+    "multibinder": [
+      "Multibind"
+    ],
+    "weavelight": [
+      "White Ring"
+    ],
+    "sawtooth-circlet": [
+      "Brolly Spike"
+    ],
+    "injector-band": [
+      "Quickbind"
+    ],
+    "spool-extender": [
+      "Spool Extender"
+    ],
+    "reserve-bind": [
+      "Reserve Bind"
+    ],
+    "claw-mirror": [
+      "Dazzle Bind"
+    ],
+    "claw-mirrors": [
+      "Dazzle Bind Upgraded"
+    ],
+    "memory-crystal": [
+      "Revenge Crystal"
+    ],
+    "snitch-pick": [
+      "Thief Claw"
+    ],
+    "volt-filament": [
+      "Zap Imbuement"
+    ],
+    "quick-sling": [
+      "Quick Sling"
+    ],
+    "wreath-of-purity": [
+      "Maggot Charm"
+    ],
+    "longclaw": [
+      "Longneedle"
+    ],
+    "wispfire-lantern": [
+      "Wisp Lantern"
+    ],
+    "egg-of-flealia": [
+      "Flea Charm"
+    ],
+    "pin-badge": [
+      "Pinstress Tool"
+    ],
+    "compass": [
+      "Compass"
+    ],
+    "shard-pendant": [
+      "Bone Necklace"
+    ],
+    "magnetite-brooch": [
+      "Rosary Magnet"
+    ],
+    "weighted-belt": [
+      "Weighted Anklet"
+    ],
+    "barbed-bracelet": [
+      "Barbed Wire"
+    ],
+    "dead-bugs-purse": [
+      "Dead Mans Purse"
+    ],
+    "shell-satchel": [
+      "Shell Satchel"
+    ],
+    "magnetite-dice": [
+      "Magnetite Dice"
+    ],
+    "scuttlebrace": [
+      "Scuttlebrace"
+    ],
+    "ascendants-grip": [
+      "Wallcling"
+    ],
+    "spider-strings": [
+      "Musician Charm"
+    ],
+    "silkspeed-anklets": [
+      "Sprintmaster"
+    ],
+    "thiefs-mark": [
+      "Thief Charm"
+    ]
+  },
+  "variants": {
+    "tools:silkshot": {
+      "item": 1047,
+      "at": [
+        [
+          "forge",
+          "WebShot Forge",
+          "Room_Forge",
+          1
+        ],
+        [
+          "architect",
+          "WebShot Architect",
+          "Under_17",
+          2
+        ],
+        [
+          "original",
+          "WebShot Weaver",
+          "Peak_12",
+          2
+        ]
+      ]
+    }
+  },
+  "crests": {
+    "hunter": "Hunter",
+    "reaper": "Reaper",
+    "wanderer": "Wanderer",
+    "beast": "Warrior",
+    "witch": "Witch",
+    "architect": "Toolmaster",
+    "shaman": "Spell"
+  },
+  "skills": {
+    "silkspear": "hasNeedleThrow",
+    "thread-storm": "hasThreadSphere",
+    "cross-stitch": "hasParry",
+    "sharpdart": "hasSilkCharge",
+    "rune-rage": "hasSilkBomb",
+    "pale-nails": "hasSilkBossNeedle"
+  },
+  "arts": {
+    "needle-strike": "hasChargeSlash",
+    "swift-step": "hasDash",
+    "cling-grip": "hasWalljump",
+    "clawline": "hasHarpoonDash",
+    "silk-soar": "hasSuperJump",
+    "sylphsong": "HasBoundCrestUpgrader",
+    "needolin": "hasNeedolin",
+    "drifters-cloak": "hasBrolly",
+    "faydown-cloak": "hasDoubleJump",
+    "beastling-call": "UnlockedFastTravelTeleport",
+    "elegy-of-the-deep": "hasNeedolinMemoryPowerup"
+  }
+}

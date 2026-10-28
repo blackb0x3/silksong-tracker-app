@@ -50,11 +50,10 @@ for (const [quest, facts] of Object.entries(questFacts)) {
   if (asks.length) blocks.push(fact('requirement', `The wish requests: ${asks.map(ask => `${ask.n} × ${plainName(ask.name)}`).join('; ')}.`, 'js/quests.js'));
   families.set(familyId, { familyId, label: plainName(chain.name), coverage: 'hint', reviewed: true, blocks });
 }
-const norm = value => String(value).toLowerCase().replace(/[^a-z0-9]/g, '');
 const kinds = { bool: 'sceneDataBool', geo: 'sceneDataGeo', int: 'sceneDataInt', flag: 'flag', min: 'flagMin', quest: 'quest', relic: 'relic', memento: 'mementoDeposit', visited: 'sceneVisited', tool: 'tool', crest: 'crest' };
 function checkCandidates(check) {
   if (!check || !kinds[check[0]]) return [];
-  return catalog.entries.filter(entry => entry.rules.length === 1 && entry.rules[0].kind === kinds[check[0]] && JSON.stringify(entry.rules[0].args.map(norm)) === JSON.stringify(check.slice(1).map(norm))).map(entry => entry.id);
+  return catalog.entries.filter(entry => entry.rules.length === 1 && entry.rules[0].kind === kinds[check[0]] && JSON.stringify(entry.rules[0].args) === JSON.stringify(check.slice(1))).map(entry => entry.id);
 }
 function sourceEntry(location) {
   const [kind, id] = (location.sourceKey ?? '').split(':');

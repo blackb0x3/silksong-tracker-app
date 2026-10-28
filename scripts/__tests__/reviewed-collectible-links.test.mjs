@@ -65,3 +65,29 @@ test('tool repair markers retain their exact variant and reject changed scene id
   expect(sourceToolCheck({ key: 'tools:missing', scene: 'Room' }, tools, variants)).toBeNull();
   expect(sourceToolCheck({ key: 'tools:family', scene: 'Room' }, { family: ['A', 'B'] }, {})).toEqual(['tool', 'A', 'B']);
 });
+
+test('every reviewed equipment identity has a canonical rule and map joins retain that identity', () => {
+  const source = JSON.parse(readFileSync(new URL('../data/reviewed-equipment-identities.json', import.meta.url), 'utf8'));
+  const hasRule = (entry, kind, name) => entry.rules.some(rule => rule.kind === kind && rule.args.includes(name));
+  const checks = [
+    ...Object.values(source.tools).flat().map(name => ['tool', name]),
+    ...Object.values(source.crests).map(name => ['crest', name]),
+    ...Object.values(source.skills).map(name => ['flag', name]),
+    ...Object.values(source.arts).map(name => ['flag', name]),
+  ];
+  for (const [kind, name] of checks) {
+    expect(catalog.entries.some(entry => hasRule(entry, kind, name)), `${kind}:${name}`).toBe(true);
+  }
+  for (const marker of atlas.locations) {
+    const [group, id] = (marker.sourceKey ?? '').split(':');
+    let check;
+    if (group === 'tools') check = sourceToolCheck({ key: marker.sourceKey, scene: marker.sourceSceneId ?? marker.sceneId }, source.tools, source.variants);
+    if (group === 'crests') check = ['crest', source.crests[id]];
+    if (group === 'skills') check = ['flag', source.skills[id]];
+    if (group === 'arts') check = ['flag', source.arts[id]];
+    if (!check?.[1]) continue;
+    const entry = catalog.entries.find(entry => entry.id === marker.itemId);
+    expect(entry, marker.id).toBeDefined();
+    expect(check.slice(1).some(name => hasRule(entry, check[0], name)), marker.id).toBe(true);
+  }
+});

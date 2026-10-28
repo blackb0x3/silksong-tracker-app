@@ -73,3 +73,11 @@ Record whether private artwork was present. Native package size and WebView
 startup/memory require separate measurements. Numeric budgets and a complete
 read-only regeneration gate remain unimplemented until their baselines and input
 ownership are established.
+
+Equipment identity regressions use the reviewed public tables in
+`scripts/data/reviewed-equipment-identities.json`. They cover every pinned tool,
+crest, Silk Skill flag and ability flag, plus the exact scenes/save names of tool
+variants. Changing a source pin requires reviewing these tables against the
+source paths recorded in that file; do not update them from current generated
+atlas links. Save identifiers are literal: display-name normalization must never
+be used to rewrite a scene object, tool, crest or player flag identity.

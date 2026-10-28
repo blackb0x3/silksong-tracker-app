@@ -116,3 +116,36 @@ version consistency, boundaries, Python, lint, build, the full Vitest suite with
 concurrency only; all 236 frontend and 44 Rust tests ran, with no assertion or
 timeout changes. The earlier default-concurrency failures remain part of the
 validation record.
+
+## Ownership audit corrections
+
+The follow-up [tracking audit](tracking-coverage-audit.md) retains the existing
+six Silk Skill tool rules and adds each skill's persistent player flag as an
+alternative. Pinned Pharloom `js/savefile.js` explicitly documents that restore
+points may write these flags before the tool list. Missing flags/tool rows still
+remain unknown; this is not a decoder schema expansion. The exact reviewed
+`SKILL_PD`, `ART_PD`, `TOOLS`, `CRESTS` and tool-variant tables are recorded in
+`scripts/data/reviewed-equipment-identities.json` at revision
+`ebcc2e9bda3c84ba3529d982d429a724b94597eb`. Tests compare every reviewed equipment
+identity with catalog rules and corresponding atlas joins.
+
+`spots.VARIANTS['tools:silkshot']` places Forge repair in Act 1, Architect and
+Weaver repairs in Act 2. The Forge child therefore uses Act 1 and the aggregate
+uses Acts 1 and 2, preserving the existing stable IDs and mutually exclusive
+children. This fixes the earlier catalog/atlas disagreement under Act 1 filters.
+
+The Song_10 second breakable wall uses the exact saved object name
+`Breakable Wall  second` (two spaces), as recorded in pinned `spots.EXTRAS[735]`.
+The former one-space spelling produced unknown despite positive saved evidence.
+The catalog now preserves the literal identity; importer rule comparisons no
+longer normalize save identifiers. No coordinates or unrelated scene IDs changed.
+These are reviewed base-catalog annotations; regenerate the atlas, occurrence,
+canonical and final guidance stages after changes.
+
+The Materium evaluator also restores the constructed-board prerequisite from
+pinned Completionist `src/dictionary/parsers.ts`: a board entry is complete only
+when `ConstructedMaterium` is true and its collected/seen-board evidence is true.
+An explicit unconstructed board is incomplete; missing/malformed construction
+stays unknown. Slot 2 already satisfied the prerequisite, so the actual saved
+comparison did not show this latent false positive. Dedicated synthetic tests
+cover both evidence flags and all construction states.
