@@ -567,6 +567,54 @@ mod tests {
     }
 
     #[test]
+    fn crawbell_pickup_and_installation_require_their_own_persistent_evidence()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let pickup_id = "item.collectibles.crawbell";
+        let installation_id = "item.bellhome.crawbell";
+        for (pickup, installed, amount, acquired_pickup, acquired_installation) in [
+            (
+                Value::Null,
+                json!(false),
+                Value::Null,
+                Fact::Unknown,
+                Fact::No,
+            ),
+            (json!(true), json!(false), json!(1), Fact::Yes, Fact::No),
+            (json!(true), json!(false), json!(0), Fact::Yes, Fact::No),
+            (Value::Null, json!(true), json!(0), Fact::Yes, Fact::Yes),
+            (json!(false), json!(false), json!(0), Fact::No, Fact::No),
+            (
+                json!("true"),
+                json!("true"),
+                json!(1),
+                Fact::Unknown,
+                Fact::Unknown,
+            ),
+            // Held quantity is not the tracker's lifetime-acquisition contract.
+            (Value::Null, json!(false), json!(1), Fact::Unknown, Fact::No),
+        ] {
+            let root = json!({"playerData":{
+                "CrawbellInstalled":installed,
+                "Collectables":{"savedData":[{"Name":"Crawbell","Data":{"Amount":amount}}]}
+            },"sceneData":{"persistentBools":{"serializedList":[
+                {"SceneName":"Room_CrowCourt_02","ID":"Collectable Item Pickup Crawbell","Value":pickup}
+            ]}}});
+            assert_eq!(acquired(&root, pickup_id)?, acquired_pickup);
+            assert_eq!(acquired(&root, installation_id)?, acquired_installation);
+        }
+        let unrelated = json!({"playerData":{
+            "CrawbellInstalled":false,
+            "MementosDeposited":{"savedData":[{"Name":"Crowman Memento","Data":{"IsDeposited":true}}]}
+        },"sceneData":{"persistentBools":{"serializedList":[
+            {"SceneName":"Wrong_Room","ID":"Collectable Item Pickup Crawbell","Value":true},
+            {"SceneName":"Room_CrowCourt_02","ID":"Collectable Item Pickup","Value":true}
+        ]}}});
+        assert_eq!(acquired(&unrelated, pickup_id)?, Fact::Unknown);
+        assert_eq!(acquired(&unrelated, installation_id)?, Fact::No);
+        Ok(())
+    }
+
+    #[test]
     fn silk_skill_flags_cover_restore_points_before_tool_records()
     -> Result<(), Box<dyn std::error::Error>> {
         for (skill, flag, tool) in [

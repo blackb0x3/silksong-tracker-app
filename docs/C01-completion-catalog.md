@@ -149,3 +149,9 @@ An explicit unconstructed board is incomplete; missing/malformed construction
 stays unknown. Slot 2 already satisfied the prerequisite, so the actual saved
 comparison did not show this latent false positive. Dedicated synthetic tests
 cover both evidence flags and all construction states.
+
+The focused Crawbell audit explicitly names the Bellhome goal “Crawbell
+(installation)” and describes its distinction from `item.collectibles.crawbell`.
+The pickup remains exact persistent pickup OR installation evidence; no predicate
+or stable ID changed. The inventory-family source script gives Crawbell a specific
+two-stage caveat instead of calling those aliases multiple pickups or upgrade tiers.

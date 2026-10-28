@@ -329,3 +329,74 @@ bytes (425,251 gzip), with private artwork present locally. No native package or
 public-distribution build was claimed. Task-owned decoded/projected data and the
 disposable projection executable were removed; real saves and app-owned state
 were never modified. `concept-art/` and `tasks/` were not edited or staged.
+
+## Focused Crawbell audit
+
+The user requested a separate Crawbell audit after the broader review. The current
+Steam slot-2 candidate was read again with bounded, matching reads. The app's
+remembered account and slot matched that candidate. The saved installation flag
+was explicitly false; the exact Crawbell pickup record and the `Collectables`
+Crawbell entry were absent. The existing cache reported pickup **unknown** and
+installation **no**, consistent with the backend's rules. Missing pickup evidence
+is not proof that the item was never obtained. This read did not demonstrate an
+incorrect Crawbell acquisition result or stale cache disagreement.
+
+| Identity | Evidence / meaning | Display locations |
+| --- | --- | --- |
+| `item.collectibles.crawbell` | Exact `Room_CrowCourt_02` / `Collectable Item Pickup Crawbell` persistent boolean, **or** `CrawbellInstalled` | Legacy `Room_CrowCourt_02\|Crawbell` and expanded `pharloom:extra:1397` both reference this acquisition |
+| `item.bellhome.crawbell` | `CrawbellInstalled` only; collecting or carrying the item does not complete installation | Bellhome marker `pharloom:extra:50`; pinned source lists Act 3 |
+| `inventory.crawbell` | Reference alias to the two records above, not another required item | Item reference's related records |
+| `item.mementos.craw-memento` | Depositing `Crowman Memento` | Separate memento goal; not Crawbell pickup or installation evidence |
+
+Both reviewed Pharloom revisions retain the same `EXTRAS[1397]` pickup and
+`EXTRAS[50]` installation checks. The newer `data.ITEMS.crawbell.had` also confirms
+the distinction between holding, pickup and installation. The pickup scene has a
+room-level expansion in Greymoor plus the legacy interior point; they are two
+views of the same acquisition, not two Crawbells. Neither marker's coordinates or
+precision was changed. The backend reads exact source-scene/object names, not the
+expanded marker's placement scene. Installation remains sufficient acquisition
+evidence after the carried item is consumed.
+
+The upstream pickup condition includes a current-held-quantity branch. The app's
+prior reviewed rule intentionally retained only persistent pickup/installation
+evidence, in accordance with its lifetime-acquisition contract. A held-only save
+therefore remains unknown for acquisition until persistent evidence is available;
+zero quantity must not erase an established pickup. This is a documented
+conservative limitation, not a newly added predicate or proof of complete
+possession tracking. No held-only Crawbell evidence appeared in the inspected
+save, so it does not explain the present saved result.
+
+A presentation defect was confirmed: the Bellhome installation record was named
+simply “Crawbell,” and the reference called its aliases “multiple pickups or
+upgrade tiers.” The installation record is now explicitly **Crawbell
+(installation)**, with a description separating collection from installation.
+The reference now explains the two stages of the same item. Stable IDs, acquisition
+rules, goal counts and pickup links are unchanged. The atlas and guidance were
+regenerated using their existing pinned-source pipeline.
+
+The saved preferences selected Acts 1/2 and all states, with spoilers enabled.
+That allows the pickup record but excludes the Act-3 installation record. This
+is expected filtering, not acquisition loss. Synthetic rendered tests exercise
+both Progress categories, all three Crawbell map markers, completed/spoiler
+filters, the act distinction, and unavailable-snapshot tick clearing. Rust tests
+exercise uncollected/unknown, picked up, quantity consumed, installed without a
+pickup row, explicit negative, malformed, held-only and unrelated memento/wrong
+scene evidence. The audit did not automate an installed native application.
+
+If the user expects a Crawbell tick despite the current saved evidence, the
+remaining clarification is the exact view/record and whether the item is believed
+to be carried or installed. This report does not assume their report refers to
+one of those stages, another item, or the slot currently loaded in-game.
+The investigation kept decoded data in memory; no real-save fixture, account/path
+or raw decoded payload was written to the repository or a temporary file.
+
+Crawbell validation passed: versions, boundaries, four Python safety tests, lint,
+production build, `npm run test -- --maxWorkers=1` (251 tests / 63 files,
+92.03 s), Rust formatting, Clippy `--all-targets -- -D warnings`, and 52 Rust tests.
+The content microbenchmark reported 59.18 ms cold, 26.18 ms warm mean and
+5,323,456 retained heap bytes; application JS was 3,947,080 bytes (425,361 gzip).
+Private artwork was present locally and the existing large-chunk build warning
+remains; no public package/native startup claim is made. The source report's
+Crawbell disposition was also corrected to pickup-and-installation, and lint was
+rerun after extracting that report classification into a small helper. No personal
+data artifacts were created, and the task-owned source-build log was removed.

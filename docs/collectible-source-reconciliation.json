@@ -562,7 +562,7 @@
       "familyId": "inventory.crawbell",
       "label": "Crawbell",
       "addedSincePin": true,
-      "disposition": "numbered-or-variant-family",
+      "disposition": "pickup-and-installation",
       "itemIds": [
         "item.collectibles.crawbell",
         "item.bellhome.crawbell"

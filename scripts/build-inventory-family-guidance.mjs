@@ -85,10 +85,19 @@ const families = source.data.ITEMS.map(item => {
   const blocks = [reviewedUsePages[item.id] ? researched('use', use[item.id], reviewedUsePages[item.id]) : fact('use', use[item.id], `js/data.js#ITEMS.${item.id}`), ...(extra[item.id] ?? [])];
   const purse = source.collectibles.PURSE.find(row => row[0] === item.id);
   if (purse?.[3] > 0) blocks.push(fact('reward', `Opening this container releases ${purse[3]} ${purse[2] === 'shards' ? 'Shell Shards' : 'Rosaries'}.`, `js/collectibles.js#PURSE.${item.id}`));
-  if (aliases[item.id].length > 1) blocks.push(fact('caveat', 'This reference groups multiple pickups or upgrade tiers. Use the related tracker records for their individual locations and requirements.', `js/data.js#ITEMS.${item.id}`));
+  if (item.id === 'crawbell') {
+    blocks.push(fact('caveat', 'The pickup and Bellhome installation are separate goals for the same Crawbell. Collecting it does not complete installation; installing it also establishes that it was obtained.', `js/data.js#ITEMS.${item.id}`));
+  } else if (aliases[item.id].length > 1) {
+    blocks.push(fact('caveat', 'This reference groups multiple pickups or upgrade tiers. Use the related tracker records for their individual locations and requirements.', `js/data.js#ITEMS.${item.id}`));
+  }
   if (!aliases[item.id].length && !extra[item.id]?.some(block => block.kind === 'step')) blocks.push(fact('caveat', 'Use the named map occurrences for pickup locations. A complete route for every source is not established by this inventory reference.', `js/data.js#ITEMS.${item.id}`));
   return { familyId: `inventory.${item.id}`, label: item.name.en, inventory: true, itemIds: aliases[item.id], coverage: extra[item.id]?.some(block => block.kind === 'step') ? 'hint' : 'missing', reviewed: true, blocks };
 });
+function familyDisposition(family) {
+  if (family.familyId === 'inventory.crawbell') return 'pickup-and-installation';
+  if (family.itemIds.length > 1) return 'numbered-or-variant-family';
+  return family.itemIds.length === 1 ? 'existing-canonical-identity' : 'knowledge-only-inventory-family';
+}
 const previousIds = new Set(prior.data.ITEMS.map(item => item.id));
 const report = {
   version: 1, pinnedRevision: PHARLOOM_REVISION, inventoryRevision: PHARLOOM_LATEST_REVIEWED, gameBuild: '1.0.30000 (source extraction)',
@@ -97,7 +106,7 @@ const report = {
   equipmentInventories: ['TOOLS', 'CRESTS', 'SKILLS', 'ARTS'].map(key => ({ key, before: prior.data[key].length, after: source.data[key].length, identityIdsUnchanged: JSON.stringify(prior.data[key].map(item => item.id)) === JSON.stringify(source.data[key].map(item => item.id)) })),
   sourceDeltaDispositions: ['Acquisition HOW, shop, collectible tables and EXTRAS are unchanged between reviewed revisions.', 'TASKS changes concern Bellbeast appearance conditions; GOAL_ACT changes concern quest objective availability. Existing map geometry and reveal rules are preserved.', 'Five newer XY entries position boss/context encounters, not additional collectible occurrences. No guessed coordinates are introduced.'],
   unchangedOccurrenceInputs: ['EXTRAS', 'BOSSES', 'BELLS', 'TASKS'].map(key => ({ key, identical: JSON.stringify(prior.spots[key]) === JSON.stringify(source.spots[key]) })),
-  families: families.map(family => ({ familyId: family.familyId, label: family.label, addedSincePin: !previousIds.has(family.familyId.slice(10)), disposition: family.itemIds.length > 1 ? 'numbered-or-variant-family' : family.itemIds.length === 1 ? 'existing-canonical-identity' : 'knowledge-only-inventory-family', itemIds: family.itemIds, owner: 'CC01-CC02', sourcePath: `js/data.js#ITEMS.${family.familyId.slice(10)}` })),
+  families: families.map(family => ({ familyId: family.familyId, label: family.label, addedSincePin: !previousIds.has(family.familyId.slice(10)), disposition: familyDisposition(family), itemIds: family.itemIds, owner: 'CC01-CC02', sourcePath: `js/data.js#ITEMS.${family.familyId.slice(10)}` })),
 };
 if (process.argv.includes('--write')) {
   writeFileSync('scripts/data/inventory-family-guidance.json', JSON.stringify({ sources, families }) + '\n');
