@@ -41,4 +41,13 @@ describe("atlas marker type selection", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show all types" }));
     expect(changed).toHaveBeenLastCalledWith([]);
   });
+  it("turns off each current type independently even when a legacy alias is another selected type", () => {
+    for (const target of atlasMarkerTypes) {
+      const selection = toggleMarkerType(target.id, []);
+      const restored = uiPreferencesSchema.parse({ ...defaults, mapCategories: selection }).mapCategories;
+      for (const type of atlasMarkerTypes) {
+        expect(markerTypeEnabled(type.id, restored), `${target.id} toggled, checking ${type.id}`).toBe(type.id !== target.id);
+      }
+    }
+  });
 });

@@ -550,3 +550,38 @@ bytes; this excludes renderer and native startup measurements. Application JS is
 3,950,352 bytes / 426,358 gzip bytes. The existing Vite large-chunk warning remains.
 This personal build includes the pre-existing private artwork; no public package
 or native E2E build was performed. No private save artifacts were created.
+
+## Eva filter alias correction — 29 October 2026
+
+The “What Eva gives” checkbox could not stay unchecked while Crests remained
+selected. `category.crests` serves both as a current map type and a historical
+alias for Eva's reward type. Removing `map-type.eva` from the selection retained
+`category.crests`, and the alias resolver immediately enabled Eva again.
+
+Read-only comparison confirmed the app remembered Steam slot 2 and its stored
+filter selection already omitted Eva while retaining Crests. The selected save
+candidate passed matching bounded reads; its app cache marked all four Eva
+rewards acquired. The checkbox defect is independent of acquisition state, so
+no save projection, collection rule or personal preference file was changed.
+
+New explicit selections carry the `category.explicit-types` sentinel in the
+existing bounded `mapCategories` array. This disables historical alias expansion
+for edited selections, allowing Crests and Eva to remain independent. Unmarked
+legacy preferences keep their existing meaning until edited; `[]` still means
+all and `category.none` still means none. Individual and group operations share
+one helper that preserves the logical state of types outside the requested set.
+The sentinel survives frontend schema validation and Rust preference persistence
+without changing the IPC payload shape or relaxing validation.
+
+Regressions cover unticking Eva while retaining Crests, save/reload, collected
+scene/world markers and accessible lists, and independently unticking every
+current type from an all-types selection. Tests use synthetic progress and
+attributed marker metadata, never personal-save fixtures.
+
+The combined filter fix/group-control validation passed all required gate steps:
+version and boundary checks, four Python safety tests, lint, production build,
+270 Vitest tests (`npm run test -- --maxWorkers=1`), Rust formatting, strict
+Clippy and 52 Rust tests. The existing Vite chunk-size warning remains; no package
+build was required for this UI change. Initial targeted development tests caught
+an incorrect expected label (“Collected” versus the existing “Completed”); that
+expectation was corrected before the passing complete run.

@@ -57,15 +57,27 @@ export const atlasMarkerTypes: MarkerType[] = [
 ].filter(type => !expandedIds.has(type.id)),
 ].filter(type => presentIds.has(type.id));
 const typesById = new Map(atlasMarkerTypes.map(type => [type.id, type]));
+// A legacy category can also be a current type (notably category.crests).
+// Mark edited selections as exact IDs so keeping Crests does not re-enable Eva.
+const explicitSelection = "category.explicit-types";
 export function markerTypeEnabled(id: string, selection: readonly string[]): boolean {
-  return selection.length === 0 || selection.includes(id) || typesById.get(id)?.aliases?.some(alias => selection.includes(alias)) === true || (selection.includes("category.unknown") && typesById.get(id)?.legacyUnknown === true);
+  if (selection.length === 0 || selection.includes(id)) return true;
+  if (selection.includes(explicitSelection)) return false;
+  return typesById.get(id)?.aliases?.some(alias => selection.includes(alias)) === true
+    || (selection.includes("category.unknown") && typesById.get(id)?.legacyUnknown === true);
 }
 export function markerTypeVisible(marker: AtlasMarker, selection: readonly string[]): boolean {
   return markerTypeEnabled(markerTypeId(marker), selection);
 }
 export function toggleMarkerType(id: string, selection: readonly string[]): string[] {
-  const next = atlasMarkerTypes.filter(type => type.id === id ? !markerTypeEnabled(id, selection) : markerTypeEnabled(type.id, selection)).map(type => type.id);
-  return next.length ? next : ["category.none"];
+  return setMarkerTypesEnabled([id], selection, !markerTypeEnabled(id, selection));
+}
+export function setMarkerTypesEnabled(ids: readonly string[], selection: readonly string[], enabled: boolean): string[] {
+  const targets = new Set(ids);
+  const next = atlasMarkerTypes
+    .filter(type => targets.has(type.id) ? enabled : markerTypeEnabled(type.id, selection))
+    .map(type => type.id);
+  return next.length ? [explicitSelection, ...next] : ["category.none"];
 }
 export function markerTypeCounts(markers: readonly AtlasMarker[]): ReadonlyMap<string, number> {
   const counts = new Map<string, number>();

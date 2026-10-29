@@ -184,7 +184,7 @@ mod tests {
             status: "unknown".into(),
             spoilers: true,
             map_visited_only: true,
-            map_categories: vec!["category.tools".into()],
+            map_categories: vec!["category.explicit-types".into(), "category.crests".into()],
             ..UiPreferences::default()
         };
         assert_eq!(write(&directory, chosen.clone())?, chosen);
