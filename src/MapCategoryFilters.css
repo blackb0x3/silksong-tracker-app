@@ -5,6 +5,9 @@
 .map-type-help { font-size: .8rem; line-height: 1.4; }
 .map-type-filters fieldset { min-width: 0; border: 0; border-top: 1px solid #414854; margin: .7rem 0 0; padding: .5rem 0 0; }
 .map-type-filters legend { color: #a8bed5; font-size: .8rem; text-transform: uppercase; padding-right: .4rem; }
+.map-type-group-option { display: flex; align-items: center; gap: .45rem; cursor: pointer; }
+.map-type-group-option input { flex: 0 0 auto; }
+.map-type-group-option:focus-within { outline: 2px solid #a8bed5; outline-offset: 2px; }
 .map-type-option { display: flex; align-items: center; gap: .45rem; padding-block: .25rem; cursor: pointer; font-size: .85rem; }
 .map-type-option input { flex: 0 0 auto; }
 .map-type-name { min-width: 0; overflow-wrap: anywhere; }
