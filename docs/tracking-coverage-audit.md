@@ -585,3 +585,14 @@ Clippy and 52 Rust tests. The existing Vite chunk-size warning remains; no packa
 build was required for this UI change. Initial targeted development tests caught
 an incorrect expected label (“Collected” versus the existing “Completed”); that
 expectation was corrected before the passing complete run.
+
+## Atlas overlap presentation follow-up (29 October 2026)
+
+The overlap fix is now integrated into a focused Atlas UI refresh. Group previews
+show counts and individual named status rows, with a green background/checkmark
+for completed locations independent of selection. The selected-location summary
+is shorter and Full details remains available. Narrow windows use a nonmodal
+sheet above the dock; toolbar/palette spacing follows the same responsive layout.
+See [scene maps](scene-maps.md#atlas-preview-refresh-29-october-2026) for scope and
+verification. This changes presentation only; it does not reclassify unknown
+save evidence or alter acquisition, marker coordinates, type toggles or filters.

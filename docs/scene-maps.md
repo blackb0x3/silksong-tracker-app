@@ -53,3 +53,51 @@ transform on zoom, resize and fullscreen. It does not change factual coordinates
 or combine acquisition facts. Counts refer to visible location records; filtering
 can exclude other rewards at the same point. See the Bellhart overlap investigation
 in [tracking coverage audit](tracking-coverage-audit.md).
+
+## Atlas preview refresh (29 October 2026)
+
+The Atlas toolbar now aligns destination/coverage, search and view controls in a
+responsive grid. Palette headers, filter spacing and accessible-list rows follow
+the existing instrument theme; group checkboxes and individual type toggles keep
+their existing independent semantics.
+
+Overlapping-location previews have a group heading/count and a completed/missing/
+unknown summary. Each choice separates the canonical name, guidance and status.
+Completed choices have a green-tinted background and a checkmark with “Completed”
+text. Selection uses a border/inset stripe, so selecting or hovering a collected
+choice retains its green background; missing and unknown do not inherit it.
+
+The selected-location preview is deliberately brief: completion, scene/act context,
+source-specific guidance and any room-level/unsupported-tracking caveat. Repeated
+category/type tables, quest/journal evidence and longer acquisition details remain
+in the existing Full details dialog. Preview actions stay visible while scrolling.
+At widths of 600px or less the same nonmodal preview becomes a bottom sheet above
+the navigation dock. In fullscreen it uses viewport bounds without reserving an
+external dock. The chooser list and preview remain scrollable for larger groups.
+Escape, opener-focus restoration, Progress navigation and full-details access
+retain their existing behavior. No coordinates, filters or saved facts changed.
+
+Validation: the complete local gate passed, including `npm run test -- --maxWorkers=1`
+(272 tests / 67 files, 89.10 seconds), 52 Rust tests, 4 Python tests, boundary and
+version checks, lint, build, Rust formatting and Clippy. Added regressions check
+selection versus completion, unknown snapshots/counts, source-specific summary
+text and room-level/untracked caveats; existing overlap, Eva/group filtering,
+fullscreen and focus tests remain enabled. The final CSS hover correction was
+rebuilt and checked in Chromium: a shared button hover rule had initially hidden
+the collected tint and was corrected with a scoped status selector.
+
+Visual inspection used a temporary Chromium harness with entirely synthetic IPC
+responses; no real save or app preferences were read or written. Before/after
+screenshots were retained outside the repository because this personal build
+contains private artwork. This is browser presentation verification, not native
+Tauri/WebView compatibility or public-package validation. The existing Vite
+large-chunk warning remains; no new runtime assets or dependencies were added.
+
+The final Chromium run passed scene/world selection, selected/hovered collected
+background equality, missing-row contrast, 390×844 dock clearance, Full details
+focus return and Escape, desktop fullscreen, 390×650 fullscreen bounds, and a
+28-location unknown group selected by keyboard. Its last row, Full details and
+close action remained reachable through scrolling. No page errors or horizontal
+overflow were reported. Harness setup initially needed the existing local browser
+libraries and a static server; Chromium requires exiting fullscreen before a
+viewport resize. Those are harness constraints, not native-app validation.

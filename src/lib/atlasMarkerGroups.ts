@@ -5,9 +5,14 @@ import type { SavedProgress } from "./ipc";
 export type PlacedMarker = { marker: AtlasMarker; point: { x: number; y: number } };
 const entries = new Map(catalog.entries.map(entry => [entry.id, entry]));
 
-export function markerChoiceLabel(marker: AtlasMarker) {
+export function markerChoiceDetails(marker: AtlasMarker) {
   const entry = marker.itemId ? entries.get(marker.itemId) : undefined;
-  return entry ? `${entry.label}${entry.guidance ? ` — ${entry.guidance}` : ""}` : marker.label;
+  return { title: entry?.label ?? marker.label, guidance: entry?.guidance ?? "" };
+}
+
+export function markerChoiceLabel(marker: AtlasMarker) {
+  const { title, guidance } = markerChoiceDetails(marker);
+  return `${title}${guidance ? ` — ${guidance}` : ""}`;
 }
 
 export function markerStatusLabel(marker: AtlasMarker, progress: SavedProgress | null) {
