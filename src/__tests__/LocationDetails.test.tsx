@@ -112,7 +112,7 @@ describe("map location details", () => {
     const list = summary.closest("details")!;
     list.open = true;
     fireEvent(list, new Event("toggle"));
-    const button = within(list).getByRole("button", { name: mode === "world" ? `${unlinked.label} — Moss Grotto · Tut_02` : unlinked.label });
+    const button = within(list).getByRole("button", { name: mode === "world" ? `${unlinked.label} — Unknown — Moss Grotto · Tut_02` : `${unlinked.label} — Unknown` });
     button.focus();
     fireEvent.click(button);
     expect(screen.getByRole("region", { name: unlinked.label })).toBeInTheDocument();

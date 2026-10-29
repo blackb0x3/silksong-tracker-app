@@ -37,3 +37,19 @@ The existing 565 scene dimensions remain independent measured game-space bounds.
 - Four scene regressions cover exact crop transforms, fitting outlying map subparts, a real registered Moss Grotto scene/marker alignment, image-load error reporting, readable fallback labels and unavailable geometry. All content is synthetic or already attributed numeric metadata; tests do not access the real game.
 - Four preparation regressions use temporary synthetic files: matching-registry output, unchanged input game files, refusing mismatched geometry, preserving existing different artwork, and bounded platform adaptation.
 - Run `npx vitest run src/__tests__/sceneMap.test.tsx` and `python -m unittest discover -s scripts -p test_prepare_local_map.py`.
+
+## Overlapping locations
+
+Scene and world views share one marker layer. Visible markers with overlapping
+18-pixel hit targets show a count at an existing source position. A green count
+means every visible location in that group is complete; a mixed group never
+inherits one member's completed tick. Click or use Enter/Space to open a chooser
+with distinct reward names and statuses. Escape closes the preview and restores
+focus when it still belongs to that preview. The accessible marker list exposes
+each location directly, including its canonical name and status.
+
+Grouping respects existing filters and recalculates proximity from the actual SVG
+transform on zoom, resize and fullscreen. It does not change factual coordinates
+or combine acquisition facts. Counts refer to visible location records; filtering
+can exclude other rewards at the same point. See the Bellhart overlap investigation
+in [tracking coverage audit](tracking-coverage-audit.md).

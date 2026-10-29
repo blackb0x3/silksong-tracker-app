@@ -2,13 +2,15 @@ import { AtlasControls, AtlasPalette } from "./AtlasControls";
 import { atlasCoverageMarkers } from "../lib/atlasMarkerDiscovery";
 import { availableMapGroups, effectiveMapGroup } from "../lib/atlasGroups";
 import { MapCategoryFilters } from "./MapCategoryFilters";
-import { markerGlyph, markerTypeVisible } from "../lib/atlasMarkerTypes";
+import { markerTypeVisible } from "../lib/atlasMarkerTypes";
 import { markerInMapPieces, pieceRooms, unlockedMapPieces } from "../lib/mapReveal";
 import { worldPoint, type WorldPiece } from "../lib/worldAtlas";
+import { WorldMapMarkers } from "./WorldMapLayers";
+import { markerChoiceLabel, markerStatusLabel } from "../lib/atlasMarkerGroups";
 import { AtlasLocationCallout } from "./AtlasLocationCallout";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useTrackingSnapshot } from "../hooks/useTrackingSnapshot";
-import { inBounds, markerState, roomAtlas, visibleMarker, visitedState, type AtlasRoom } from "../lib/roomAtlas";
+import { inBounds, roomAtlas, visibleMarker, visitedState, type AtlasRoom } from "../lib/roomAtlas";
 import "../RoomMap.css";
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { MapViewport } from "./MapViewport";
@@ -30,6 +32,11 @@ function RoomCanvas({ room, spoilers, status, acts, query, showBounds, pieces, t
     return () => clearTimeout(timer);
   }, [view, room.id, preferences.mapViewport, update, loaded]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedGroup, setSelectedGroup] = useState<string[]>([]);
+  const selectMarker = (id: string, groupIds: string[] = [id]) => {
+    setSelectedId(id);
+    setSelectedGroup(groupIds);
+  };
   const clipId = useId();
   const cells = sceneMapCells(room, pieces);
   const records = roomAtlas.locations.filter(marker => marker.sceneId === room.id);
@@ -43,11 +50,11 @@ function RoomCanvas({ room, spoilers, status, acts, query, showBounds, pieces, t
     {!artworkAvailable && <p role="status">No map artwork is available for this scene. Showing its measured bounds and verified item coordinates.</p>}
     <MapViewport tools={<>    <details><summary>Map help</summary><p className="muted">Drag the background to pan; use arrow keys, +/− and Home. The bounds overlay marks measured scene dimensions; markers use the game’s upward Y axis.</p></details>
     <p>{markers.length} visible markers. {records.filter(marker => !inBounds(marker, room)).length > 0 && "An upstream coordinate outside the recorded scene bounds is omitted."}</p>
-    {markers.length > 0 && <details><summary>Accessible marker list</summary><ul>{markers.map(marker => <li key={marker.id}><button onClick={() => setSelectedId(marker.id)}>{marker.label}</button></li>)}</ul></details>}</>} toolbar={toolbar} palette={palette} extent={room} label={`${room.id} scene coordinate diagram`} view={view} setView={setView} onReset={() => setView(fitSceneMap(room))} overlay={selected && <AtlasLocationCallout key={selected.id} point={{ x: selected.x, y: room.height - selected.y }} marker={selected} progress={progress} close={() => setSelectedId(null)} />}>
+    {markers.length > 0 && <details><summary>Accessible marker list</summary><ul>{markers.map(marker => <li key={marker.id}><button onClick={() => selectMarker(marker.id)}>{markerChoiceLabel(marker)} — {markerStatusLabel(marker, progress)}</button></li>)}</ul></details>}</>} toolbar={toolbar} palette={palette} extent={room} label={`${room.id} scene coordinate diagram`} view={view} setView={setView} onReset={() => setView(fitSceneMap(room))} overlay={selected && <AtlasLocationCallout key={selectedGroup[0] ?? selected.id} alternatives={markers.filter(marker => selectedGroup.includes(marker.id))} selectAlternative={setSelectedId} point={{ x: selected.x, y: room.height - selected.y }} marker={selected} progress={progress} close={() => setSelectedId(null)} />}>
       <defs><clipPath id={clipId}>{cells.map(cell => <rect key={cell.key} x={cell.x} y={cell.y} width={cell.width} height={cell.height} />)}</clipPath></defs>
       <SceneMapLayer room={room} pieces={pieces} onError={() => setArtworkFailed(true)} />
       {(showBounds || !artworkAvailable) && <rect clipPath={pieces ? `url(#${clipId})` : undefined} x={0} y={0} width={room.width} height={room.height} className="scene-bounds" />}
-      {markers.map(marker => <g key={marker.id} role="button" tabIndex={0} aria-label={`${marker.label}: ${markerState(marker, progress)}`} onClick={() => setSelectedId(marker.id)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedId(marker.id); } }}><circle cx={marker.x} cy={room.height - marker.y} r={1} className={`room-marker state-${markerState(marker, progress)}`} /><text x={marker.x} y={room.height - marker.y} textAnchor="middle" dominantBaseline="central" className="marker-glyph">{markerState(marker, progress) === "yes" ? "✓" : markerGlyph(marker)}</text><title>{marker.label}</title></g>)}
+      <WorldMapMarkers markers={markers.map(marker => ({ marker, point: { x: marker.x, y: room.height - marker.y } }))} progress={progress} selectMarker={selectMarker} />
     </MapViewport>
 
   </div>;

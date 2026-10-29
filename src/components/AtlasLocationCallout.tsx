@@ -5,11 +5,13 @@ import { useAppNavigation } from "../lib/appNavigation";
 import type { AtlasMarker } from "../lib/roomAtlas";
 import type { SavedProgress } from "../lib/ipc";
 import { LocationDetails, LocationDetailsContent } from "./LocationDetails";
+import { markerChoiceLabel, markerStatusLabel } from "../lib/atlasMarkerGroups";
 import { DetailsPanel } from "./DetailsPanel";
 
-export function AtlasLocationCallout({ marker, point, progress, close, showScene }: {
+export function AtlasLocationCallout({ marker, point, progress, close, showScene, alternatives = [], selectAlternative }: {
   marker: AtlasMarker; point: { x: number; y: number }; progress: SavedProgress | null;
   close: () => void; showScene?: (() => void) | undefined;
+  alternatives?: AtlasMarker[]; selectAlternative?: ((id: string) => void) | undefined;
 }) {
   const viewport = useContext(MapViewportContext);
   const navigation = useAppNavigation();
@@ -42,6 +44,15 @@ export function AtlasLocationCallout({ marker, point, progress, close, showScene
   const selectScene = showScene ? () => { close(); showScene(); } : undefined;
   return <div ref={surface} className="atlas-location-callout" style={{ left: position.x, top: position.y }}>
     <DetailsPanel title={marker.label} closeLabel="Close location preview" close={close}>
+      {alternatives.length > 1 && <div className="atlas-location-choices">
+        <p>Overlapping locations shown by your current filters. Choose a location:</p>
+        <ul aria-label="Overlapping locations">{alternatives.map(choice => <li key={choice.id}>
+          <button aria-pressed={choice.id === marker.id} onClick={() => {
+            setExpanded(false);
+            selectAlternative?.(choice.id);
+          }}>{markerChoiceLabel(choice)} — {markerStatusLabel(choice, progress)}</button>
+        </li>)}</ul>
+      </div>}
       <LocationDetailsContent marker={marker} progress={progress} presentation="compact" />
       <div className="atlas-callout-actions">
         <button onClick={() => setExpanded(true)}>Full details</button>

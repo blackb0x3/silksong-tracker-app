@@ -470,3 +470,83 @@ retained heap bytes; application JS was 3,948,161 bytes (425,484 gzip), with pri
 artwork present locally. The existing chunk-size warning remains; native package
 and startup behavior were not measured. The temporary public build report was
 removed. Excluded folders were not edited or staged.
+
+## Bellhart reward marker overlap (29 October 2026)
+
+The supplied screenshot showed one completed marker beside Bellhart's doorway.
+Source and rendering inspection confirms a display collision, independently of
+whether that particular screenshot used all current filters. The latest separate
+read-only slot-2 investigation reported 19/20 shard sources positive, with The
+Hidden Hunter outstanding; this fix reproduces that relevant state with synthetic
+facts only and does not reread or modify the real save or preferences.
+
+| Canonical reward | Source marker | Act | Acquisition rule |
+| --- | --- | --- | --- |
+| Mask Shard #7 — Savage Beastfly | `pharloom:piece:6` | 2 | Quest `Beastfly Hunt` |
+| Mask Shard #18 — The Hidden Hunter | `pharloom:piece:17` | 3 | Quest `Ant Trapper` |
+| Mask Shard #19 — Dark Hearts | `pharloom:piece:18` | 3 | Quest `Destroy Thread Cores` |
+
+All three share local `Belltown` coordinates `(49.303769, 6.07438)` and explicit
+world coordinates `(1169, 1239.2)`. The pinned Pharloom `js/spots.js` pin-position
+entries for `piece:6`, `piece:17`, and `piece:18` establish the shared world point;
+reviewed catalog rules/guidance identify the distinct rewards. No source correction
+or content regeneration is needed. Both prior SVG renderers emitted separate
+circles in source order: #19 followed #18 and could cover it with a green tick.
+The accessible lists retained both identities, but identical “Mask Shard” labels
+did not explain which reward was missing. Acts 1/2 correctly exclude the two Act 3
+rewards; missing-only filtering reveals #18. Filters were not an acquisition bug.
+
+The shared scene/world marker layer now groups overlapping visible hit targets.
+A numbered badge replaces overlapping circles; green requires every visible member
+to be completed. Mixed, missing, and unknown remain distinguishable, and the
+accessible name reports all three status counts. Selecting the badge opens the
+existing nonmodal preview with a chooser showing canonical reward names, guidance,
+and individual status. Keyboard Enter/Space, mouse selection, Escape/close, and
+focus restoration use the existing detail-panel behavior. Accessible lists retain
+every distinct marker and now include canonical names, guidance and status.
+
+Grouping runs after existing act/status/type/search/coverage filters. Counts mean
+**visible locations**, not lifetime total rewards or unique inventory items. Nearby
+hit targets group using the same actual SVG scale and 18-screen-pixel diameter as
+marker sizing; zoom, resize and fullscreen recompute proximity. Exact duplicates
+remain grouped when no screen transform is available. Each group anchors to an
+existing first point, without rewriting, inventing, or spreading factual positions.
+A grid compares neighbouring group anchors, avoiding a chain of nearby markers
+collapsing a distant region into one group. The chooser only contains members
+still visible under current filters; selecting a single accessible-list row opens
+that row directly.
+
+A systematic static audit of all 3,217 merged markers found 338 shared scene
+coordinate groups containing 1,383 markers (largest: 28 at `Hang_06_bank`). The
+subset with explicit world coordinates has 338 shared groups containing 1,376
+markers. These are raw data counts before visibility/in-bounds/coverage filtering,
+not counts of simultaneously visible reward collisions. Other examples include
+Coral Tower, Crow Court's mapped entrance, the Wanderer chapel, and Grindle's
+shop. Shared room-level hints and shop locations are legitimate, so their identities
+are retained; grouping is a rendering fix, not deduplication of source facts.
+
+Deterministic regressions cover real public Bellhart coordinates with synthetic
+completed/missing facts in both map modes, chooser/list identities, mouse and
+keyboard selection, focus and Escape, Act 2/3/all-act and status filtering,
+nearby synthetic points splitting/rejoining as the measured scale changes, and
+unknown/unlinked members. This establishes frontend interaction behavior in jsdom,
+not native WebView pixel-level compatibility or a new gameplay acquisition claim.
+
+Validation for this correction: `npm run check:boundaries`, `npm run test:python`
+(4 tests), `npm run check:versions`, `npm run lint`, `npm run build`,
+`npm run test -- --maxWorkers=1` (261 tests / 64 files, 84.93 seconds),
+`cargo fmt --check --manifest-path src-tauri/Cargo.toml`,
+`cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`,
+and `cargo test --manifest-path src-tauri/Cargo.toml` (52 tests) passed.
+Single-worker Vitest retains all assertions and avoids the previously observed
+concurrency timeouts. The first full run had 259 passes and two stale list-label
+assertions failing; those now explicitly require the new status text, with focus
+checks preserved. The complete rerun passed. Early development also caught and
+fixed a missing closing delimiter and an async-test lint violation.
+
+The existing content microbenchmark (`node --expose-gc scripts/measure-content.mjs`)
+reported 53.78 ms cold / 20.56 ms warm parse/validation and 5,325,288 retained heap
+bytes; this excludes renderer and native startup measurements. Application JS is
+3,950,352 bytes / 426,358 gzip bytes. The existing Vite large-chunk warning remains.
+This personal build includes the pre-existing private artwork; no public package
+or native E2E build was performed. No private save artifacts were created.

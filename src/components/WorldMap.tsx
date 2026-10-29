@@ -7,6 +7,7 @@ import { AtlasLocationCallout } from "./AtlasLocationCallout";
 import { fitRoom, roomAtlas, visibleMarker, type AtlasRoom } from "../lib/roomAtlas";
 import { markerInMapPieces } from "../lib/mapReveal";
 import { fitWorldRoom, worldAtlas, worldAtlasImageUrl, worldExtent, worldPoint, worldRoom, type WorldPiece } from "../lib/worldAtlas";
+import { markerChoiceLabel, markerStatusLabel } from "../lib/atlasMarkerGroups";
 import { sceneDisplayName } from "../lib/sceneMap";
 import type { SavedProgress } from "../lib/ipc";
 import type { ProgressFilters } from "../lib/progressSelectors";
@@ -28,6 +29,7 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     return () => clearTimeout(timer);
   }, [view, preferences.mapViewport, update, loaded]);
   const [markerListOpen, setMarkerListOpen] = useState(false);
+  const [selectedGroup, setSelectedGroup] = useState<string[]>([]);
   const [selectedMarker, setSelectedMarker] = useState<string | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
   const clipId = useId();
@@ -57,6 +59,11 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
       return point ? [{ marker, point }] : [];
     });
   }, [rooms, unlockedPieces, categories, progress, filters]);
+  const selectMarker = useCallback((id: string, groupIds: string[] = [id]) => {
+    setSelectedMarker(id);
+    setSelectedGroup(groupIds);
+  }, []);
+  const alternatives = markers.filter(({ marker }) => selectedGroup.includes(marker.id)).map(({ marker }) => marker);
   const activeLocation = markers.find(({ marker }) => marker.id === selectedMarker);
   const activeMarker = activeLocation?.marker;
   if (selectedMarker && !activeMarker) setSelectedMarker(null);
@@ -72,11 +79,11 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     <MapViewport tools={<>    <details><summary>Map help</summary><p className="muted">Atlas uses the baseline world positions. Unlocked sections follow saved map ownership and mapping records; visited filtering is separate. Drag to pan; use arrow keys, +/− and Home.</p></details>
     {selected && <p className="atlas-selected-scene">Selected: {sceneDisplayName(selectedId ?? "")} <button onClick={() => setView(fitWorldRoom(selected))}>Focus selected scene</button></p>}
     {rooms.length !== worldRooms.length && <p className="muted">{rooms.length - worldRooms.length} scenes have no verified world placement; they remain available in individual scene view.</p>}
-    {markers.length > 0 && <details onToggle={event => setMarkerListOpen(event.currentTarget.open)}><summary>Accessible atlas marker list</summary>{markerListOpen && <ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => setSelectedMarker(marker.id)}>{marker.label} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul>}</details>}</>} toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && activeLocation && <AtlasLocationCallout key={activeMarker.id} point={activeLocation.point} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
+    {markers.length > 0 && <details onToggle={event => setMarkerListOpen(event.currentTarget.open)}><summary>Accessible atlas marker list</summary>{markerListOpen && <ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => selectMarker(marker.id)}>{markerChoiceLabel(marker)} — {markerStatusLabel(marker, progress)} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul>}</details>}</>} toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && activeLocation && <AtlasLocationCallout key={selectedGroup[0] ?? activeMarker.id} alternatives={alternatives} selectAlternative={setSelectedMarker} point={activeLocation.point} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
       <WorldMapGeometry pieces={pieces} rooms={worldRooms} clipId={clipId} clipped={!!unlockedPieces} imageAvailable={imageAvailable} showBounds={showBounds} selectedId={selectedId} selectScene={onSelect} imageError={imageError} />
       {showBounds && view.width < 700 && worldRooms.filter(room => room.width > 20).map(room => <text key={room.localId} x={room.x + room.width / 2} y={room.y + room.height / 2} textAnchor="middle" fontSize={Math.min(view.width / 70, room.width / 8)} className="world-scene-label" pointerEvents="none">{room.localId}</text>)}
       {view.width >= 700 && regions.map(({ region, x, y }) => <text key={region} x={x} y={y} textAnchor="middle" fontSize={view.width / 95} className="world-region-label" pointerEvents="none">{worldAtlas.regions[region]}</text>)}
-      <WorldMapMarkers markers={markers} progress={progress} selectMarker={setSelectedMarker} />
+      <WorldMapMarkers markers={markers} progress={progress} selectMarker={selectMarker} />
     </MapViewport>
 
   </div>;

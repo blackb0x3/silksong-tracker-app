@@ -1,6 +1,6 @@
 import { useLayoutEffect, type RefObject } from "react";
 
-const RADIUS_PIXELS = 9;
+export const MARKER_RADIUS_PIXELS = 9;
 const GLYPH_PIXELS = 14;
 
 /** SVG viewBox aspect-ratio fitting can letterbox on either axis. Measure its
@@ -11,7 +11,7 @@ function synchronize(element: SVGSVGElement) {
   if (!matrix) return;
   const scale = Math.hypot(matrix.a, matrix.b);
   if (!Number.isFinite(scale) || scale <= 0) return;
-  for (const [property, pixels] of [["--atlas-marker-radius", RADIUS_PIXELS], ["--atlas-marker-font-size", GLYPH_PIXELS]] as const) {
+  for (const [property, pixels] of [["--atlas-marker-radius", MARKER_RADIUS_PIXELS], ["--atlas-marker-font-size", GLYPH_PIXELS]] as const) {
     const value = `${pixels / scale}px`;
     if (element.style.getPropertyValue(property) !== value) element.style.setProperty(property, value);
   }

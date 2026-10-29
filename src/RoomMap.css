@@ -94,3 +94,10 @@
 .atlas-map-tools details > p { margin: .4rem 0; max-width: 90ch; }
 .atlas-map-tools .atlas-selected-scene button { padding: .1rem .4rem; min-height: 1.5rem; font-size: .8rem; }
 .map-viewport-panel:fullscreen .atlas-map-tools { flex: 0 0 auto; }
+
+.room-marker.state-mixed { fill: #e2af59; stroke: #57d59a; stroke-width: 2; }
+.atlas-location-choices ul { list-style: none; padding: 0; }
+.atlas-location-choices button { width: 100%; text-align: left; margin-bottom: .35rem; }
+.atlas-location-choices button[aria-pressed="true"] { border-color: var(--accent); }
+
+.marker-count-wide { font-size: calc(var(--atlas-marker-font-size, 1.4px) * .7); }

@@ -1,11 +1,13 @@
-import { memo } from "react";
+import { memo, useMemo, useRef } from "react";
 import { markerGlyph } from "../lib/atlasMarkerTypes";
-import { markerState, type AtlasMarker } from "../lib/roomAtlas";
+import { markerState } from "../lib/roomAtlas";
 import { sceneDisplayName } from "../lib/sceneMap";
 import { worldAtlas, worldAtlasImageUrl, type WorldPiece } from "../lib/worldAtlas";
 import type { SavedProgress } from "../lib/ipc";
 
-export type PlacedMarker = { marker: AtlasMarker; point: { x: number; y: number } };
+import { groupAtlasMarkers, markerGroupSummary, type PlacedMarker } from "../lib/atlasMarkerGroups";
+import { useMarkerOverlapDiameter } from "../hooks/useMarkerOverlapDiameter";
+export type { PlacedMarker } from "../lib/atlasMarkerGroups";
 export type PlacedRoom = { localId: string; x: number; y: number; width: number; height: number; region: string };
 
 /** Panning changes the SVG viewBox, not the underlying artwork or scene targets. */
@@ -29,17 +31,32 @@ export const WorldMapGeometry = memo(function WorldMapGeometry({ pieces, rooms, 
   </g>;
 });
 
-/** All eligible markers remain mounted and keyboard accessible. Zoom sizing is
- * inherited from one parent group rather than rewriting every marker's props. */
+/** Shared scene/world hit targets. Counts describe filtered visible locations,
+ * and a mixed group can never inherit one completed member's green tick. */
 export const WorldMapMarkers = memo(function WorldMapMarkers({ markers, progress, selectMarker }: {
-  markers: PlacedMarker[]; progress: SavedProgress | null; selectMarker: (id: string) => void;
+  markers: PlacedMarker[]; progress: SavedProgress | null;
+  selectMarker: (id: string, groupIds?: string[]) => void;
 }) {
-  return <g className="world-map-markers">
-    {markers.map(({ marker, point }) => {
-      const state = markerState(marker, progress);
-      return <g key={marker.id} role="button" tabIndex={0} aria-label={`${marker.label}: ${state}`} onClick={() => selectMarker(marker.id)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectMarker(marker.id); } }}>
+  const layer = useRef<SVGGElement>(null);
+  const diameter = useMarkerOverlapDiameter(layer);
+  const groups = useMemo(() => groupAtlasMarkers(markers, diameter), [markers, diameter]);
+  return <g ref={layer} className="world-map-markers">
+    {groups.map(group => {
+      const { marker, point } = group[0]!;
+      const summary = markerGroupSummary(group, progress);
+      const multiple = group.length > 1;
+      const state = multiple ? summary.state : markerState(marker, progress);
+      const label = multiple ? summary.label : `${marker.label}: ${state}`;
+      const select = () => selectMarker(marker.id, group.map(({ marker }) => marker.id));
+      return <g key={marker.id} role="button" tabIndex={0} aria-label={label} onClick={select} onKeyDown={event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          select();
+        }
+      }}>
         <circle cx={point.x} cy={point.y} r={1} style={{ r: "var(--atlas-marker-radius)" }} className={`room-marker state-${state}`} />
-        <text x={point.x} y={point.y} dominantBaseline="central" textAnchor="middle" className="marker-glyph">{state === "yes" ? "✓" : markerGlyph(marker)}</text><title>{marker.label}</title>
+        <text x={point.x} y={point.y} dominantBaseline="central" textAnchor="middle" className={`marker-glyph${group.length > 9 ? " marker-count-wide" : ""}`}>{multiple ? (group.length > 99 ? "99+" : group.length) : state === "yes" ? "✓" : markerGlyph(marker)}</text>
+        <title>{label}</title>
       </g>;
     })}
   </g>;
