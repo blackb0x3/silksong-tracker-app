@@ -4,7 +4,7 @@
 
 The app would benefit most from small, interruptible animations around controls and detail surfaces: a responsive button state, a short entrance for an item preview, and a clear acknowledgement when an explicit operation finishes. Keep map movement direct, saved facts immediate, and bulk filtering free of cascading item animations. These additions can use CSS and the existing browser animation APIs without another runtime dependency.
 
-This is a proposal based on the current implementation. It adds no production animations. Durations and distances below are starting design values, not measured optima.
+This is a proposal based on the current implementation. It adds no production animations. Durations and distances below are starting design values, not measured optima. A subsequent [interactive proof of concept](interaction-animation-poc/README.md) makes the proposed effects available for local review without changing the app.
 
 ## Existing behavior
 
@@ -76,6 +76,6 @@ The first implementation should add only the highest-priority effects, then be r
 
 ## Review evidence
 
-This source-level review inspected current CSS, shared dialog/panel lifecycle, Atlas viewport/group/preview components, Progress selection, saved-observation polling and save-operation components. It consulted the linked browser/accessibility documentation for behavior constraints. No production animation, dependency, save data or app preference changed; no visual prototype or performance improvement is claimed. Proposed timing values still need an in-app visual trial.
+The original source-level review inspected current CSS, shared dialog/panel lifecycle, Atlas viewport/group/preview components, Progress selection, saved-observation polling and save-operation components. It consulted the linked browser/accessibility documentation for behavior constraints. No production animation, dependency, save data or app preference changed. The subsequent standalone PoC demonstrates the proposed feel; it is not an in-app performance measurement or production integration.
 
 Before pushing this documentation-only change, the complete local gate passed: version and boundary checks, four Python safety tests, lint, production build, all 284 frontend/importer tests across 73 files (`npm run test -- --maxWorkers=1`), Rust formatting, strict Clippy and 53 Rust tests. The build retained its existing chunk-size advisory. Local Markdown links and whitespace were checked. No package build or native animation test was needed or performed; the recommendations still require the visual and motion-specific verification above before implementation can be considered complete.

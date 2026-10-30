@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-motion="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silksong Tracker — interaction motion preview</title>
+  <link rel="stylesheet" href="../../src/design-system.css">
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <header class="demo-header">
+    <div><p class="eyebrow">Silksong tracker · interactive proof of concept</p><h1>A little motion. Clearer feedback.</h1>
+      <p class="muted">Synthetic content. No save connection, external requests, clipboard access or preference writes.</p></div>
+    <div class="review-controls instrument-panel">
+      <label>Motion <select id="motion"><option value="on">On · respect system preference</option><option value="off">Off · compare instantly</option><option value="reduced">Reduced-motion preview</option></select></label>
+      <label>Review speed <select id="speed"><option value="1">1× · proposed timing</option><option value="3">3× slower · inspect the motion</option></select></label>
+      <p id="motion-status" role="status"></p>
+    </div>
+  </header>
+
+  <main>
+    <div class="workspace-heading"><div><p class="eyebrow" id="workspace-label">Atlas workspace</p><h2>Try it with the controls below</h2></div><button class="press-button" id="replay">Replay preview entrance</button></div>
+    <p class="try-line">Start with the <strong>2-location marker</strong>. Choose the green reward, open Full details, then press Escape. Compare Motion off and the slower review speed.</p>
+
+    <section id="atlas-view" aria-label="Synthetic Atlas">
+      <div class="demo-toolbar instrument-toolbar"><label>Map coverage <select><option>Whole map · demo</option></select></label><label><input type="checkbox" id="show-collected" checked> Show collected items</label><span class="muted">The artwork stays still; only your interactions animate.</span></div>
+      <div class="map-stage">
+        <svg class="demo-map" viewBox="0 0 1000 470" aria-label="Illustrative map, not game geography" role="img">
+          <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#536a70" stroke-opacity=".12"/></pattern></defs>
+          <rect width="1000" height="470" fill="url(#grid)"/>
+          <g fill="#403b2e" stroke="#caa472" stroke-width="4" stroke-linejoin="round">
+            <path d="M80 305h185v-65h100v-60h130v60h115v65h170v72H610v35H330v-35H80z"/>
+            <path d="M490 180v-77h100v-36h170v75H640v98h-30v65H495v-65h-45v-60z"/>
+            <path d="M780 305v-60h105v-90h45v222H780z"/>
+          </g>
+          <g fill="#b8c5c5" font-family="Segoe UI, sans-serif" font-size="16"><text x="375" y="340">BELLHART · DEMO</text><text x="640" y="195">Illustrative geometry</text></g>
+        </svg>
+        <details class="palette instrument-panel" open>
+          <summary>Map palette <span class="chevron" aria-hidden="true">⌄</span></summary>
+          <div class="palette-content">
+            <p class="muted">Native disclosure. Only the chevron and surface emphasis animate.</p>
+            <label class="group-label"><input type="checkbox" id="group" checked> Equipment</label>
+            <label class="child-label"><input type="checkbox" id="type" checked><span class="key-circle"><img src="../../src/assets/atlas-icons/mask.svg" alt=""></span> Mask shards <span id="type-count">2</span></label>
+            <p class="muted">✓ Collected &nbsp; ○ Missing<br>Numbers indicate overlapping locations.</p>
+          </div>
+        </details>
+        <button id="marker" class="map-marker" aria-label="2 overlapping locations: 1 collected, 1 missing">2</button>
+        <p id="empty-map" hidden>No locations match the demo filters.</p>
+        <aside id="preview" class="preview" aria-labelledby="preview-title" hidden>
+          <div class="preview-inner instrument-panel">
+            <div class="surface-heading"><h3 id="preview-title" tabindex="-1">Overlapping locations (2)</h3><button aria-label="Close location preview" id="close-preview">×</button></div>
+            <p id="group-summary" class="muted">1 collected · 1 missing · 0 unknown</p>
+            <ul class="choices" aria-label="Overlapping locations">
+              <li><button class="choice" id="missing-choice" data-choice="missing" aria-pressed="true"><strong>Mask Shard #18</strong><span class="state">○ Missing</span><span class="guidance">Complete “The Hidden Hunter” wish.</span></button></li>
+              <li id="collected-row"><button class="choice collected" id="collected-choice" data-choice="collected" aria-pressed="false"><strong>Mask Shard #19</strong><span class="state">✓ Collected</span><span class="guidance">Complete “Dark Hearts” wish.</span></button></li>
+            </ul>
+            <section class="selection-summary"><p class="eyebrow">Selected location</p><div id="summary-content"><h4 id="selection-name">Mask Shard #18</h4><p id="selection-state">○ Missing</p><p id="selection-help">Complete “The Hidden Hunter” wish.</p></div></section>
+            <div class="surface-actions"><button class="press-button" id="full-details">Full details</button><button class="press-button" id="view-progress">View in Progress</button></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="progress-view" aria-label="Synthetic Progress" hidden>
+      <div class="instrument-panel"><h3>Mask shards</h3><p class="muted">Hover, press or focus a card. Saved status stays separate from selection.</p>
+        <div class="progress-grid"><button class="progress-card" data-choice="missing"><img src="../../src/assets/atlas-icons/mask.svg" alt=""><strong>Mask Shard #18</strong><span>○ Missing · Act 3</span></button><button class="progress-card collected" data-choice="collected"><img src="../../src/assets/atlas-icons/mask.svg" alt=""><strong>Mask Shard #19</strong><span>✓ Collected · Act 3</span></button></div>
+      </div>
+    </section>
+
+    <section class="action-demo instrument-panel" aria-labelledby="action-heading"><div><p class="eyebrow">Action feedback</p><h2 id="action-heading">Results stay truthful and immediate</h2><p class="muted">Choose an outcome to simulate. Nothing is exported or copied; no artificial wait is added.</p></div>
+      <div class="action-controls"><label>Demo outcome <select id="outcome"><option value="success">Success</option><option value="error">Failure</option><option value="cancelled">Cancelled</option></select></label><button class="press-button" id="run-action">Simulate export result</button></div>
+      <p id="result" role="status" aria-live="polite">No simulated operation yet.</p>
+    </section>
+    <p class="demo-notes">Timing at 1×: controls 120 ms · preview 160 ms · dialog 140 ms · result 200 ms. Close is always immediate. No looping animation or animated map movement.</p>
+  </main>
+
+  <footer class="demo-dock"><span>Synthetic workspace · no saved progress</span><nav aria-label="Demo workspace"><button data-tab="atlas" aria-current="page">Atlas</button><button data-tab="progress">Progress</button></nav><a href="../interaction-animation-review.md">Design notes</a></footer>
+
+  <dialog id="details-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><div class="surface-heading"><h2 id="dialog-title">Mask Shard #18</h2><button id="close-dialog" aria-label="Close full details">×</button></div><p id="dialog-state"></p><p id="dialog-help"></p><p class="muted">This is synthetic demo content. The native dialog opens and receives focus immediately; its inner content has a brief entrance. Escape closes it immediately and restores focus.</p><button class="press-button" id="done-dialog">Done</button></div></dialog>
+</body>
+</html>
