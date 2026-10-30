@@ -2,7 +2,7 @@
 
 ## Current zoom responsive sizing
 
-30 October 2026. Both scene and world views share `world-map-markers`. Their circle radius now grows with zoom instead of staying fixed on screen: `clamp(1, 9 × sqrt(scale), 18)` CSS pixels, where `scale` is the actual SVG screen transform in CSS pixels per map unit. The minimum **1 means radius**, so the smallest visual circle is 2 CSS pixels across. A radius of 9 pixels at 1:1 scale retains the earlier baseline; the 18-pixel maximum prevents very close views from obscuring the map. The square-root curve grows more slowly than the underlying map geometry. Window/fullscreen resizing changes the actual map scale and therefore the visual radius too; panning does not.
+30 October 2026. The world atlas uses `world-map-markers` (individual-scene rendering is retired). Its circle radius grows with zoom instead of staying fixed on screen: `clamp(1, 9 × sqrt(scale), 18)` CSS pixels, where `scale` is the actual SVG screen transform in CSS pixels per map unit. The minimum **1 means radius**, so the smallest visual circle is 2 CSS pixels across. A radius of 9 pixels at 1:1 scale retains the earlier baseline; the 18-pixel maximum prevents very close views from obscuring the map. The square-root curve grows more slowly than the underlying map geometry. Window/fullscreen resizing changes the actual map scale and therefore the visual radius too; panning does not.
 
 The same helper supplies circle, icon/count and overlap dimensions. A transparent hit circle retains at least the previous 18-pixel screen diameter when visual circles shrink; larger visuals expand the hit circle. Overlap grouping uses that actual hit diameter so adjacent tiny markers cannot leave hidden, overlapping click targets. Exact duplicate coordinates remain grouped even if the SVG screen transform is temporarily unavailable. Individual locations remain keyboard-selectable through the map and accessible list.
 
@@ -10,7 +10,7 @@ The same helper supplies circle, icon/count and overlap dimensions. A transparen
 
 Regression coverage includes remembered/fit aspect ratios, zoom direction, pan/reset, resize/fullscreen, invalid or unavailable screen transforms, min/max visual radius, independent minimum hit radius, and overlap separation at the new zoom threshold. The measurements below describe the superseded fixed-size implementation and are retained as historical evidence, not current size/performance guarantees.
 
-Current production-build Chromium checks used synthetic IPC with external requests
+The 30 October checks preceding removal of individual-scene rendering used synthetic IPC with external requests
 blocked. All 22 scene/world measurements matched the visual-radius and hit-radius
 rules within 0.02 CSS pixels, including remembered views, reset, zoom button/wheel,
 pan, resize, fullscreen, and the permitted zoom extremes. At 1,100 × 760, the world

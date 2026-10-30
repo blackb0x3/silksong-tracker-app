@@ -4,22 +4,34 @@ import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { MapViewport } from "./MapViewport";
 import { AtlasLocationCallout } from "./AtlasLocationCallout";
-import { fitRoom, roomAtlas, visibleMarker, type AtlasRoom, type AtlasFilters } from "../lib/roomAtlas";
+import { roomAtlas, visibleMarker, type AtlasRoom, type AtlasFilters } from "../lib/roomAtlas";
 import { markerInMapPieces } from "../lib/mapReveal";
-import { fitWorldRoom, worldAtlas, worldAtlasImageUrl, worldExtent, worldPoint, worldRoom, type WorldPiece } from "../lib/worldAtlas";
+import { worldAtlas, worldAtlasImageUrl, worldExtent, worldPoint, worldRoom, type WorldPiece } from "../lib/worldAtlas";
 import { markerChoiceLabel, markerStatusLabel } from "../lib/atlasMarkerGroups";
 import { sceneDisplayName } from "../lib/sceneMap";
+import { atlasTargetView, restoreAtlasViewport, type AtlasTarget } from "../lib/atlasViewport";
 import type { SavedProgress } from "../lib/ipc";
 
-export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categories, showBounds, pieces: unlockedPieces, toolbar, palette }: {
-  rooms: AtlasRoom[]; selectedId: string | null; onSelect: (sceneId: string) => void; progress: SavedProgress | null;
+export function WorldMap({ rooms, target = null, progress, filters, categories, showBounds, pieces: unlockedPieces, toolbar, palette }: {
+  rooms: AtlasRoom[]; target?: AtlasTarget | null; progress: SavedProgress | null;
   filters: AtlasFilters; categories: string[]; showBounds: boolean; pieces?: WorldPiece[] | undefined; toolbar?: ReactNode; palette?: ReactNode;
 }) {
   const { value: preferences, update, loaded } = useUiPreferences();
-  const [view, setView] = useState(() => {
-    const room = selectedId ? worldRoom(selectedId) : undefined;
-    return room ? fitWorldRoom(room) : preferences.mapViewport?.sceneId === worldExtent.id ? preferences.mapViewport : fitRoom(worldExtent);
-  });
+  const requestedView = useMemo(() => target ? atlasTargetView(target) : null, [target]);
+  const [view, setView] = useState(() => requestedView || restoreAtlasViewport(preferences.mapViewport));
+  const targetKey = target ? `${target.sceneId}:${target.itemId}` : null;
+  const [previousTarget, setPreviousTarget] = useState(targetKey);
+  const [preferencesLoaded, setPreferencesLoaded] = useState(loaded);
+  // Changed item identities represent navigation requests. Ordinary snapshot,
+  // search and filter updates leave the user's pan/zoom untouched.
+  if (previousTarget !== targetKey) {
+    setPreviousTarget(targetKey);
+    if (requestedView) setView(requestedView);
+  }
+  if (loaded && !preferencesLoaded) {
+    setPreferencesLoaded(true);
+    if (!target) setView(restoreAtlasViewport(preferences.mapViewport));
+  }
   useEffect(() => {
     if (!loaded) return;
     const previous = preferences.mapViewport;
@@ -41,14 +53,6 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
     const ys = placed.map(room => room.y + room.height / 2).sort((a, b) => a - b);
     return [{ region, x: xs[Math.floor(xs.length / 2)], y: ys[Math.floor(ys.length / 2)] }];
   }), [worldRooms]);
-  const selected = selectedId && allowed.has(selectedId) ? worldRoom(selectedId) : undefined;
-  // Scene selection intentionally fits the new target without remounting the
-  // viewport/toolbar. Query and saved-state changes preserve the current view.
-  const [previousSelection, setPreviousSelection] = useState(selectedId);
-  if (previousSelection !== selectedId) {
-    setPreviousSelection(selectedId);
-    if (selected) setView(fitWorldRoom(selected));
-  }
   const markers = useMemo(() => {
     const roomById = new Map(rooms.map(room => [room.id, room]));
     return roomAtlas.locations.flatMap(marker => {
@@ -74,12 +78,13 @@ export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categ
   return <div className="room-canvas-panel world-map-panel">
     <h3 className="atlas-surface-title">Pharloom atlas</h3>
     <p className="atlas-map-caption">{worldRooms.length} geographically placed scenes · {markers.length} visible item markers</p>
+    {target && !requestedView && <p role="status">The requested location has no verified world placement and cannot be shown on this map.</p>}
+    {target && requestedView && !markers.some(({ marker }) => marker.sceneId === target.sceneId && marker.itemId === target.itemId) && <p role="status">The requested item is hidden by the current map filters.</p>}
     {!imageAvailable && <p role="status">Room artwork is unavailable. The overlay shows measured geographical scene bounds, not room outlines.</p>}
     <MapViewport tools={<>    <details><summary>Map help</summary><p className="muted">Atlas uses the baseline world positions. Unlocked sections follow saved map ownership and mapping records; visited filtering is separate. Drag to pan; use arrow keys, +/− and Home.</p></details>
-    {selected && <p className="atlas-selected-scene">Selected: {sceneDisplayName(selectedId ?? "")} <button onClick={() => setView(fitWorldRoom(selected))}>Focus selected scene</button></p>}
-    {rooms.length !== worldRooms.length && <p className="muted">{rooms.length - worldRooms.length} scenes have no verified world placement; they remain available in individual scene view.</p>}
-    {markers.length > 0 && <details onToggle={event => setMarkerListOpen(event.currentTarget.open)}><summary>Accessible atlas marker list</summary>{markerListOpen && <ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => selectMarker(marker.id)}>{markerChoiceLabel(marker)} — {markerStatusLabel(marker, progress)} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul>}</details>}</>} toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && activeLocation && <AtlasLocationCallout key={selectedGroup[0] ?? activeMarker.id} alternatives={alternatives} selectAlternative={setSelectedMarker} point={activeLocation.point} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} showScene={() => onSelect(activeMarker.sceneId)} />}>
-      <WorldMapGeometry pieces={pieces} rooms={worldRooms} clipId={clipId} clipped={!!unlockedPieces} imageAvailable={imageAvailable} showBounds={showBounds} selectedId={selectedId} selectScene={onSelect} imageError={imageError} />
+    {rooms.length !== worldRooms.length && <p className="muted">{rooms.length - worldRooms.length} scenes have no verified world placement; their locations cannot be plotted on this map.</p>}
+    {markers.length > 0 && <details onToggle={event => setMarkerListOpen(event.currentTarget.open)}><summary>Accessible atlas marker list</summary>{markerListOpen && <ul>{markers.map(({ marker }) => <li key={marker.id}><button onClick={() => selectMarker(marker.id)}>{markerChoiceLabel(marker)} — {markerStatusLabel(marker, progress)} — {sceneDisplayName(marker.sceneId)}</button></li>)}</ul>}</details>}</>} toolbar={toolbar} palette={palette} extent={worldExtent} label="Pharloom geographical atlas" view={view} setView={setView} overlay={activeMarker && activeLocation && <AtlasLocationCallout key={selectedGroup[0] ?? activeMarker.id} alternatives={alternatives} selectAlternative={setSelectedMarker} point={activeLocation.point} marker={activeMarker} progress={progress} close={() => setSelectedMarker(null)} />}>
+      <WorldMapGeometry pieces={pieces} rooms={worldRooms} clipId={clipId} clipped={!!unlockedPieces} imageAvailable={imageAvailable} showBounds={showBounds} imageError={imageError} />
       {showBounds && view.width < 700 && worldRooms.filter(room => room.width > 20).map(room => <text key={room.localId} x={room.x + room.width / 2} y={room.y + room.height / 2} textAnchor="middle" fontSize={Math.min(view.width / 70, room.width / 8)} className="world-scene-label" pointerEvents="none">{room.localId}</text>)}
       {view.width >= 700 && regions.map(({ region, x, y }) => <text key={region} x={x} y={y} textAnchor="middle" fontSize={view.width / 95} className="world-region-label" pointerEvents="none">{worldAtlas.regions[region]}</text>)}
       <WorldMapMarkers markers={markers} progress={progress} selectMarker={selectMarker} />

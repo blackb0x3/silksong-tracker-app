@@ -37,10 +37,8 @@
 .map-type-option.is-hidden .map-type-name { text-decoration: line-through; color: #a2a9b4; }
 .map-type-option:focus-within { outline: 2px solid #a8bed5; outline-offset: 2px; }
 .room-atlas-layout:has(.atlas-sidebar) { grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); align-items: start; }
-.atlas-sidebar .room-list { max-height: 18rem; }
 @media (max-width: 800px) {
   .room-atlas-layout:has(.atlas-sidebar) { grid-template-columns: minmax(0, 1fr); }
   .map-type-filters { max-height: 45vh; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); column-gap: 1rem; }
   .map-type-filters h3, .map-type-actions, .map-type-help, .map-icon-key { grid-column: 1 / -1; }
-  .atlas-sidebar .room-list { max-height: 10rem; }
 }

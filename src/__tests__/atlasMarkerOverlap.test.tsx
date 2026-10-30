@@ -24,12 +24,12 @@ afterEach(() => {
   else Reflect.deleteProperty(SVGSVGElement.prototype, "getScreenCTM");
 });
 
-it.each(["scene", "world"])("exposes both Bellhart rewards through %s overlap chooser and accessible list", mode => {
+it.each(["tab", "renderer"])("exposes both Bellhart rewards through %s overlap chooser and accessible list", mode => {
   expect(rewards.map(marker => [marker.x, marker.y])).toEqual([[49.303769, 6.07438], [49.303769, 6.07438]]);
   expect(rewards.map(marker => marker.worldPosition)).toEqual([{ x: 1169, y: 1239.2 }, { x: 1169, y: 1239.2 }]);
-  render(mode === "scene"
+  render(mode === "tab"
     ? <RoomMap target={{ sceneId: "Belltown", itemId: "item.mask-shards.mask-shard-18" }} />
-    : <WorldMap rooms={[room]} selectedId={room.id} onSelect={vi.fn()} progress={progress} filters={filters} categories={["category.mask-shards"]} showBounds={false} />);
+    : <WorldMap rooms={[room]} target={{ sceneId: room.id, itemId: rewards[0]!.itemId! }} progress={progress} filters={filters} categories={["category.mask-shards"]} showBounds={false} />);
   const group = screen.getByRole("button", { name: "2 overlapping locations: 1 completed, 1 missing, 0 unknown" });
   expect(group.querySelector("circle")).toHaveClass("state-mixed");
   expect(group.querySelector("text")).toHaveTextContent("2");
@@ -50,7 +50,7 @@ it.each(["scene", "world"])("exposes both Bellhart rewards through %s overlap ch
   fireEvent.click(group);
   expect(screen.getByRole("list", { name: "Overlapping locations" })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Close location preview" }));
-  const listSummary = screen.getByText(mode === "scene" ? "Accessible marker list" : "Accessible atlas marker list");
+  const listSummary = screen.getByText("Accessible atlas marker list");
   const details = listSummary.closest("details")!;
   details.open = true;
   fireEvent(details, new Event("toggle"));
@@ -61,7 +61,7 @@ it.each(["scene", "world"])("exposes both Bellhart rewards through %s overlap ch
 });
 
 it("applies status and act filters before grouping and clears hidden alternatives", () => {
-  const props = { rooms: [room], selectedId: room.id, onSelect: vi.fn(), progress, categories: ["category.mask-shards"], showBounds: false };
+  const props = { rooms: [room], target: { sceneId: room.id, itemId: rewards[0]!.itemId! }, progress, categories: ["category.mask-shards"], showBounds: false };
   const view = render(<WorldMap {...props} filters={filters} />);
   fireEvent.click(screen.getByRole("button", { name: /2 overlapping locations/ }));
   view.rerender(<WorldMap {...props} filters={{ ...filters, status: "no" }} />);

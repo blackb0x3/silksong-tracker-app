@@ -2,7 +2,7 @@
 
 Offline desktop companion built with Tauri 2, React, TypeScript, and Rust.
 The app implements remembered Windows Steam slot tracking, bounded save decoding,
-completion guidance, scene/world atlas views and isolated save inspection. Extend
+completion guidance, a full-world Pharloom atlas and isolated save inspection. Extend
 existing systems only within the requested task scope. Do not version-bump, tag,
 publish, or create commits without explicit instruction. Read RELEASING.md before release work.
 

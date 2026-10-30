@@ -4,8 +4,7 @@ import { expect, it, vi } from "vitest";
 import { RoomMap } from "../components/RoomMap";
 import { savedProgressSchema, uiPreferencesSchema, type SavedProgress, type UiPreferences } from "../lib/ipc";
 
-// These exercise shared discovery controls; start in a remembered scene to avoid
-// mounting the entire world marker tree before narrowing each control.
+// Discovery controls also accept a legacy remembered scene viewport.
 const defaults = uiPreferencesSchema.parse({ version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: true, mapViewport: { sceneId: "Tut_02", x: 0, y: 0, width: 100, height: 100 }, mapVisitedOnly: false, mapCategories: [] });
 const preferenceContext = createContext({ value: defaults, update: (value: Partial<UiPreferences>) => { void value; }, loaded: false, error: false });
 const progressContext = createContext<SavedProgress | null>(null);
@@ -45,7 +44,7 @@ it("clears unavailable selected groups across coverage changes and saved-profile
   fireEvent.change(groups(), { target: { value: otherGroup } });
   coverage("unlocked");
   expect(groups()).toHaveValue("");
-  expect(within(screen.getByRole("navigation", { name: "Scenes" })).getAllByRole("button").length).toBeGreaterThan(0);
+  expect(screen.getByRole("group", { name: "Pharloom geographical atlas" })).toBeInTheDocument();
   coverage("whole");
   expect(groups()).toHaveValue("");
   coverage("unlocked");

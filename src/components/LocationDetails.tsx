@@ -9,17 +9,17 @@ import { AcquisitionGuidance } from "./AcquisitionGuidance";
 import { guidanceForLocation } from "../lib/acquisitionGuidance";
 
 /** Every map location has details; completion evidence is optional enrichment. */
-export function LocationDetails({ marker, progress, close, showScene }: {
-  marker: AtlasMarker; progress: SavedProgress | null; close: () => void; showScene?: (() => void) | undefined;
+export function LocationDetails({ marker, progress, close }: {
+  marker: AtlasMarker; progress: SavedProgress | null; close: () => void;
 }) {
   return <DetailsDialog title={marker.label} closeLabel="Close location details" close={close}>
-    <LocationDetailsContent marker={marker} progress={progress} showScene={showScene ? () => { close(); showScene(); } : undefined} />
+    <LocationDetailsContent marker={marker} progress={progress} />
   </DetailsDialog>;
 }
 
 /** No Progress concealment gate: the caller has already established map availability. */
-export function LocationDetailsContent({ marker, progress, showScene, presentation = "full" }: {
-  marker: AtlasMarker; progress: SavedProgress | null; showScene?: (() => void) | undefined;
+export function LocationDetailsContent({ marker, progress, presentation = "full" }: {
+  marker: AtlasMarker; progress: SavedProgress | null;
   presentation?: "compact" | "full";
 }) {
   const type = atlasMarkerTypes.find(type => type.id === markerTypeId(marker));
@@ -36,7 +36,6 @@ export function LocationDetailsContent({ marker, progress, showScene, presentati
       {marker.acts && <><dt>Location availability</dt><dd>{marker.acts.map(act => `Act ${act}`).join(", ")}</dd></>}
       {!compact && marker.population !== undefined && <><dt>Recorded population</dt><dd>{marker.population}</dd></>}
     </dl>
-    {showScene && <button onClick={showScene}>Select scene</button>}
     <p>{marker.precision === "scene" ? "Scene-level location: this marks the room, not an exact object position." : "Source-recorded location."} Locations may vary by act or quest state.</p>
     {entry ? <>
       {!compact && <h3>{entry.label === marker.label ? "Saved progress and guidance" : entry.label}</h3>}

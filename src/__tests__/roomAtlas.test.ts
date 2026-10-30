@@ -55,19 +55,18 @@ describe("room atlas", () => {
 
 vi.mock("../hooks/useTrackingSnapshot", () => ({ useTrackingSnapshot: () => ({ snapshot: { progress: { ...progress, items: [] } } }) }));
 vi.mock("../hooks/useUiPreferences", () => ({ useUiPreferences: () => ({ value: { spoilers: false, status: "all", acts: ["1", "2", "3"], mapViewport: { sceneId: "Tut_02", x: 0, y: 0, width: 100, height: 100 }, mapVisitedOnly: false, mapCategories: [] }, update: vi.fn() }) }));
-it("opens a real scene diagram and resets keyboard zoom and shows uncollected markers in whole coverage", () => {
+it("opens the world map from a legacy scene viewport and preserves keyboard zoom and unknown markers", () => {
   render(createElement(RoomMap));
-  expect(screen.getByRole("radio", { name: "Individual scene" })).toBeChecked();
-  fireEvent.change(screen.getByRole("combobox", { name: "Map group" }), { target: { value: "The Marrow" } });
-  fireEvent.click(screen.getByRole("button", { name: "The Marrow · Bone_12 ✓" }));
-  const diagram = screen.getByRole("group", { name: "Bone_12 scene coordinate diagram" });
+  expect(screen.queryByRole("radio")).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole("combobox", { name: "Map group" }), { target: { value: "Moss Grotto" } });
+  const diagram = screen.getByRole("group", { name: "Pharloom geographical atlas" });
   const original = diagram.getAttribute("viewBox");
   fireEvent.keyDown(diagram, { key: "+" });
   expect(diagram.getAttribute("viewBox")).not.toBe(original);
   fireEvent.keyDown(diagram, { key: "Home" });
-  expect(diagram.getAttribute("viewBox")).toBe(original);
+  expect(diagram.getAttribute("viewBox")).not.toBe(original); // Home fits the whole world, not the former scene.
   expect(screen.queryByText("0 visible markers.")).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Straight Pin: unknown" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Mossberry #1: unknown" })).toBeInTheDocument();
   cleanup();
 });
 

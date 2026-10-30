@@ -1,6 +1,8 @@
 # Geographic Pharloom atlas
 
-The Room atlas now has an individual-scene mode and a full geographical mode. Both use the same pan, keyboard, zoom, fit/reset, fullscreen, bounds visibility, search, category, saved-state and visited-scene filters. Selecting a world scene focuses its actual location; switching back to individual view retains the selected scene. Map-group names accompany scene IDs without inventing unique names for unnamed rooms.
+The Atlas has one full geographical view assembled from the existing map-piece registry. There is no individual-scene mode, scene list, room selection overlay or view-mode switch. Item links from Progress focus their verified world position. A scene ID remains useful metadata in item details, but it is not a room-view action. Legacy local viewport preferences migrate to verified world bounds; unmapped targets are reported explicitly.
+
+Pan, keyboard zoom, fit/reset, fullscreen, optional noninteractive bounds, search, type/act/status filters, saved coverage and visited-only filtering remain available. Palette completion aggregates and the persisted Show collected items option retain their existing semantics. See [Atlas rendering](scene-maps.md) for the current UI and private-artwork policy.
 
 ## Factual placement source
 
@@ -8,13 +10,13 @@ The Room atlas now has an individual-scene mode and a full geographical mode. Bo
 
 The source [`js/map.js`](https://github.com/betorzdev/pharloom-calculator/blob/ebcc2e9bda3c84ba3529d982d429a724b94597eb/js/map.js) and documented [`js/rooms.js`](https://github.com/betorzdev/pharloom-calculator/blob/ebcc2e9bda3c84ba3529d982d429a724b94597eb/js/rooms.js) provide 827 exact map-placement records, 1,047 sprite-cell rectangles, and world dimensions 2744 × 2185. The subset selects 733 baseline map pieces by evaluating the source FREE configuration and excluding hidden/off/dark/Act-3 variants. These coordinates describe the game's world layout, unlike the previous unrelated list of local scene rectangles.
 
-Local item coordinates map into the scene's exact placement as `worldX = mapX + localX / sceneWidth * mapWidth`, `worldY = mapY + (1 - localY / sceneHeight) * mapHeight`. This is the reference's documented GameMap.GetMapPosition transformation. Zero-size map records represent points, not drawable room geometry: they are selectable, but local item coordinates are not projected through them. No fuzzy suffix fallback is used to place item markers. Coordinates outside local measured bounds remain omitted.
+Local item coordinates map into the scene's exact placement as `worldX = mapX + localX / sceneWidth * mapWidth`, `worldY = mapY + (1 - localY / sceneHeight) * mapHeight`. This is the reference's documented GameMap.GetMapPosition transformation. Zero-size map records represent points, not drawable room geometry: local item coordinates are not projected through them. No fuzzy suffix fallback is used to place item markers. Coordinates outside local measured bounds remain omitted.
 
 Map pieces carry the longest matching real scene ID for scene filtering, matching the upstream room-piece association convention. Partial pieces without an evidenced scene owner are not exposed by visited-scene filtering. Group labels are readable names for branches of the game map, not assertions that every contained scene belongs to a uniquely named region.
 
 ## Artwork and offline operation
 
-The source's MIT license explicitly excludes Team Cherry artwork. Numeric geometry does not grant redistribution rights to its sprite sheet. `worldAtlasImageUrl` includes only a local `src/assets/maps/pharloom-pieces.webp` when it exists at build time; it never fetches a remote map or requires a first-run download. The personal workspace's locally extracted artwork is kept outside version control. See the individual-scene map notes for extraction and validation details. A repository checkout without this private sheet reports its absence and shows measured bounds, never fabricated outlines.
+The source's MIT license explicitly excludes Team Cherry artwork. Numeric geometry does not grant redistribution rights to its sprite sheet. `worldAtlasImageUrl` includes only a local `src/assets/maps/pharloom-pieces.webp` when it exists at build time; it never fetches a remote map or requires a first-run download. The personal workspace's locally extracted artwork is kept outside version control. See the Atlas rendering notes for extraction and validation details. A repository checkout without this private sheet reports its absence and shows measured bounds, never fabricated outlines.
 
 Do not publish a package containing private extracted artwork under the project's MIT license. Public distributable art remains a separate provenance question; the user's personal offline build can render its locally supplied sheet.
 
@@ -22,9 +24,11 @@ Do not publish a package containing private extracted artwork under the project'
 
 This is the baseline pre-Act-3 geographical layout, not a dynamic reconstruction of every game-map state. Scene visits filter rooms but do not establish map purchase, quill mapping or explored portions. Existing canonical item markers share the tracker acquisition state and filters; unmapped scenes or unprojectable markers remain explicitly unavailable rather than guessed.
 
-Regression checks validate metadata references, finite coordinates, exact local-to-world mapping and Y orientation, unmappable/zero-size rejection, shared selection, keyboard zoom/reset and filtered-room exclusion. The existing scene controls regression remains applicable to both modes.
+Regression checks validate metadata references, finite coordinates, exact local-to-world mapping and Y orientation, unmappable/zero-size rejection, world-target navigation, keyboard zoom/reset, noninteractive bounds and filtered-room exclusion.
 
-## Local validation — 24 October 2026
+## Historical local validation — 24 October 2026
+
+This evidence predates the world-only UI change; individual-scene navigation described below is retired.
 
 The installed game's read-only extraction matched the pinned source's entire generated map metadata exactly. The local HD sheet is 4096 × 3162 pixels, 2,628,746 bytes, SHA-256 `2a4eaa6fcff1efddc9d98488970f50c8eb8290e998208169031b66d6e9503ad2`; rendering at logical sheet size 2048 × 1581 preserves all cell coordinates. Vite bundles one shared sheet, not one copy per scene.
 
@@ -38,8 +42,31 @@ The Map coverage control switches between the original whole-map baseline and sa
 
 A purchased map can show rough sections that have not been visited. Mapped sections require the game's case-sensitive `scenesMapped` records and the quill; visited records are never substituted. Full/rough/hidden initial states, mapped parent/all-part dependencies, and conditional sprite/tint/hide rules choose the appropriate cells. Missing relevant evidence fails closed. Save replacement/rollback recomputes the drawing rather than accumulating previously unlocked sections. Whole-map mode keeps its original baseline behavior.
 
-Scene navigation, world and scene artwork, bounds overlays, marker lists, searches, and category counts share the unlocked piece set. Marker centers are checked against visible sprite-cell rectangles owned by the same scene; this is conservative cell-boundary filtering, not a per-pixel walkability mask. Scene bounds are clipped to those rectangles. Region movement/scale variants retain the baseline geographical positions; unlocking does not claim a live-position feed or reproduce dynamic Slab relocation.
+World artwork, bounds overlays, marker lists, searches, and category counts share the unlocked piece set. Marker centers are checked against visible sprite-cell rectangles owned by the same scene; this is conservative cell-boundary filtering, not a per-pixel walkability mask. Scene bounds are clipped to those rectangles. Region movement/scale variants retain the baseline geographical positions; unlocking does not claim a live-position feed or reproduce dynamic Slab relocation.
 
 Regression coverage includes purchased-but-unvisited rough maps, quill transitions, secret subpieces, all-part and parent conditions, hide flags, missing/malformed fields, rollback, IPC, cache compatibility, and scene/marker exclusion. Test saves remain synthetic.
 
 Unlocked-view validation passed 95 frontend tests, 33 Rust tests, lint, production build and strict Clippy. A Chromium check with synthetic IPC and blocked external network requests switched from 733 baseline pieces to 13 purchased/unlocked Moss Grotto pieces and back without errors, including individual-scene rendering. A read-only schema check of the nominated save confirmed map records/boolean inputs and 34 of 35 optional rule fields; the absent `HasWhiteFlower` remains unknown rather than assumed false. No real gameplay values or raw save were retained.
+
+## World-only UI validation — 30 October 2026
+
+The Atlas now renders only the full world. Individual-room canvases, room selection
+lists, clickable room bounds and the view toggle have been removed. Scene metadata
+and piece associations remain necessary for geometry, reveal coverage and location
+labels. Progress navigation centers on an evidenced world marker; unavailable world
+locations receive an explicit message. Older saved scene viewports recover to the
+corresponding world bounds without changing item filters or other preferences.
+
+The complete local gate passed: 284 frontend tests across 73 files, 53 Rust tests,
+4 Python tests, version and boundary checks, lint, production build, formatting and
+strict Clippy. Vitest used one worker. The build retains its existing large-chunk
+advisory. The world-only tests replace obsolete scene-mode cases while preserving
+filtering, coverage, overlap, focus and navigation assertions.
+
+A Chromium check against the production build used synthetic IPC with external
+network requests blocked. At 1100px and 640px widths it verified all 733 baseline
+pieces, absent room controls, legacy viewport recovery, overlap details, keyboard
+zoom, fullscreen, collected-item visibility, preference reload and no horizontal
+overflow or JavaScript errors. Screenshots were visually reviewed. These browser
+checks do not establish native package or real-save compatibility; no real save or
+app-owned state was modified.

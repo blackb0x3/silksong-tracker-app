@@ -28,18 +28,17 @@ describe("geographic atlas", () => {
     expect(worldAtlasSchema.safeParse({ ...worldAtlas, pieces: [{ sceneId: "x", ownerSceneId: null, region: "Tut", cellIndex: worldAtlas.cells.length }] }).success).toBe(false);
     expect(worldAtlasSchema.safeParse({ ...worldAtlas, cells: [{ x: 0, y: 0, width: 10, height: 10, sheetX: worldAtlas.sheetWidth, sheetY: 0 }] }).success).toBe(false);
   });
-  it("shares selection and keyboard map controls, and omits filtered scenes", () => {
-    const select = vi.fn();
+  it("keeps bounds noninteractive while preserving keyboard map controls", () => {
     const rooms = roomAtlas.rooms.filter(room => room.id === "Tut_02");
-    render(<WorldMap rooms={rooms} selectedId={null} onSelect={select} progress={progress} filters={filters} categories={["category.none"]} showBounds />);
+    render(<WorldMap rooms={rooms} progress={progress} filters={filters} categories={["category.none"]} showBounds />);
     const map = screen.getByRole("group", { name: "Pharloom geographical atlas" });
     const original = map.getAttribute("viewBox");
     fireEvent.keyDown(map, { key: "+" });
     expect(map.getAttribute("viewBox")).not.toBe(original);
     fireEvent.keyDown(map, { key: "Home" });
     expect(map.getAttribute("viewBox")).toBe(original);
-    fireEvent.click(screen.getByRole("button", { name: /Select Moss Grotto · Tut_02/ }));
-    expect(select).toHaveBeenCalledWith("Tut_02");
+    expect(map.querySelectorAll('[role="button"]')).toHaveLength(0);
+    expect(map.querySelector(".world-scene-bound")).toHaveAttribute("width");
     expect(screen.queryByRole("button", { name: /Select.*Abyss/ })).not.toBeInTheDocument();
     expect(screen.getByText(/0 visible item markers/)).toBeInTheDocument();
   });

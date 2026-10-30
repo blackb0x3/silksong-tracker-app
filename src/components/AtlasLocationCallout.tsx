@@ -10,9 +10,9 @@ import { AtlasLocationSummary } from "./AtlasLocationSummary";
 import { AtlasLocationChoices } from "./AtlasLocationChoices";
 import { DetailsPanel } from "./DetailsPanel";
 
-export function AtlasLocationCallout({ marker, point, progress, close, showScene, alternatives = [], selectAlternative }: {
+export function AtlasLocationCallout({ marker, point, progress, close, alternatives = [], selectAlternative }: {
   marker: AtlasMarker; point: { x: number; y: number }; progress: SavedProgress | null;
-  close: () => void; showScene?: (() => void) | undefined;
+  close: () => void;
   alternatives?: AtlasMarker[]; selectAlternative?: ((id: string) => void) | undefined;
 }) {
   const viewport = useContext(MapViewportContext);
@@ -43,7 +43,6 @@ export function AtlasLocationCallout({ marker, point, progress, close, showScene
     palette?.addEventListener("toggle", place);
     return () => { resize?.disconnect(); window.removeEventListener("resize", place); document.removeEventListener("fullscreenchange", place); palette?.removeEventListener("toggle", place); };
   }, [viewport, point.x, point.y]);
-  const selectScene = showScene ? () => { close(); showScene(); } : undefined;
   return <div ref={surface} className="atlas-location-callout" style={{ left: position.x, top: position.y }}>
     <DetailsPanel title={alternatives.length > 1 ? `Overlapping locations (${alternatives.length})` : marker.label} closeLabel="Close location preview" close={close}>
       {alternatives.length > 1 && <>
@@ -57,9 +56,8 @@ export function AtlasLocationCallout({ marker, point, progress, close, showScene
       <div className="atlas-callout-actions">
         <button onClick={() => setExpanded(true)}>Full details</button>
         {marker.itemId && navigation && <button onClick={() => { close(); navigation.showProgress(marker.itemId!); }}>View in Progress</button>}
-        {selectScene && <button onClick={selectScene}>Select scene</button>}
       </div>
     </DetailsPanel>
-    {expanded && <LocationDetails marker={marker} progress={progress} close={() => setExpanded(false)} showScene={selectScene} />}
+    {expanded && <LocationDetails marker={marker} progress={progress} close={() => setExpanded(false)} />}
   </div>;
 }

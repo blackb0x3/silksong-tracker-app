@@ -40,15 +40,14 @@ vi.mock("../lib/acquisitionGuidance", () => ({
 }));
 
 describe("atlas marker interactions", () => {
-  it("shares type toggles across scene and world markers and their accessible lists", () => {
+  it("preserves type toggles across world markers, accessible lists and reloads", () => {
     const changed = vi.fn();
     const { unmount } = render(<Preferences changed={changed}><RoomMap target={{ sceneId: "Tut_02", itemId: "item.mossberries.mossberry-1" }} /></Preferences>);
-    const scene = screen.getByRole("group", { name: "Tut_02 scene coordinate diagram" });
+    const scene = screen.getByRole("group", { name: "Pharloom geographical atlas" });
     expect(within(scene).getByRole("button", { name: "Mossberry #1: unknown" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("checkbox", { name: /Mossberries/ }));
     expect(within(scene).queryByRole("button", { name: "Mossberry #1: unknown" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Mossberry #1" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
     const world = screen.getByRole("group", { name: "Pharloom geographical atlas" });
     expect(within(world).queryByRole("button", { name: "Mossberry #1: unknown" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Show all types" }));

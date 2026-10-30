@@ -4,8 +4,7 @@ import { mapRevealSchema, savedProgressSchema } from "../lib/ipc";
 import { markerInMapPieces, pieceRooms, unlockedMapPieces } from "../lib/mapReveal";
 import { roomAtlas } from "../lib/roomAtlas";
 import { worldAtlas, type WorldPiece } from "../lib/worldAtlas";
-import { sceneMapCells } from "../lib/sceneMap";
-import { SceneMapLayer } from "../components/SceneMapLayer";
+import { WorldMapGeometry } from "../components/WorldMapLayers";
 import type * as WorldAtlasModule from "../lib/worldAtlas";
 vi.mock("../lib/worldAtlas", async importOriginal => ({ ...await importOriginal<typeof WorldAtlasModule>(), worldAtlasImageUrl: "/test-local-sheet.webp" }));
 const reveal = { mappedSceneIds: [], allRooms: false, hasQuill: true, values: { HasMossGrottoMap: true } };
@@ -42,7 +41,7 @@ describe("saved map unlocks", () => {
     expect(complete.find(piece => piece.sceneId === "Abyss_03_bell_broken")?.cellIndex).toBe(132);
     expect(unlockedMapPieces(progress({ ...base, values: { ...base.values, SeenDivingBellGoneAbyss: true } })).some(piece => piece.sceneId === "Abyss_03_bell_broken")).toBe(false);
   });
-  it("shares piece filtering between world data, scene artwork and marker disclosure", () => {
+  it("shares piece filtering between world artwork and marker disclosure", () => {
     const room = roomAtlas.rooms.find(room => room.id === "Tut_02");
     const marker = roomAtlas.locations.find(marker => marker.sceneId === "Tut_02");
     if (!room || !marker) throw new Error("Expected independent factual scene fixture");
@@ -50,10 +49,9 @@ describe("saved map unlocks", () => {
     expect(pieceRooms(pieces).has(room.id)).toBe(true);
     expect(markerInMapPieces(marker, room, [])).toBe(false);
     expect(markerInMapPieces(marker, room, pieces)).toBe(true);
-    const cells = sceneMapCells(room, pieces);
-    const { container, rerender } = render(<svg><SceneMapLayer room={room} pieces={pieces} /></svg>);
-    expect(container.querySelectorAll("image")).toHaveLength(cells.length);
-    rerender(<svg><SceneMapLayer room={room} pieces={[]} /></svg>);
+    const { container, rerender } = render(<svg><WorldMapGeometry pieces={pieces} rooms={[]} clipId="test" clipped imageAvailable showBounds={false} imageError={vi.fn()} /></svg>);
+    expect(container.querySelectorAll("image")).toHaveLength(pieces.length);
+    rerender(<svg><WorldMapGeometry pieces={[]} rooms={[]} clipId="test" clipped imageAvailable showBounds={false} imageError={vi.fn()} /></svg>);
     expect(container.querySelectorAll("image")).toHaveLength(0);
     const unrelated: WorldPiece[] = [{ sceneId: "other", ownerSceneId: "other", region: "Tut", cellIndex: pieces[0]?.cellIndex ?? 0 }];
     expect(markerInMapPieces(marker, room, unrelated)).toBe(false);

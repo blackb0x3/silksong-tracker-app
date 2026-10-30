@@ -10,11 +10,11 @@ import { useMarkerOverlapDiameter } from "../hooks/useMarkerOverlapDiameter";
 export type { PlacedMarker } from "../lib/atlasMarkerGroups";
 export type PlacedRoom = { localId: string; x: number; y: number; width: number; height: number; region: string };
 
-/** Panning changes the SVG viewBox, not the underlying artwork or scene targets. */
-export const WorldMapGeometry = memo(function WorldMapGeometry({ pieces, rooms, clipId, clipped, imageAvailable, showBounds, selectedId, selectScene, imageError }: {
+/** Panning changes the SVG viewBox, not the underlying artwork or bounds. */
+export const WorldMapGeometry = memo(function WorldMapGeometry({ pieces, rooms, clipId, clipped, imageAvailable, showBounds, imageError }: {
   pieces: WorldPiece[]; rooms: PlacedRoom[]; clipId: string; clipped: boolean;
-  imageAvailable: boolean; showBounds: boolean; selectedId: string | null;
-  selectScene: (id: string) => void; imageError: () => void;
+  imageAvailable: boolean; showBounds: boolean;
+  imageError: () => void;
 }) {
   return <g className="world-map-geometry">
     <defs><clipPath id={clipId}>{pieces.map((piece, i) => { const cell = worldAtlas.cells[piece.cellIndex]; return cell ? <rect key={i} x={cell.x} y={cell.y} width={cell.width} height={cell.height} /> : null; })}</clipPath></defs>
@@ -24,14 +24,14 @@ export const WorldMapGeometry = memo(function WorldMapGeometry({ pieces, rooms, 
         <image href={worldAtlasImageUrl ?? undefined} width={worldAtlas.sheetWidth} height={worldAtlas.sheetHeight} onError={imageError} />
       </svg> : null;
     })}
-    {rooms.map(room => <g key={room.localId} role="button" tabIndex={0} aria-label={`Select ${sceneDisplayName(room.localId)}`} onClick={() => selectScene(room.localId)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectScene(room.localId); } }}>
-      <rect clipPath={clipped ? `url(#${clipId})` : undefined} x={room.x} y={room.y} width={Math.max(room.width, 3)} height={Math.max(room.height, 3)} className={`world-scene-hit ${showBounds || !imageAvailable ? "show-bounds" : ""} ${selectedId === room.localId ? "selected" : ""}`} />
+    {(showBounds || !imageAvailable) && rooms.map(room => <g key={room.localId} aria-hidden="true" pointerEvents="none">
+      <rect clipPath={clipped ? `url(#${clipId})` : undefined} x={room.x} y={room.y} width={Math.max(room.width, 3)} height={Math.max(room.height, 3)} className="world-scene-bound" />
       <title>{sceneDisplayName(room.localId)}</title>
     </g>)}
   </g>;
 });
 
-/** Shared scene/world hit targets. Counts describe filtered visible locations,
+/** World item hit targets. Counts describe filtered visible locations,
  * and a mixed group can never inherit one completed member's green tick. */
 export const WorldMapMarkers = memo(function WorldMapMarkers({ markers, progress, selectMarker }: {
   markers: PlacedMarker[]; progress: SavedProgress | null;

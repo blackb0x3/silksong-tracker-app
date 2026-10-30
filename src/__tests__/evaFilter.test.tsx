@@ -50,16 +50,12 @@ it("edits legacy crest aliases into independent type choices without changing ot
   expect(markerTypeEnabled("map-type.eva", toggleMarkerType("map-type.eva", changed))).toBe(true);
 });
 
-it.each(["scene", "world"])("keeps Eva unticked after preference reload and hides its collected %s markers and accessible entries", mode => {
+it("keeps Eva unticked after preference reload and hides its collected markers and accessible entries", () => {
   let saved = defaults;
   const changed = (value: UiPreferences) => { saved = uiPreferencesSchema.parse(JSON.parse(JSON.stringify(value))); };
   const app = (initial: UiPreferences) => <Preferences initial={initial} changed={changed}><RoomMap target={{ sceneId: "Weave_10", itemId: "item.crests.hunter-crest-upgrade-1" }} /></Preferences>;
   const view = render(app(defaults));
-  const switchMode = () => {
-    if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
-  };
-  switchMode();
-  const listName = mode === "world" ? "Accessible atlas marker list" : "Accessible marker list";
+  const listName = "Accessible atlas marker list";
   const openList = () => {
     const list = screen.getByText(listName).closest("details")!;
     list.open = true;
@@ -67,7 +63,7 @@ it.each(["scene", "world"])("keeps Eva unticked after preference reload and hide
     return list;
   };
   expect(within(openList()).getByRole("button", { name: /Hunter Crest Upgrade #1.*Completed/ })).toBeInTheDocument();
-  const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Weave_10 scene coordinate diagram" });
+  const canvas = screen.getByRole("group", { name: "Pharloom geographical atlas" });
   const markerCount = canvas.querySelectorAll(".room-marker").length;
   const eva = screen.getByRole("checkbox", { name: /What Eva gives/ });
   fireEvent.click(eva);
@@ -77,7 +73,6 @@ it.each(["scene", "world"])("keeps Eva unticked after preference reload and hide
   expect(screen.queryByRole("button", { name: /Hunter Crest Upgrade #1.*Completed/ })).not.toBeInTheDocument();
   view.unmount();
   render(app(saved));
-  switchMode();
   expect(screen.getByRole("checkbox", { name: /What Eva gives/ })).not.toBeChecked();
   expect(screen.getByRole("checkbox", { name: /^Crests/ })).toBeChecked();
   fireEvent.click(screen.getByRole("checkbox", { name: /What Eva gives/ }));

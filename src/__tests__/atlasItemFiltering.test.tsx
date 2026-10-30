@@ -40,18 +40,16 @@ function Application({ unlocked }: { unlocked: boolean }) {
 }
 
 it.each([
-  { mode: "scene", unlocked: false }, { mode: "world", unlocked: false },
-  { mode: "scene", unlocked: true }, { mode: "world", unlocked: true },
-])("filters only item markers in $mode with unlocked=$unlocked", ({ mode, unlocked }) => {
+  { mode: "world", unlocked: false },
+  { mode: "world", unlocked: true },
+])("filters only item markers in $mode with unlocked=$unlocked", ({ unlocked }) => {
   render(<Application unlocked={unlocked} />);
   fireEvent.change(screen.getByRole("combobox", { name: "Map group" }), { target: { value: "Moss Grotto" } });
-  if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
-  const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
+  const canvas = screen.getByRole("group", { name: "Pharloom geographical atlas" });
   const input = screen.getByRole<HTMLInputElement>("searchbox", { name: "Find item" });
   const images = [...canvas.querySelectorAll(".world-map-geometry image,.scene-map-art image")];
   expect(images.length).toBeGreaterThan(0);
-  const bounds = [...canvas.querySelectorAll(".world-scene-hit,.scene-bounds")];
-  const scenes = within(screen.getByRole("navigation", { name: "Scenes" })).getAllByRole("button").map(button => button.textContent);
+  const bounds = [...canvas.querySelectorAll(".world-scene-bound")];
   const types = screen.getByRole("region", { name: "Map item types" });
   const typeNames = [...types.querySelectorAll(".map-type-name")].map(name => name.textContent);
   const allMarkerCount = canvas.querySelectorAll(".room-marker").length;
@@ -60,8 +58,8 @@ it.each([
     expect(screen.getByRole("searchbox", { name: "Find item" })).toBe(input);
     expect(canvas.isConnected).toBe(true);
     expect([...canvas.querySelectorAll(".world-map-geometry image,.scene-map-art image")]).toEqual(images);
-    expect([...canvas.querySelectorAll(".world-scene-hit,.scene-bounds")]).toEqual(bounds);
-    expect(within(screen.getByRole("navigation", { name: "Scenes" })).getAllByRole("button").map(button => button.textContent)).toEqual(scenes);
+    expect([...canvas.querySelectorAll(".world-scene-bound")]).toEqual(bounds);
+    expect(screen.queryByRole("navigation", { name: "Scenes" })).not.toBeInTheDocument();
     expect([...types.querySelectorAll(".map-type-name")].map(name => name.textContent)).toEqual(typeNames);
     expect(screen.getByRole("combobox", { name: "Map group" })).toHaveValue("Moss Grotto");
   };
@@ -73,7 +71,7 @@ it.each([
   expect(canvas.querySelectorAll(".room-marker")).toHaveLength(1);
   const counts = [...types.querySelectorAll(".map-type-count")].reduce((total, count) => total + Number(count.textContent), 0);
   expect(counts).toBe(1);
-  const summary = screen.getByText(mode === "world" ? "Accessible atlas marker list" : "Accessible marker list");
+  const summary = screen.getByText("Accessible atlas marker list");
   const list = summary.closest("details")!;
   list.open = true;
   fireEvent(list, new Event("toggle"));
@@ -85,7 +83,7 @@ it.each([
     expect(input).toHaveFocus();
     expect(canvas.querySelectorAll(".room-marker")).toHaveLength(0);
     expect([...types.querySelectorAll(".map-type-count")].every(count => count.textContent === "0")).toBe(true);
-    expect(screen.queryByText(mode === "world" ? "Accessible atlas marker list" : "Accessible marker list")).not.toBeInTheDocument();
+    expect(screen.queryByText("Accessible atlas marker list")).not.toBeInTheDocument();
   }
   fireEvent.change(input, { target: { value: "" } });
   assertGeometry();

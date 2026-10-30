@@ -38,7 +38,7 @@ export function AppMainLayout() {
       <div className="tab-content" aria-labelledby="app-page-title">
         {!snapshot?.selection && <TrackingPanel />}
         {tab === "Progress" && <CompletionTracker showLocation={showLocation} />}
-        {tab === "Room atlas" && <RoomMap key={mapTarget?.sceneId ?? "atlas"} target={mapTarget} />}
+        {tab === "Room atlas" && <RoomMap target={mapTarget} />}
         {tab === "Save data" && <SaveInspection />}
         {tab === "Help" && <SaveHelp />}
       </div>

@@ -1,7 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
-import { roomAtlas } from "../lib/roomAtlas";
 import { worldAtlas } from "../lib/worldAtlas";
 import type * as WorldAtlasModule from "../lib/worldAtlas";
 import { RoomMap } from "../components/RoomMap";
@@ -24,12 +23,11 @@ function Preferences({ children, changed, initial = defaults }: { children: Reac
 it("toggles whole versus saved unlocked map without leaking visited-but-unowned rooms or marker counts", () => {
   const changed = vi.fn();
   const { rerender } = render(<Preferences changed={changed}><RoomMap target={{ sceneId: "Tut_02", itemId: "item.mossberries.mossberry-1" }} /></Preferences>);
-  expect(screen.getByRole("group", { name: "Tut_02 scene coordinate diagram" })).toBeInTheDocument();
+  expect(screen.getByRole("group", { name: "Pharloom geographical atlas" })).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "Map coverage" }), { target: { value: "unlocked" } });
-  expect(screen.queryByRole("group", { name: "Tut_02 scene coordinate diagram" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Mossberry #1: unknown" })).not.toBeInTheDocument();
   expect(screen.queryByRole("checkbox", { name: /Mossberries/ })).not.toBeInTheDocument();
   expect(changed).toHaveBeenLastCalledWith(expect.objectContaining({ mapUnlockedOnly: true }));
-  fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
   const world = screen.getByRole("group", { name: "Pharloom geographical atlas" });
   expect(within(world).queryByRole("button", { name: /Select Moss Grotto/ })).not.toBeInTheDocument();
   if (!progress.mapReveal) throw new Error("Expected test map state");
@@ -46,13 +44,12 @@ it("toggles whole versus saved unlocked map without leaking visited-but-unowned 
 it("whole map ignores persisted visited/spoiler restrictions while unlocked coverage remains save-gated", () => {
   const initial = { ...defaults, spoilers: false, mapVisitedOnly: true, mapUnlockedOnly: true };
   render(<Preferences initial={initial} changed={vi.fn()}><RoomMap /></Preferences>);
-  fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
   const atlas = () => screen.getByRole("group", { name: "Pharloom geographical atlas" });
   const initialImages = atlas().querySelectorAll(".world-map-geometry image").length;
   expect(initialImages).toBeLessThan(worldAtlas.pieces.length);
   fireEvent.change(screen.getByRole("combobox", { name: "Map coverage" }), { target: { value: "whole" } });
   expect(atlas().querySelectorAll(".world-map-geometry image")).toHaveLength(worldAtlas.pieces.length);
-  expect(within(screen.getByRole("navigation", { name: "Scenes" })).getAllByRole("button")).toHaveLength(roomAtlas.rooms.length);
+  expect(screen.queryByRole("navigation", { name: "Scenes" })).not.toBeInTheDocument();
   expect(screen.getByRole("checkbox", { name: "Visited rooms only" })).toBeDisabled();
   expect(screen.queryByRole("checkbox", { name: "Reveal uncollected markers" })).not.toBeInTheDocument();
   expect(within(atlas()).getByRole("button", { name: "Mossberry #1: unknown" })).toBeInTheDocument();

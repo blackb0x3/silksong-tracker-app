@@ -40,11 +40,10 @@ function Application({ initial = defaults, changed = () => {} }: { initial?: UiP
   } }}><RoomMap target={{ sceneId: "Belltown", itemId: "item.mask-shards.mask-shard-18" }} /></preferences.Provider>;
 }
 
-it.each(["scene", "world"])("hides only collected rewards in %s while preserving geometry, filters and unknown choices", mode => {
+it("hides only collected rewards while preserving geometry, filters and unknown choices", () => {
   const changed = vi.fn();
   render(<Application changed={changed} />);
-  if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
-  const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Belltown scene coordinate diagram" });
+  const canvas = screen.getByRole("group", { name: "Pharloom geographical atlas" });
   const geometry = [...canvas.querySelectorAll(".world-map-geometry,.scene-map-art,.scene-bounds")];
   const types = screen.getByRole("region", { name: "Map item types" });
   const typeNames = [...types.querySelectorAll(".map-type-name")].map(node => node.textContent);
@@ -64,7 +63,7 @@ it.each(["scene", "world"])("hides only collected rewards in %s while preserving
   fireEvent.click(screen.getByRole("button", { name: "2 overlapping locations: 0 completed, 1 missing, 1 unknown" }));
   expect(within(screen.getByRole("list", { name: "Overlapping locations" })).queryByRole("button", { name: /Completed/ })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Close location preview" }));
-  const summary = screen.getByText(mode === "world" ? "Accessible atlas marker list" : "Accessible marker list");
+  const summary = screen.getByText("Accessible atlas marker list");
   const list = summary.closest("details")!;
   list.open = true;
   fireEvent(list, new Event("toggle"));

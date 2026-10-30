@@ -1,8 +1,10 @@
-# Individual scene maps
+# Atlas rendering and private artwork
 
-The Room Atlas can render the installed game's map drawings for an individual scene, using the same sprite sheet and factual placements as the full Pharloom atlas. Room labels include a readable map-group name and the stable scene ID. A map-group label is not presented as an official name for an otherwise unnamed room.
+The Atlas renders the full Pharloom map as one world assembled from its factual sprite-cell placements. Individual-room rendering, scene lists, room selection buttons and the map-view switch were removed on 30 October 2026. Scene dimensions, labels, world transforms and piece ownership remain in use for accurate geometry, filters, marker placement and details; they are not navigable room views.
 
-Fit/reset includes all mapped subparts, even when a drawing extends outside the compass box. The scene view preserves existing canonical markers and pan, zoom, reset, keyboard, fullscreen and bounds controls. Drawing placement is converted from map coordinates into the existing local scene coordinate system: X and downward map Y scale separately by the exact room map box. The marker layer still flips the game's upward Y. Missing map drawings and zero-size/unknown map boxes fall back explicitly to measured scene bounds; no room outline is invented.
+Progress-to-location links focus the item's verified world point. Existing world viewport preferences are retained. Legacy individual-scene viewports are converted to that scene's world bounds once preferences load, then saved through the existing preference store as `world.pharloom`. If no placement exists, the world extent is used; an explicitly requested item without world coordinates is reported as unavailable instead of drawing an invented room.
+
+The optional bounds overlay is noninteractive and does not create room buttons or keyboard stops. Pan, zoom, reset, fullscreen, map coverage, group filters, marker groups, completion indicators and Show collected items remain available. Fit/reset shows the full world.
 
 ## Private artwork preparation
 
@@ -25,22 +27,22 @@ Pinned reference: [betorzdev/pharloom-calculator](https://github.com/betorzdev/p
 
 - `tools/extract-map.py` is MIT-licensed code. The helper fetches it by revision and verifies SHA-256 `c7473d2264c9241ef261f89fd146dc3e960f933eac6127b2d7e12a702a097621` before execution. It adapts the asset-layout folder and removes only the unrelated upstream pin-edit migration step.
 - Its supplemental `kb/data/game/pickups.json` supplies factual scene/door measurements for a few pins. SHA-256: `ea7244eeec53129e548555ae19dff316fe45e3b0c2e0d5d79b85427e3b277386`.
-- Original renderer and local-coordinate transformation live in `src/components/SceneMapLayer.tsx` and `src/lib/sceneMap.ts`. Source drawing placement and compass mapping were checked against `js/map.js` and `js/rooms.js`. No upstream application renderer was copied.
+- The world sprite renderer and local-to-world marker transformation live in `src/components/WorldMapLayers.tsx` and `src/lib/worldAtlas.ts`. Source drawing placement and compass mapping were checked against `js/map.js` and `js/rooms.js`. No upstream application renderer was copied.
 - [The upstream credits](https://github.com/betorzdev/pharloom-calculator/blob/ebcc2e9bda3c84ba3529d982d429a724b94597eb/README.md#credits) explicitly distinguish MIT code from Team Cherry game artwork. The latter is not covered by this project's MIT license. Source code notice is retained in `THIRD_PARTY_NOTICES.txt`.
 
-The read-only extraction on 24 October 2026 produced metadata byte-for-byte identical to the pinned source, not merely visually similar: SHA-256 `980a2bdd0832264c484f6414fc6adefae3e33f74c7cef449164975ec0dd2663d`. It contains 746 pieces, 1,047 sprite drawings, 827 map boxes, 32 groups and 104 source pins. These counts describe source metadata, not the app's verified collectible coverage. The private HD sprite sheet is 4,096 × 3,162 pixels, 2,628,746 bytes, SHA-256 `2a4eaa6fcff1efddc9d98488970f50c8eb8290e998208169031b66d6e9503ad2`. It is shared by both views, with no duplicated per-scene images.
+The read-only extraction on 24 October 2026 produced metadata byte-for-byte identical to the pinned source, not merely visually similar: SHA-256 `980a2bdd0832264c484f6414fc6adefae3e33f74c7cef449164975ec0dd2663d`. It contains 746 pieces, 1,047 sprite drawings, 827 map boxes, 32 groups and 104 source pins. These counts describe source metadata, not the app's verified collectible coverage. The private HD sprite sheet is 4,096 × 3,162 pixels, 2,628,746 bytes, SHA-256 `2a4eaa6fcff1efddc9d98488970f50c8eb8290e998208169031b66d6e9503ad2`. One sheet supplies the world map, with no duplicated per-scene images.
 
 The existing 565 scene dimensions remain independent measured game-space bounds. The baseline atlas does not automatically simulate Act 3 variants, mapped subroom visibility, ownership or moving map groups. See [world atlas](world-atlas.md) for its display scope.
 
 ## Verification
 
-- Four scene regressions cover exact crop transforms, fitting outlying map subparts, a real registered Moss Grotto scene/marker alignment, image-load error reporting, readable fallback labels and unavailable geometry. All content is synthetic or already attributed numeric metadata; tests do not access the real game.
+- World-only regressions cover removed scene controls, noninteractive bounds, exact jigsaw crops, image-load error reporting, world target navigation, asynchronously loaded legacy preferences and unavailable geometry. Existing marker, filter, reveal, focus and fullscreen tests exercise the retained world view. Tests use synthetic or already attributed metadata, not a real game.
 - Four preparation regressions use temporary synthetic files: matching-registry output, unchanged input game files, refusing mismatched geometry, preserving existing different artwork, and bounded platform adaptation.
 - Run `npx vitest run src/__tests__/sceneMap.test.tsx` and `python -m unittest discover -s scripts -p test_prepare_local_map.py`.
 
 ## Overlapping locations
 
-Scene and world views share one marker layer. Visible markers with overlapping
+The world map uses one marker layer. Visible markers with overlapping
 hit targets show a count at an existing source position. Hit targets are at least
 18 CSS pixels across and expand with larger zoomed-in markers; see
 [marker sizing](atlas-marker-sizing.md). A green count
@@ -107,7 +109,7 @@ contains private artwork. This is browser presentation verification, not native
 Tauri/WebView compatibility or public-package validation. The existing Vite
 large-chunk warning remains; no new runtime assets or dependencies were added.
 
-The final Chromium run passed scene/world selection, selected/hovered collected
+The final Chromium run passed world selection, selected/hovered collected
 background equality, missing-row contrast, 390×844 dock clearance, Full details
 focus return and Escape, desktop fullscreen, 390×650 fullscreen bounds, and a
 28-location unknown group selected by keyboard. Its last row, Full details and
@@ -126,4 +128,4 @@ Visible counts, overlap groups, their chooser entries and accessible marker list
 
 Regression coverage uses a synthetic Bellhart group with completed, missing and unknown rewards in both map modes, plus legacy preference defaults, malformed payload rejection and persistence round trips. Tests never edit real game saves or app preferences.
 
-A synthetic-IPC Chromium check exercised the toggle in scene/world views at 1100px and 640px, reloaded the persisted hidden choice, and used Space to toggle it in fullscreen. Collected markers disappeared, missing markers stayed selectable, geometry/type choices stayed present, and no page errors occurred. This is browser verification, not native desktop certification.
+A synthetic-IPC Chromium check exercised the toggle in world views at 1100px and 640px, reloaded the persisted hidden choice, and used Space to toggle it in fullscreen. Collected markers disappeared, missing markers stayed selectable, geometry/type choices stayed present, and no page errors occurred. This is browser verification, not native desktop certification.

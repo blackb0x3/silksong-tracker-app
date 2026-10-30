@@ -52,7 +52,6 @@ function enterText(input: HTMLInputElement, text: string) {
 }
 it("keeps the same focused atlas search input through query and snapshot updates", () => {
   const view = render(<Preferences><revisionContext.Provider value={1}><RoomMap /></revisionContext.Provider></Preferences>);
-  fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
   const input = screen.getByRole<HTMLInputElement>("searchbox");
   input.focus();
   enterText(input, "zzzz");

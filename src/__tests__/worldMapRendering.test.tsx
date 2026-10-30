@@ -10,7 +10,7 @@ const progress: SavedProgress = { gameVersion: "1.0.30000", summary: { completio
 const rooms = roomAtlas.rooms.filter(room => room.id === "Tut_02" || room.id === "Tut_01");
 
 it("pans and zooms without rewriting static marker or artwork subtrees", () => {
-  const { container } = render(<WorldMap rooms={rooms} selectedId={null} onSelect={vi.fn()} progress={progress} filters={filters} categories={[]} showBounds={false} />);
+  const { container } = render(<WorldMap rooms={rooms} progress={progress} filters={filters} categories={[]} showBounds={false} />);
   const map = screen.getByRole("group", { name: "Pharloom geographical atlas" });
   const geometry = container.querySelector(".world-map-geometry")!;
   const markers = container.querySelector(".world-map-markers")!;
@@ -28,20 +28,19 @@ it("pans and zooms without rewriting static marker or artwork subtrees", () => {
   observer.disconnect();
 });
 
-it("fits an explicitly selected scene without replacing the viewport or resetting subsequent pans", () => {
-  const select = vi.fn();
-  const props = { rooms, onSelect: select, progress, filters, categories: [], showBounds: false };
-  const { rerender } = render(<WorldMap {...props} selectedId={null} />);
+it("focuses an explicitly requested item without replacing the viewport or resetting subsequent pans", () => {
+  const props = { rooms, progress, filters, categories: [], showBounds: false };
+  const { rerender } = render(<WorldMap {...props} target={null} />);
   const map = screen.getByRole("group", { name: "Pharloom geographical atlas" });
   const wholeView = map.getAttribute("viewBox");
-  rerender(<WorldMap {...props} selectedId="Tut_02" />);
+  rerender(<WorldMap {...props} target={{ sceneId: "Tut_02", itemId: "item.mossberries.mossberry-1" }} />);
   expect(screen.getByRole("group", { name: "Pharloom geographical atlas" })).toBe(map);
   expect(map.getAttribute("viewBox")).not.toBe(wholeView);
   fireEvent.keyDown(map, { key: "ArrowRight" });
   const panned = map.getAttribute("viewBox");
-  rerender(<WorldMap {...props} selectedId="Tut_02" filters={{ ...filters, query: "Mossberry" }} />);
+  rerender(<WorldMap {...props} target={{ sceneId: "Tut_02", itemId: "item.mossberries.mossberry-1" }} filters={{ ...filters, query: "Mossberry" }} />);
   expect(map.getAttribute("viewBox")).toBe(panned);
-  rerender(<WorldMap {...props} selectedId={null} />);
+  rerender(<WorldMap {...props} target={null} />);
   expect(map.getAttribute("viewBox")).toBe(panned);
 });
 

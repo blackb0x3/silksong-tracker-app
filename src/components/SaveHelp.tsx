@@ -19,7 +19,7 @@ export function SaveHelp() {
     <p>Choose your Steam account and save slot through <strong>Save settings</strong> in the bottom status strip. The tracker remembers your choice and reads changes after Silksong writes them to disk.</p>
     <ol className="help-steps">
       <li><strong>Progress</strong><span>Browse saved collection goals, wishes and journal records. Search and filter without changing your game save.</span></li>
-      <li><strong>Atlas</strong><span>Explore the full Pharloom map or individual scenes. Whole map shows supported geography; Unlocked sections uses saved map purchases and reveal records.</span></li>
+      <li><strong>Atlas</strong><span>Explore the full Pharloom map. Whole map shows supported geography; Unlocked sections uses saved map purchases and reveal records.</span></li>
       <li><strong>Location details</strong><span>Select any icon to read its location information. Linked items also show supported saved status and acquisition guidance.</span></li>
     </ol>
     <h3>Custom data & file inspection</h3>

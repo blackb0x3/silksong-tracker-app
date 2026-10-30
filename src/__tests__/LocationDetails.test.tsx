@@ -34,9 +34,8 @@ const target = { sceneId: "Tut_02", itemId: linked.itemId! };
 
 // A whole region has several locations sharing a label. Select this fixture's
 // recorded point rather than relying on the removed scene-search narrowing.
-function locationIcon(canvas: HTMLElement, marker: AtlasMarker, mode: string) {
+function locationIcon(canvas: HTMLElement, marker: AtlasMarker) {
   const matches = within(canvas).getAllByRole("button", { name: `${marker.label}: unknown` });
-  if (mode === "scene") return matches[0]!;
   const room = roomAtlas.rooms.find(room => room.id === marker.sceneId)!;
   const point = worldPoint(marker, room)!;
   const match = matches.find(button => {
@@ -52,8 +51,8 @@ describe("map location details", () => {
   it("navigates linked previews to their canonical Progress target while unlinked previews retain details", () => {
     const showProgress = vi.fn();
     render(<AppNavigationContext.Provider value={{ showProgress, showLocation: vi.fn(), progressTarget: null, clearProgressTarget: vi.fn() }}><RoomMap target={target} /></AppNavigationContext.Provider>);
-    const canvas = screen.getByRole("group", { name: "Tut_02 scene coordinate diagram" });
-    fireEvent.click(within(canvas).getByRole("button", { name: `${unlinked.label}: unknown` }));
+    const canvas = screen.getByRole("group", { name: "Pharloom geographical atlas" });
+    fireEvent.click(locationIcon(canvas, unlinked));
     let preview = screen.getByRole("region", { name: unlinked.label });
     expect(within(preview).queryByRole("button", { name: "View in Progress" })).not.toBeInTheDocument();
     expect(within(preview).getByRole("button", { name: "Full details" })).toBeInTheDocument();
@@ -65,13 +64,12 @@ describe("map location details", () => {
     expect(screen.queryByRole("region", { name: linked.label })).not.toBeInTheDocument();
   });
 
-  it.each(["scene", "world"])("opens both linked and unlinked %s icons directly, restoring SVG focus", mode => {
+  it("opens both linked and unlinked icons directly, restoring SVG focus", () => {
     render(<RoomMap target={target} />);
     fireEvent.change(screen.getByRole("combobox", { name: "Map group" }), { target: { value: "Moss Grotto" } });
-    if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
-    const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
+    const canvas = screen.getByRole("group", { name: "Pharloom geographical atlas" });
     for (const marker of [unlinked, linked]) {
-      const icon = locationIcon(canvas, marker, mode);
+      const icon = locationIcon(canvas, marker);
       icon.focus();
       fireEvent.click(icon);
       const preview = screen.getByRole("region", { name: marker.label });
@@ -96,23 +94,22 @@ describe("map location details", () => {
       expect(icon).toHaveFocus();
     }
   }, 20000);
-  it.each(["scene", "world"])("opens %s keyboard icons and accessible list entries without navigating away", mode => {
+  it("opens keyboard icons and accessible list entries without navigating away", () => {
     render(<RoomMap target={target} />);
     fireEvent.change(screen.getByRole("combobox", { name: "Map group" }), { target: { value: "Moss Grotto" } });
-    if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
-    const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
-    const icon = locationIcon(canvas, unlinked, mode);
+    const canvas = screen.getByRole("group", { name: "Pharloom geographical atlas" });
+    const icon = locationIcon(canvas, unlinked);
     icon.focus();
     fireEvent.keyDown(icon, { key: " " });
     const preview = screen.getByRole("region", { name: unlinked.label });
     fireEvent.keyDown(preview, { key: "Escape" });
     expect(screen.queryByRole("region", { name: unlinked.label })).not.toBeInTheDocument();
     expect(icon).toHaveFocus();
-    const summary = screen.getByText(mode === "world" ? "Accessible atlas marker list" : "Accessible marker list");
+    const summary = screen.getByText("Accessible atlas marker list");
     const list = summary.closest("details")!;
     list.open = true;
     fireEvent(list, new Event("toggle"));
-    const button = within(list).getByRole("button", { name: mode === "world" ? `${unlinked.label} — Unknown — Moss Grotto · Tut_02` : `${unlinked.label} — Unknown` });
+    const button = within(list).getByRole("button", { name: `${unlinked.label} — Unknown — Moss Grotto · Tut_02` });
     button.focus();
     fireEvent.click(button);
     expect(screen.getByRole("region", { name: unlinked.label })).toBeInTheDocument();
@@ -121,7 +118,7 @@ describe("map location details", () => {
   }, 20000);
   it("closes filtered details and does not reopen them when the filter is restored", () => {
     const view = render(<preferences.Provider value={defaults}><RoomMap target={target} /></preferences.Provider>);
-    fireEvent.click(screen.getByRole("button", { name: `${unlinked.label}: unknown` }));
+    fireEvent.click(locationIcon(screen.getByRole("group", { name: "Pharloom geographical atlas" }), unlinked));
     expect(screen.getByRole("region", { name: unlinked.label })).toBeInTheDocument();
     view.rerender(<preferences.Provider value={{ ...defaults, mapCategories: ["category.none"] }}><RoomMap target={target} /></preferences.Provider>);
     expect(screen.queryByRole("region", { name: unlinked.label })).not.toBeInTheDocument();
@@ -132,7 +129,7 @@ describe("map location details", () => {
   it("closes details when the selected save generation changes", () => {
     const snapshot = trackingSnapshotSchema.parse(empty);
     const view = render(<tracking.Provider value={snapshot}><RoomMap target={target} /></tracking.Provider>);
-    fireEvent.click(screen.getByRole("button", { name: `${unlinked.label}: unknown` }));
+    fireEvent.click(locationIcon(screen.getByRole("group", { name: "Pharloom geographical atlas" }), unlinked));
     expect(screen.getByRole("region", { name: unlinked.label })).toBeInTheDocument();
     view.rerender(<tracking.Provider value={{ ...snapshot, generation: snapshot.generation + 1 }}><RoomMap target={target} /></tracking.Provider>);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

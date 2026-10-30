@@ -17,7 +17,7 @@ the item's identity. Overlapping locations continue to show a count and open the
 existing chooser; one member's icon never represents an entire group. A failed
 item-image load uses the bundled generic image while preserving its named target.
 
-The images scale with the marker radius in both scene and world views. Tiny
+The images scale with the marker radius in the world view. Tiny
 zoomed-out markers are intentionally overview indicators; the palette key and
 accessible location lists remain available for identification. Transparent hit
 circles retain a usable pointer target independently of the visual circle size.

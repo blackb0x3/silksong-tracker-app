@@ -2,7 +2,7 @@
 
 An offline Silksong desktop companion built with Tauri 2, React, TypeScript, and
 Rust. It remembers a Windows Steam save slot, refreshes persisted progress, and
-provides completion guidance with shared filters and scene/world atlas views.
+provides completion guidance with shared filters and a full-world Pharloom atlas.
 Map geometry and factual metadata are bundled; optional game artwork is prepared
 locally for personal builds and is not distributed by this repository.
 
