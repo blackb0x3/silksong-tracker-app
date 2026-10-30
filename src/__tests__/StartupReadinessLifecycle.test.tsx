@@ -16,7 +16,7 @@ vi.mock("../lib/saveDiscoveryStore", () => {
 afterEach(() => vi.useRealTimers());
 it("reports only after layout frames and cancels StrictMode's obsolete frame", async () => {
   vi.useFakeTimers();
-  vi.mocked(useUiPreferences).mockReturnValue({ loaded: true, error: false, value: { version: 1, section: "Main Progress", acts: [], status: "all", spoilers: false, mapViewport: null, mapVisitedOnly: false, mapUnlockedOnly: false, mapCategories: [] }, update: vi.fn() });
+  vi.mocked(useUiPreferences).mockReturnValue({ loaded: true, error: false, value: { version: 1, section: "Main Progress", acts: [], status: "all", spoilers: false, mapViewport: null, mapVisitedOnly: false, mapUnlockedOnly: false, mapShowCollected: true, mapCategories: [] }, update: vi.fn() });
   vi.mocked(useTrackingSnapshot).mockReturnValue({ snapshot: trackingSnapshotSchema.parse(fixture), unavailable: false });
   const report = vi.fn();
   const view = render(<StrictMode><StartupReadiness report={report} /></StrictMode>);

@@ -1,5 +1,5 @@
 import { getUiPreferences, setUiPreferences, type UiPreferences } from "./ipc";
-const defaults: UiPreferences = { version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: false, mapViewport: null, mapVisitedOnly: false, mapUnlockedOnly: false, mapCategories: [] };
+const defaults: UiPreferences = { version: 1, section: "Main Progress", acts: ["1", "2", "3"], status: "all", spoilers: false, mapViewport: null, mapVisitedOnly: false, mapUnlockedOnly: false, mapShowCollected: true, mapCategories: [] };
 export function createUiPreferenceStore() {
   let state = { value: defaults, error: false, loaded: false };
   let initialized = false;

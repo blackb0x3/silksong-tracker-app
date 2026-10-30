@@ -4,17 +4,16 @@ import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from
 import { useUiPreferences } from "../hooks/useUiPreferences";
 import { MapViewport } from "./MapViewport";
 import { AtlasLocationCallout } from "./AtlasLocationCallout";
-import { fitRoom, roomAtlas, visibleMarker, type AtlasRoom } from "../lib/roomAtlas";
+import { fitRoom, roomAtlas, visibleMarker, type AtlasRoom, type AtlasFilters } from "../lib/roomAtlas";
 import { markerInMapPieces } from "../lib/mapReveal";
 import { fitWorldRoom, worldAtlas, worldAtlasImageUrl, worldExtent, worldPoint, worldRoom, type WorldPiece } from "../lib/worldAtlas";
 import { markerChoiceLabel, markerStatusLabel } from "../lib/atlasMarkerGroups";
 import { sceneDisplayName } from "../lib/sceneMap";
 import type { SavedProgress } from "../lib/ipc";
-import type { ProgressFilters } from "../lib/progressSelectors";
 
 export function WorldMap({ rooms, selectedId, onSelect, progress, filters, categories, showBounds, pieces: unlockedPieces, toolbar, palette }: {
   rooms: AtlasRoom[]; selectedId: string | null; onSelect: (sceneId: string) => void; progress: SavedProgress | null;
-  filters: ProgressFilters; categories: string[]; showBounds: boolean; pieces?: WorldPiece[] | undefined; toolbar?: ReactNode; palette?: ReactNode;
+  filters: AtlasFilters; categories: string[]; showBounds: boolean; pieces?: WorldPiece[] | undefined; toolbar?: ReactNode; palette?: ReactNode;
 }) {
   const { value: preferences, update, loaded } = useUiPreferences();
   const [view, setView] = useState(() => {

@@ -185,6 +185,7 @@ export const uiPreferencesSchema = z.strictObject({
   status: z.enum(["all", "yes", "no", "unknown"]), spoilers: z.boolean(),
   mapViewport: z.strictObject({ sceneId: z.string().min(1).max(128), x: z.number().finite().min(-1000000).max(1000000), y: z.number().finite().min(-1000000).max(1000000), width: z.number().finite().positive().max(1000000), height: z.number().finite().positive().max(1000000) }).nullable().default(null),
   mapUnlockedOnly: z.boolean().default(false),
+  mapShowCollected: z.boolean().default(true),
   mapVisitedOnly: z.boolean(), mapCategories: z.array(contentIdSchema).max(100).refine(values => new Set(values).size === values.length),
 });
 export type UiPreferences = z.infer<typeof uiPreferencesSchema>;

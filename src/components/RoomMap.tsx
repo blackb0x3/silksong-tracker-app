@@ -40,7 +40,7 @@ function RoomCanvas({ room, spoilers, status, acts, query, showBounds, pieces, t
   const clipId = useId();
   const cells = sceneMapCells(room, pieces);
   const records = roomAtlas.locations.filter(marker => marker.sceneId === room.id);
-  const markers = records.filter(marker => inBounds(marker, room) && (!pieces || markerInMapPieces(marker, room, pieces)) && markerTypeVisible(marker, preferences.mapCategories) && visibleMarker(marker, progress, { spoilers, status, acts, query }));
+  const markers = records.filter(marker => inBounds(marker, room) && (!pieces || markerInMapPieces(marker, room, pieces)) && markerTypeVisible(marker, preferences.mapCategories) && visibleMarker(marker, progress, { spoilers, status, acts, query, showCollected: preferences.mapShowCollected }));
   const [artworkFailed, setArtworkFailed] = useState(false);
   const artworkAvailable = !artworkFailed && worldAtlasImageUrl !== null && cells.length > 0;
   const selected = markers.find(marker => marker.id === selectedId);
@@ -84,7 +84,7 @@ export function RoomMap({ target = null }: { target?: { sceneId: string; itemId:
   const countRooms = new Map(rooms.filter(room => mode === "world" || room.id === selected?.id).map(room => [room.id, room]));
   const countMarkers = roomAtlas.locations.filter(marker => {
     const room = countRooms.get(marker.sceneId);
-    return room && (!pieces || markerInMapPieces(marker, room, pieces)) && (mode === "world" ? worldPoint(marker, room) !== null : inBounds(marker, room)) && visibleMarker(marker, progress, { spoilers, status, acts, query });
+    return room && (!pieces || markerInMapPieces(marker, room, pieces)) && (mode === "world" ? worldPoint(marker, room) !== null : inBounds(marker, room)) && visibleMarker(marker, progress, { spoilers, status, acts, query, showCollected: preferences.mapShowCollected });
   });
   const toolbar = <AtlasControls>
     <label>Map coverage<select value={unlockedOnly ? "unlocked" : "whole"} onChange={event => update({ mapUnlockedOnly: event.target.value === "unlocked" })}><option value="whole">Whole map</option><option value="unlocked">Unlocked sections</option></select></label>
@@ -94,12 +94,13 @@ export function RoomMap({ target = null }: { target?: { sceneId: string; itemId:
   </AtlasControls>;
   const palette = <AtlasPalette>
     <div className="atlas-secondary-controls">
+      <label><input type="checkbox" checked={preferences.mapShowCollected} onChange={event => update({ mapShowCollected: event.target.checked })} />Show collected items</label>
       <label><input type="checkbox" checked={showBounds} onChange={event => setShowBounds(event.target.checked)} />Show scene bounds</label>
       <label><input type="checkbox" disabled={!unlockedOnly} checked={unlockedOnly && visitedOnly} onChange={event => update({ mapVisitedOnly: event.target.checked })} />Visited rooms only</label>
       <label>Status<select value={status} onChange={event => update({ status: event.target.value === "yes" || event.target.value === "no" || event.target.value === "unknown" ? event.target.value : "all" })}><option value="all">All</option><option value="yes">Collected</option><option value="no">Missing</option><option value="unknown">Unknown</option></select></label>
       <fieldset><legend>Linked item acts</legend>{(["1", "2", "3"] as const).map(act => <label key={act}><input type="checkbox" checked={acts.includes(act)} onChange={event => update({ acts: event.target.checked ? [...acts, act] : acts.filter(value => value !== act) })} />{act}</label>)}</fieldset>
     </div>
-    <MapCategoryFilters selection={preferences.mapCategories} markers={countMarkers} availableMarkers={availableMarkers} onChange={mapCategories => update({ mapCategories })} />
+    <MapCategoryFilters progress={progress} selection={preferences.mapCategories} markers={countMarkers} availableMarkers={availableMarkers} onChange={mapCategories => update({ mapCategories })} />
     <nav className="room-list" aria-label="Scenes"><h3>Scenes <span>({rooms.length})</span></h3>{rooms.map(room => <button key={room.id} aria-pressed={selected?.id === room.id} onClick={() => setSelectedId(room.id)}>{sceneDisplayName(room.id)}{visitedState(room.id, progress) === "yes" ? " ✓" : visitedState(room.id, progress) === "unknown" ? " ?" : ""}</button>)}</nav>
   </AtlasPalette>;
   return <section className="room-atlas" aria-label="Room atlas">
@@ -107,6 +108,6 @@ export function RoomMap({ target = null }: { target?: { sceneId: string; itemId:
     {target && !rooms.some(room => room.id === target.sceneId) && <p role="status">The selected location is hidden by the current room filters.</p>}
     {rooms.length === 0 && <p role="status">No scenes match the current map coverage and room filters.</p>}
     {!progress?.visitedScenesKnown && <p role="status">Visited rooms are unknown until a supported save supplies scene records.</p>}
-    <div className="room-atlas-layout">{mode === "world" ? <WorldMap key={`world:${snapshot?.generation ?? 0}`} rooms={rooms} selectedId={selected?.id ?? null} onSelect={setSelectedId} progress={progress} filters={{ spoilers, status, acts, query }} categories={preferences.mapCategories} showBounds={showBounds} pieces={pieces} toolbar={toolbar} palette={palette} /> : selected ? <RoomCanvas key={`${snapshot?.generation ?? 0}:${selected.id}`} room={selected} spoilers={spoilers} status={status} acts={acts} query={query} showBounds={showBounds} pieces={pieces} toolbar={toolbar} palette={palette} /> : <div className="atlas-empty"><div className="atlas-toolbar instrument-toolbar">{toolbar}</div>{palette}<p>Select a scene to view its map. Scene IDs distinguish rooms that do not have individual place names.</p></div>}</div>
+    <div className="room-atlas-layout">{mode === "world" ? <WorldMap key={`world:${snapshot?.generation ?? 0}`} rooms={rooms} selectedId={selected?.id ?? null} onSelect={setSelectedId} progress={progress} filters={{ spoilers, status, acts, query, showCollected: preferences.mapShowCollected }} categories={preferences.mapCategories} showBounds={showBounds} pieces={pieces} toolbar={toolbar} palette={palette} /> : selected ? <RoomCanvas key={`${snapshot?.generation ?? 0}:${selected.id}`} room={selected} spoilers={spoilers} status={status} acts={acts} query={query} showBounds={showBounds} pieces={pieces} toolbar={toolbar} palette={palette} /> : <div className="atlas-empty"><div className="atlas-toolbar instrument-toolbar">{toolbar}</div>{palette}<p>Select a scene to view its map. Scene IDs distinguish rooms that do not have individual place names.</p></div>}</div>
   </section>;
 }

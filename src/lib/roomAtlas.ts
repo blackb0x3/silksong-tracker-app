@@ -52,10 +52,12 @@ function savedItem(progress: SavedProgress | null, id: string) {
 export function markerState(marker: AtlasMarker, progress: SavedProgress | null) {
   return marker.itemId ? savedItem(progress, marker.itemId)?.acquired ?? "unknown" : "unknown";
 }
-export function visibleMarker(marker: AtlasMarker, progress: SavedProgress | null, filters: ProgressFilters) {
+export type AtlasFilters = ProgressFilters & { showCollected?: boolean };
+export function visibleMarker(marker: AtlasMarker, progress: SavedProgress | null, filters: AtlasFilters) {
   if (!matchesAtlasItemSearch(marker, filters.query)) return false;
   if (marker.acts && !marker.acts.some(act => filters.acts.includes(act))) return false;
   const state = markerState(marker, progress);
+  if (filters.showCollected === false && state === "yes") return false;
   if (!filters.spoilers && state !== "yes") return false;
   const entry = marker.itemId ? entries.get(marker.itemId) : undefined;
   if (!entry) return (filters.status === "all" || filters.status === "unknown") && (!filters.query.trim() || marker.label.toLowerCase().includes(filters.query.trim().toLowerCase()));

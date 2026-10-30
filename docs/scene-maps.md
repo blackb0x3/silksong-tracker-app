@@ -115,3 +115,15 @@ close action remained reachable through scrolling. No page errors or horizontal
 overflow were reported. Harness setup initially needed the existing local browser
 libraries and a static server; Chromium requires exiting fullscreen before a
 viewport resize. Those are harness constraints, not native-app validation.
+
+## Collected item visibility
+
+The Atlas palette's **Show collected items** checkbox controls both individual-scene and world markers. It is enabled by default, including when loading older display preferences. The choice persists through the existing validated app-owned preferences and resets to enabled with the other display defaults.
+
+Disabling it hides only locations whose linked saved acquisition fact is confirmed complete. Missing and unknown locations remain eligible. Existing act, status, search, coverage and type filters still apply; selecting status **Collected** while this checkbox is disabled intentionally yields no markers. It does not change Progress filters, source coordinates, scene geometry, or saved completion facts.
+
+Visible counts, overlap groups, their chooser entries and accessible marker lists all use the filtered locations. Hiding a selected collected location closes its preview without taking focus from the checkbox; showing it again does not reopen the old preview. Type availability and the palette's whole-atlas completion summaries remain independent of this toggle, so hiding completed locations cannot make a type disappear or change its completion badge.
+
+Regression coverage uses a synthetic Bellhart group with completed, missing and unknown rewards in both map modes, plus legacy preference defaults, malformed payload rejection and persistence round trips. Tests never edit real game saves or app preferences.
+
+A synthetic-IPC Chromium check exercised the toggle in scene/world views at 1100px and 640px, reloaded the persisted hidden choice, and used Space to toggle it in fullscreen. Collected markers disappeared, missing markers stayed selectable, geometry/type choices stayed present, and no page errors occurred. This is browser verification, not native desktop certification.

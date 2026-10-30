@@ -39,9 +39,14 @@ pub struct UiPreferences {
     pub map_visited_only: bool,
     #[serde(default)]
     pub map_unlocked_only: bool,
+    #[serde(default = "show_collected_default")]
+    pub map_show_collected: bool,
     pub map_categories: Vec<String>,
     #[serde(default)]
     pub map_viewport: Option<MapViewport>,
+}
+fn show_collected_default() -> bool {
+    true
 }
 impl Default for UiPreferences {
     fn default() -> Self {
@@ -53,6 +58,7 @@ impl Default for UiPreferences {
             spoilers: false,
             map_visited_only: false,
             map_unlocked_only: false,
+            map_show_collected: true,
             map_categories: Vec::new(),
             map_viewport: None,
         }
@@ -152,6 +158,25 @@ mod tests {
         std::env::temp_dir().join(format!("silksong-ui-prefs-{name}-{}", std::process::id()))
     }
     #[test]
+    fn collected_visibility_defaults_for_legacy_and_rejects_malformed_values()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let mut legacy = serde_json::to_value(UiPreferences::default())?;
+        if let Some(object) = legacy.as_object_mut() {
+            object.remove("mapShowCollected");
+        }
+        let parsed: UiPreferences = serde_json::from_value(legacy.clone())?;
+        assert!(parsed.map_show_collected);
+        for malformed in [
+            serde_json::json!("false"),
+            serde_json::Value::Null,
+            serde_json::json!(0),
+        ] {
+            legacy["mapShowCollected"] = malformed;
+            assert!(serde_json::from_value::<UiPreferences>(legacy.clone()).is_err());
+        }
+        Ok(())
+    }
+    #[test]
     fn content_ids_match_frontend_contract() {
         for id in ["category.tools", "a", "map.1-2", "a0.b9"] {
             assert!(valid_content_id(id));
@@ -184,6 +209,7 @@ mod tests {
             status: "unknown".into(),
             spoilers: true,
             map_visited_only: true,
+            map_show_collected: false,
             map_categories: vec!["category.explicit-types".into(), "category.crests".into()],
             ..UiPreferences::default()
         };
