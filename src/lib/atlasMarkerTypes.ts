@@ -87,12 +87,3 @@ export function markerTypeCounts(markers: readonly AtlasMarker[]): ReadonlyMap<s
   }
   return counts;
 }
-
-/** Original text symbols distinguish location families without importing game icons. */
-export function markerGlyph(marker: AtlasMarker): string {
-  const id = markerTypeId(marker);
-  if (id === "map-type.bench") return "▰";
-  if (id === "category.bellways" || id === "category.ventrica-stations") return "↔";
-  const group = typesById.get(id)?.group;
-  return group === "Enemies" ? "!" : group === "Points of interest" ? "●" : group === "Quests" ? "◆" : group === "Other" ? "+" : "◇";
-}

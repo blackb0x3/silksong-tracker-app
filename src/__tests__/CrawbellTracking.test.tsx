@@ -53,7 +53,7 @@ it.each([
   expect(actOne).toEqual([]);
   view.rerender(<svg><WorldMapMarkers markers={markers.map(marker => ({ marker, point: { x: marker.x, y: marker.y } }))} progress={null} selectMarker={vi.fn()} /></svg>);
   for (const marker of markers) expect(markerState(marker, null)).toBe("unknown");
-  expect(screen.getAllByRole("button").some(button => button.querySelector("text")?.textContent === "✓")).toBe(false);
+  expect(screen.getAllByRole("button").some(button => button.querySelector(".atlas-marker-completed") !== null)).toBe(false);
 });
 
 it("describes two stages of the same Crawbell rather than multiple pickups", () => {

@@ -55,7 +55,7 @@ it("ticks and filters White Key and both Memory Locket routes using the shared s
     expect(markerState(marker, progress)).toBe("yes");
     expect(visibleMarker(marker, progress, filters)).toBe(true);
   }
-  expect(screen.getAllByRole("button").every(button => button.querySelector("text")?.textContent === "✓")).toBe(true);
+  expect(screen.getAllByRole("button").every(button => button.querySelector(".atlas-marker-completed") !== null)).toBe(true);
   rerender(<svg><WorldMapMarkers markers={markers} progress={null} selectMarker={vi.fn()} /></svg>);
   for (const { marker } of markers) {
     expect(markerState(marker, null)).toBe("unknown");
@@ -99,6 +99,6 @@ it.each([
     expect(markerState(marker, progress)).toBe(owned ? "yes" : "unknown");
     expect(visibleMarker(marker, progress, { acts: ["1", "2", "3"], status: "yes", query: "", spoilers: false })).toBe(owned);
     const button = screen.getByRole("button", { name: `${marker.label}: ${owned ? "yes" : "unknown"}` });
-    expect(button.querySelector("text")?.textContent === "✓").toBe(owned);
+    expect(button.querySelector(".atlas-marker-completed") !== null).toBe(owned);
   }
 });

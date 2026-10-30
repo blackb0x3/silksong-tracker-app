@@ -50,7 +50,7 @@ describe("consumed quest pickup completion", () => {
       <svg><WorldMapMarkers markers={placed} progress={acquired} selectMarker={vi.fn()} /></svg>,
     );
     for (const marker of markers) {
-      expect(screen.getByRole("button", { name: `${marker.label}: yes` }).querySelector("text")).toHaveTextContent("✓");
+      expect(screen.getByRole("button", { name: `${marker.label}: yes` }).querySelector(".atlas-marker-completed")).toBeInTheDocument();
       expect(visibleMarker(marker, acquired, filters)).toBe(true);
     }
     const rollback = savedProgressSchema.parse({
@@ -62,7 +62,7 @@ describe("consumed quest pickup completion", () => {
       for (const marker of markers) {
         const state = progress === rollback ? "no" : "unknown";
         expect(markerState(marker, progress)).toBe(state);
-        expect(screen.getByRole("button", { name: `${marker.label}: ${state}` }).querySelector("text")).not.toHaveTextContent("✓");
+        expect(screen.getByRole("button", { name: `${marker.label}: ${state}` }).querySelector(".atlas-marker-completed")).not.toBeInTheDocument();
         expect(visibleMarker(marker, progress, filters)).toBe(false);
       }
     }

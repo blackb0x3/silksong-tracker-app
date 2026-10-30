@@ -48,7 +48,7 @@ it.each([
   if (mode === "world") fireEvent.click(screen.getByRole("radio", { name: "Full Pharloom atlas" }));
   const canvas = screen.getByRole("group", { name: mode === "world" ? "Pharloom geographical atlas" : "Tut_02 scene coordinate diagram" });
   const input = screen.getByRole<HTMLInputElement>("searchbox", { name: "Find item" });
-  const images = [...canvas.querySelectorAll("image")];
+  const images = [...canvas.querySelectorAll(".world-map-geometry image,.scene-map-art image")];
   expect(images.length).toBeGreaterThan(0);
   const bounds = [...canvas.querySelectorAll(".world-scene-hit,.scene-bounds")];
   const scenes = within(screen.getByRole("navigation", { name: "Scenes" })).getAllByRole("button").map(button => button.textContent);
@@ -59,7 +59,7 @@ it.each([
   const assertGeometry = () => {
     expect(screen.getByRole("searchbox", { name: "Find item" })).toBe(input);
     expect(canvas.isConnected).toBe(true);
-    expect([...canvas.querySelectorAll("image")]).toEqual(images);
+    expect([...canvas.querySelectorAll(".world-map-geometry image,.scene-map-art image")]).toEqual(images);
     expect([...canvas.querySelectorAll(".world-scene-hit,.scene-bounds")]).toEqual(bounds);
     expect(within(screen.getByRole("navigation", { name: "Scenes" })).getAllByRole("button").map(button => button.textContent)).toEqual(scenes);
     expect([...types.querySelectorAll(".map-type-name")].map(name => name.textContent)).toEqual(typeNames);

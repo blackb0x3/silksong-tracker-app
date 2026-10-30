@@ -1,5 +1,5 @@
 import { memo, useMemo, useRef } from "react";
-import { markerGlyph } from "../lib/atlasMarkerTypes";
+import { AtlasMarkerImage } from "./AtlasMarkerImage";
 import { markerState } from "../lib/roomAtlas";
 import { sceneDisplayName } from "../lib/sceneMap";
 import { worldAtlas, worldAtlasImageUrl, type WorldPiece } from "../lib/worldAtlas";
@@ -55,7 +55,12 @@ export const WorldMapMarkers = memo(function WorldMapMarkers({ markers, progress
         }
       }}>
         <circle cx={point.x} cy={point.y} r={1} style={{ r: "var(--atlas-marker-radius)" }} className={`room-marker state-${state}`} />
-        <text x={point.x} y={point.y} dominantBaseline="central" textAnchor="middle" className={`marker-glyph${group.length > 9 ? " marker-count-wide" : ""}`}>{multiple ? (group.length > 99 ? "99+" : group.length) : state === "yes" ? "✓" : markerGlyph(marker)}</text>
+        <circle cx={point.x} cy={point.y} r={1} className="atlas-marker-hit" pointerEvents="all" />
+        {multiple
+          ? <text x={point.x} y={point.y} dominantBaseline="central" textAnchor="middle" className={`marker-glyph${group.length > 9 ? " marker-count-wide" : ""}`}>{group.length > 99 ? "99+" : group.length}</text>
+          : <g transform={`translate(${point.x} ${point.y})`} aria-hidden="true" pointerEvents="none">
+            <AtlasMarkerImage marker={marker} completed={state === "yes"} />
+          </g>}
         <title>{label}</title>
       </g>;
     })}
