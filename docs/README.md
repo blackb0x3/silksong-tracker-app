@@ -32,3 +32,4 @@ Negative research results do not satisfy positive downstream support prerequisit
 - [Repository quality review](repository-quality-review.md) records the original findings.
 - [Implemented guardrails](repository-guardrails.md) distinguishes active checks from remaining work.
 - [Content maintenance](content-maintenance.md) records source and output ownership.
+- [Interaction animation review](interaction-animation-review.md) proposes restrained feedback, accessibility rules and a measured rollout; production animations are unchanged.
