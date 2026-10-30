@@ -17,12 +17,11 @@ describe("map palette icon key", () => {
     render(<MapCategoryFilters selection={[]} markers={[]} availableMarkers={available} onChange={changed} />);
     const berryCheckbox = screen.getByRole("checkbox", { name: /^Mossberries 0 locations$/ });
     const needleCheckbox = screen.getByRole("checkbox", { name: /^Needle upgrades 0 locations$/ });
-    const berryImage = berryCheckbox.closest("label")?.querySelector("img");
-    const needleImage = needleCheckbox.closest("label")?.querySelector("img");
-    expect(berryImage).toHaveAttribute("src", getMarkerTypeIcon("category.mossberries").src);
-    expect(needleImage).toHaveAttribute("src", getMarkerTypeIcon("map-type.needle").src);
-    expect(berryImage).toHaveAttribute("alt", "");
-    expect(berryImage).toHaveAttribute("aria-hidden", "true");
+    const berryImage = berryCheckbox.closest("label")?.querySelector("image");
+    const needleImage = needleCheckbox.closest("label")?.querySelector("image");
+    expect(berryImage).toHaveAttribute("href", getMarkerTypeIcon("category.mossberries").src);
+    expect(needleImage).toHaveAttribute("href", getMarkerTypeIcon("map-type.needle").src);
+    expect(berryImage?.closest("svg")).toHaveAttribute("aria-hidden", "true");
     expect(screen.queryByRole("checkbox", { name: /Tool Pouch/ })).not.toBeInTheDocument();
     fireEvent.click(berryCheckbox);
     expect(changed).toHaveBeenCalledTimes(1);
@@ -32,7 +31,7 @@ describe("map palette icon key", () => {
     const view = render(<MapCategoryFilters selection={["category.none"]} markers={[]} availableMarkers={available} onChange={() => {}} />);
     const checkbox = screen.getByRole("checkbox", { name: /Mossberries/ });
     expect(checkbox).not.toBeChecked();
-    expect(checkbox.closest("label")?.querySelector("img")).toHaveAttribute("src", getMarkerTypeIcon("category.mossberries").src);
+    expect(checkbox.closest("label")?.querySelector("image")).toHaveAttribute("href", getMarkerTypeIcon("category.mossberries").src);
     view.rerender(<MapCategoryFilters selection={[]} markers={[]} availableMarkers={[]} onChange={() => {}} />);
     expect(screen.getByText("No item types are available in this map coverage.")).toBeInTheDocument();
     expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
@@ -51,7 +50,7 @@ describe("map palette icon key", () => {
     expect(screen.getByText(/It does not indicate completion/)).toBeInTheDocument();
     const completed = screen.getByText("Completed");
     expect(completed.querySelector(`image[href="${completedMarkerBadgeUrl}"]`)).toBeInTheDocument();
-    const fallback = screen.getByText("Other location").querySelector("img");
-    expect(fallback).toHaveAttribute("src", getMarkerTypeIcon("unrecognized").src);
+    const fallback = screen.getByText("Other location").querySelector("image");
+    expect(fallback).toHaveAttribute("href", getMarkerTypeIcon("unrecognized").src);
   });
 });

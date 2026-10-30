@@ -1,7 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useMemo, useRef } from "react";
 import { atlasMarkerTypes, markerGroups, markerTypeCounts, markerTypeEnabled, setMarkerTypesEnabled, toggleMarkerType } from "../lib/atlasMarkerTypes";
-import type { AtlasMarker } from "../lib/roomAtlas";
-import { getMarkerTypeIcon } from "../lib/atlasMarkerIcons";
+import { roomAtlas, type AtlasMarker } from "../lib/roomAtlas";
+import type { SavedProgress } from "../lib/ipc";
+import { atlasTypeCompletion, atlasTypeCompletionLabel } from "../lib/atlasTypeCompletion";
+import { PaletteMarker } from "./PaletteMarker";
 import { MapIconLegend } from "./MapIconLegend";
 import "../MapCategoryFilters.css";
 
@@ -25,9 +27,11 @@ function GroupCheckbox({ group, checked, mixed, onChange }: {
   </label>;
 }
 
-export function MapCategoryFilters({ selection, markers, availableMarkers = markers, onChange }: {
-  selection: string[]; markers: AtlasMarker[]; availableMarkers?: AtlasMarker[]; onChange: (selection: string[]) => void;
+export function MapCategoryFilters({ selection, markers, availableMarkers = markers, progress = null, onChange }: {
+  selection: string[]; markers: AtlasMarker[]; availableMarkers?: AtlasMarker[]; progress?: SavedProgress | null; onChange: (selection: string[]) => void;
 }) {
+  const descriptionId = useId();
+  const completion = useMemo(() => atlasTypeCompletion(roomAtlas.locations, progress), [progress]);
   const counts = markerTypeCounts(markers);
   const available = markerTypeCounts(availableMarkers);
   return <section className="map-type-filters" aria-labelledby="map-types-heading">
@@ -35,6 +39,7 @@ export function MapCategoryFilters({ selection, markers, availableMarkers = mark
     <MapIconLegend />
     <div className="map-type-actions"><button onClick={() => onChange([])}>Show all types</button><button onClick={() => onChange(["category.none"])}>Hide all types</button></div>
     <p className="muted map-type-help" id="map-types-help">Counts are locations in the current view and filters, before type toggles. Types follow map coverage; hidden types remain selectable.</p>
+    <p className="muted map-type-help">Circle colours summarize all known atlas locations of each type, regardless of filters. A green tick means all are collected; unknown locations prevent it. This is atlas coverage, not total game completion.</p>
     {available.size === 0 && <p>No item types are available in this map coverage.</p>}
     {markerGroups.map(group => {
       const types = atlasMarkerTypes.filter(type => type.group === group && available.has(type.id));
@@ -48,10 +53,13 @@ export function MapCategoryFilters({ selection, markers, availableMarkers = mark
         /></legend>
         {types.map(type => {
           const checked = markerTypeEnabled(type.id, selection);
-          const icon = getMarkerTypeIcon(type.id);
+          const total = completion.get(type.id);
+          const summary = atlasTypeCompletionLabel(total);
+          const statusId = `${descriptionId}-${type.id}`;
           return <label className={`map-type-option ${checked ? "" : "is-hidden"}`} key={type.id}>
-            <input type="checkbox" checked={checked} onChange={() => onChange(toggleMarkerType(type.id, selection))} />
-            <img className="map-type-icon" src={icon.src} alt="" aria-hidden="true" />
+            <input type="checkbox" checked={checked} aria-describedby={statusId} onChange={() => onChange(toggleMarkerType(type.id, selection))} />
+            <span className="map-type-marker" title={summary}><PaletteMarker typeId={type.id} state={total?.state ?? "unknown"} /></span>
+            <span id={statusId} hidden>{summary}</span>
             <span className="map-type-name">{type.label}</span>{" "}
             <span className="map-type-count" aria-label={`${counts.get(type.id) ?? 0} locations`}>{counts.get(type.id) ?? 0}</span>
           </label>;

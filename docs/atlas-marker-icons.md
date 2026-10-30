@@ -28,6 +28,36 @@ scripts or external dependencies, completion retains identity, load fallback,
 keyboard selection and overlap counts. Existing world rendering tests ensure
 panning does not rewrite unchanged marker subtrees.
 
+## Palette completion circles
+
+Palette item images now sit on the same coloured circles as map markers, with a
+separate check badge for complete types. The fixed 24px palette sample keeps the
+dark icon strokes legible independently of map zoom. Key examples use the same
+palette component and bundled image registry, including the image-load fallback.
+
+A type is green only when its nonempty set of **all known atlas locations** has
+confirmed acquired evidence. Missing and unknown locations prevent that result;
+mixed evidence uses the map's amber fill and green outline. This summary ignores
+coverage, scene, region, acts, search, status, type selection and Show collected
+items, so hiding incomplete or collected markers cannot change completion.
+Duplicate locations still count as locations and use their canonical saved fact;
+these totals do not claim every item in the game has an atlas location. The
+existing right-hand counts continue to describe the filtered view.
+
+Visible help states this scope. Each type checkbox also has an accessible
+description with completed, missing and unknown totals, available as a pointer
+tooltip on its circle. Empty and unlinked locations never become complete by
+default. Regressions cover all/missing/unknown/mixed states, empty sets, absent
+progress, consumed quantities, filtered-out locations, hidden types and local
+image fallback without losing the completion badge.
+
+Chromium verification with synthetic IPC checked the completed Mask Shard type
+at 1100px and 640px, including fullscreen. The circle retained the map's green
+fill and check when the type was disabled or collected markers were hidden;
+its visual radius remained 9px. Removing one saved acquisition changed the type
+to mixed and removed its check. There were no horizontal overflow or page errors.
+No real saved progress or preferences were used or changed.
+
 ## Measurements and browser verification
 
 The coordinated marker-size/key/image build increased JavaScript and CSS together
