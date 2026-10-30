@@ -1,5 +1,10 @@
 # Atlas interaction performance
 
+Historical measurement: subsequent overlap grouping and zoom-responsive image
+markers changed rendering behavior. See [marker sizing](atlas-marker-sizing.md)
+and [scene maps](scene-maps.md) for current behavior; the timings below are not
+performance guarantees for the current renderer.
+
 Measured in headless Chromium on 2026-10-25 with synthetic saved progress, the bundled catalog, all item types, whole-map coverage, 1,920 × 1,080 viewport, and the same world view. Each of three fresh pages retained **3,213 eligible markers and 733 artwork pieces**. No location limit, clustering or viewport culling was introduced.
 
 | Median across three runs | Before | After |

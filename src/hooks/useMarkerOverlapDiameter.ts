@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState, type RefObject } from "react";
-import { MARKER_RADIUS_PIXELS } from "./useMapMarkerSize";
+import { mapMarkerSize } from "../lib/mapMarkerSize";
 
 /** Use the same actual SVG scale as marker sizing, including letterboxing.
  * Without a measurable transform, still group exact duplicate coordinates. */
@@ -11,7 +11,8 @@ export function useMarkerOverlapDiameter(layer: RefObject<SVGGElement | null>) {
     const update = () => {
       const matrix = canvas.getScreenCTM?.();
       const scale = matrix ? Math.hypot(matrix.a, matrix.b) : 0;
-      setDiameter(Number.isFinite(scale) && scale > 0 ? 2 * MARKER_RADIUS_PIXELS / scale : 0);
+      const size = mapMarkerSize(scale);
+      setDiameter(size ? 2 * size.hitRadius : 0);
     };
     update();
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);

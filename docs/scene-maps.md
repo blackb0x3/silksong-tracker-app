@@ -41,7 +41,9 @@ The existing 565 scene dimensions remain independent measured game-space bounds.
 ## Overlapping locations
 
 Scene and world views share one marker layer. Visible markers with overlapping
-18-pixel hit targets show a count at an existing source position. A green count
+hit targets show a count at an existing source position. Hit targets are at least
+18 CSS pixels across and expand with larger zoomed-in markers; see
+[marker sizing](atlas-marker-sizing.md). A green count
 means every visible location in that group is complete; a mixed group never
 inherits one member's completed tick. Click or use Enter/Space to open a chooser
 with distinct reward names and statuses. Escape closes the preview and restores
@@ -53,6 +55,18 @@ transform on zoom, resize and fullscreen. It does not change factual coordinates
 or combine acquisition facts. Counts refer to visible location records; filtering
 can exclude other rewards at the same point. See the Bellhart overlap investigation
 in [tracking coverage audit](tracking-coverage-audit.md).
+
+## Marker images and palette key
+
+The palette's grouped item filters double as the icon key: each available type has
+the same locally bundled image used on the map beside its readable name. Decorative
+images do not change checkbox names or selection behavior. The Map key disclosure
+explains completed, missing, unknown, numbered overlap groups and fallback icons.
+Hidden or zero-count types remain available according to the existing coverage
+rules. Images, status labels and group counts describe separate concepts; an
+unknown or unlinked location is not presented as collected.
+See [marker image sources and measurements](atlas-marker-icons.md) for the
+original artwork registry, offline loading and verification details.
 
 ## Atlas preview refresh (29 October 2026)
 

@@ -83,9 +83,9 @@ it("groups near hit targets by measured screen scale and separates them after zo
   const group = screen.getByRole("button", { name: /2 overlapping locations/ });
   fireEvent.keyDown(group, { key: " " });
   expect(select).toHaveBeenLastCalledWith(rewards[0]!.id, rewards.map(marker => marker.id));
-  scale = 2;
+  scale = 4;
   await act(async () => {
-    view.container.querySelector("svg")!.setAttribute("viewBox", "0 0 50 50");
+    view.container.querySelector("svg")!.setAttribute("viewBox", "0 0 25 25");
     await Promise.resolve(); // Flush the transform observer before checking hit targets.
   });
   expect(screen.queryByRole("button", { name: /overlapping locations/ })).not.toBeInTheDocument();
@@ -93,7 +93,7 @@ it("groups near hit targets by measured screen scale and separates them after zo
   scale = .5;
   fireEvent(window, new Event("resize"));
   expect(screen.getByRole("button", { name: /2 overlapping locations/ })).toBeInTheDocument();
-  scale = 2;
+  scale = 4;
   fireEvent(document, new Event("fullscreenchange"));
   expect(screen.getAllByRole("button")).toHaveLength(2);
   expect(markers.map(placed => placed.point)).toEqual([{ x: 0, y: 5 }, { x: 10, y: 5 }]);

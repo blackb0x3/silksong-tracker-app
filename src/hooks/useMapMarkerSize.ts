@@ -1,18 +1,20 @@
 import { useLayoutEffect, type RefObject } from "react";
-
-export const MARKER_RADIUS_PIXELS = 9;
-const GLYPH_PIXELS = 14;
+import { mapMarkerSize } from "../lib/mapMarkerSize";
 
 /** SVG viewBox aspect-ratio fitting can letterbox on either axis. Measure its
  * actual screen transform rather than assuming width determines the scale.
- * Updating two inherited properties keeps memoized marker subtrees untouched. */
+ * Updating inherited properties keeps memoized marker subtrees untouched. */
 function synchronize(element: SVGSVGElement) {
   const matrix = element.getScreenCTM?.();
   if (!matrix) return;
-  const scale = Math.hypot(matrix.a, matrix.b);
-  if (!Number.isFinite(scale) || scale <= 0) return;
-  for (const [property, pixels] of [["--atlas-marker-radius", MARKER_RADIUS_PIXELS], ["--atlas-marker-font-size", GLYPH_PIXELS]] as const) {
-    const value = `${pixels / scale}px`;
+  const size = mapMarkerSize(Math.hypot(matrix.a, matrix.b));
+  if (!size) return;
+  for (const [property, units] of [
+    ["--atlas-marker-radius", size.radius],
+    ["--atlas-marker-hit-radius", size.hitRadius],
+    ["--atlas-marker-font-size", size.fontSize],
+  ] as const) {
+    const value = `${units}px`;
     if (element.style.getPropertyValue(property) !== value) element.style.setProperty(property, value);
   }
 }
