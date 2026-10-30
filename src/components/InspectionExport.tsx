@@ -1,24 +1,38 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useInteractionAnimation } from "../hooks/useInteractionAnimation";
 import { exportInspection } from "../lib/ipc";
 
 export function InspectionExport({ json }: { json: string }) {
-  const [message, setMessage] = useState("");
+  const [feedback, setFeedback] = useState({ text: "", revision: 0 });
+  const status = useRef<HTMLParagraphElement>(null);
+  useInteractionAnimation(status, feedback.revision || null, "feedback");
+  const acknowledge = (text: string) => setFeedback(previous => ({ text, revision: previous.revision + 1 }));
   const [busy, setBusy] = useState(false);
   const copy = async () => {
     setBusy(true);
-    try { await navigator.clipboard.writeText(json); setMessage("Inspected JSON copied."); }
-    catch { setMessage("Clipboard unavailable. No data was copied."); }
-    finally { setBusy(false); }
+    try {
+      await navigator.clipboard.writeText(json);
+      acknowledge("Inspected JSON copied.");
+    } catch {
+      acknowledge("Clipboard unavailable. No data was copied.");
+    } finally {
+      setBusy(false);
+    }
   };
   const save = async () => {
     setBusy(true);
-    try { const result = await exportInspection(json); setMessage(result === "saved" ? "Inspected JSON exported." : "Export cancelled."); }
-    catch { setMessage("Export failed. Choose a new .json file outside the game save folder."); }
-    finally { setBusy(false); }
+    try {
+      const result = await exportInspection(json);
+      acknowledge(result === "saved" ? "Inspected JSON exported." : "Export cancelled.");
+    } catch {
+      acknowledge("Export failed. Choose a new .json file outside the game save folder.");
+    } finally {
+      setBusy(false);
+    }
   };
   return <div className="inspection-export" aria-label="Inspection export actions">
     <button disabled={busy} onClick={() => { void copy(); }}>Copy inspected JSON</button>{" "}
     <button disabled={busy} onClick={() => { void save(); }}>Export inspected JSON…</button>
-    {message && <p role="status">{message}</p>}
+    <p ref={status} role="status" hidden={!feedback.text}>{feedback.text}</p>
   </div>;
 }

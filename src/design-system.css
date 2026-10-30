@@ -15,6 +15,8 @@
   --danger: #f0a398;
   --selected: #65472e;
   --hover: #29424a;
+  --motion-control-duration: 120ms;
+  --motion-easing: ease-out;
   --radius: .3rem;
   --radius-small: .15rem;
   --space-1: .25rem;
@@ -73,4 +75,16 @@ textarea { width: 100%; resize: vertical; }
 /* Decorative ticks carry no numerical/game-coordinate meaning and no hit target. */
 .app-shell::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .32; background: repeating-linear-gradient(90deg, var(--border-subtle) 0 1px, transparent 1px 16px) top left / 100% 8px no-repeat; }
 @media (max-width: 700px) { :root { --space-8: 1.25rem; --space-6: 1rem; } h1 { font-size: 2rem; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+/* Interaction-only emphasis: never transition completion colours or map geometry.
+ * Restrict transitions to active control states so snapshot updates settle directly. */
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: translate var(--motion-control-duration) var(--motion-easing); }
+  button:hover:not(:disabled):not(.progress-item), button:focus-visible:not(.progress-item),
+  button:active:not(:disabled):not(.progress-item),
+  select:hover, summary:hover {
+    transition: border-color var(--motion-control-duration) var(--motion-easing), box-shadow var(--motion-control-duration) var(--motion-easing), translate var(--motion-control-duration) var(--motion-easing);
+  }
+  button:active:not(:disabled) { translate: 0 1px; }
+}

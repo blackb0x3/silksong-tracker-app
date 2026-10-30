@@ -1,5 +1,6 @@
 import "../Details.css";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useInteractionAnimation } from "../hooks/useInteractionAnimation";
+import { useLayoutEffect, useId, useRef, type ReactNode } from "react";
 
 /** Native modal supplies focus containment and the top layer, including fullscreen. */
 export function DetailsDialog({ title, closeLabel, close, children }: {
@@ -7,7 +8,7 @@ export function DetailsDialog({ title, closeLabel, close, children }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = dialog.current;
     const previous = document.activeElement;
     node?.showModal();
@@ -16,6 +17,7 @@ export function DetailsDialog({ title, closeLabel, close, children }: {
       if ((previous instanceof HTMLElement || previous instanceof SVGElement) && previous.isConnected) previous.focus();
     };
   }, []);
+  useInteractionAnimation(dialog, "open", "dialog");
   return <dialog ref={dialog} className="item-dialog" aria-labelledby={titleId}
     onCancel={event => { event.preventDefault(); close(); }}
     onKeyDown={event => {

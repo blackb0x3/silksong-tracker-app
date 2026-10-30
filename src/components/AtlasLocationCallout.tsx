@@ -8,6 +8,7 @@ import { LocationDetails } from "./LocationDetails";
 import { markerChoiceDetails } from "../lib/atlasMarkerGroups";
 import { AtlasLocationSummary } from "./AtlasLocationSummary";
 import { AtlasLocationChoices } from "./AtlasLocationChoices";
+import { useInteractionAnimation } from "../hooks/useInteractionAnimation";
 import { DetailsPanel } from "./DetailsPanel";
 
 export function AtlasLocationCallout({ marker, point, progress, close, alternatives = [], selectAlternative }: {
@@ -20,6 +21,9 @@ export function AtlasLocationCallout({ marker, point, progress, close, alternati
   const surface = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 12, y: 12 });
   const [expanded, setExpanded] = useState(false);
+  const summary = useRef<HTMLDivElement>(null);
+  const [choiceRevision, setChoiceRevision] = useState<number | null>(null);
+  useInteractionAnimation(summary, choiceRevision, "selection");
   useLayoutEffect(() => {
     const canvas = viewport?.canvas.current;
     const stage = viewport?.stage.current;
@@ -48,11 +52,12 @@ export function AtlasLocationCallout({ marker, point, progress, close, alternati
       {alternatives.length > 1 && <>
         <AtlasLocationChoices markers={alternatives} selectedId={marker.id} progress={progress} select={id => {
           setExpanded(false);
+          if (id !== marker.id) setChoiceRevision(revision => (revision ?? 0) + 1);
           selectAlternative?.(id);
         }} />
         <h4 className="atlas-selected-location"><span>Selected location</span>{markerChoiceDetails(marker).title}</h4>
       </>}
-      <AtlasLocationSummary marker={marker} progress={progress} />
+      <div ref={summary}><AtlasLocationSummary marker={marker} progress={progress} /></div>
       <div className="atlas-callout-actions">
         <button onClick={() => setExpanded(true)}>Full details</button>
         {marker.itemId && navigation && <button onClick={() => { close(); navigation.showProgress(marker.itemId!); }}>View in Progress</button>}

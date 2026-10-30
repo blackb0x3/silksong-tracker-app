@@ -180,3 +180,10 @@
 .world-scene-bound { fill: transparent; stroke: var(--border, #9c8d67); stroke-width: .7; vector-effect: non-scaling-stroke; }
 
 @media (max-width: 720px) { .atlas-primary-controls > label:has(input[type=search]) { grid-column: 1 / -1; } }
+
+/* Only the disclosure indicator moves; content opens immediately. */
+.atlas-floating-palette > summary > span { rotate: -90deg; }
+.atlas-floating-palette[open] > summary > span { rotate: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-floating-palette > summary > span { transition: rotate var(--motion-control-duration) var(--motion-easing); }
+}

@@ -1,6 +1,6 @@
 # Interactive animation proof of concept
 
-A standalone preview of the [interaction animation proposal](../interaction-animation-review.md), using the app's design tokens and original mask icon. It is synthetic demo content, not a game map or connected tracker. It does not read saves, contact native IPC, use the clipboard, persist preferences or load external resources. Production components are unchanged.
+A standalone preview of the [interaction animation proposal](../interaction-animation-review.md), using the app's design tokens and original mask icon. It is synthetic demo content, not a game map or connected tracker. It does not read saves, contact native IPC, use the clipboard, persist preferences or load external resources. This standalone artifact does not modify production components. The approved effects have since been integrated; see [current production behavior](../interaction-motion.md).
 
 ## Open the preview
 

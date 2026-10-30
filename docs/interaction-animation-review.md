@@ -1,5 +1,7 @@
 # Interaction animation review
 
+Production implementation now follows the approved PoC: see [current interaction motion behavior and verification](interaction-motion.md). The options below remain the original investigation, not a list of shipped effects.
+
 30 October 2026 · inspected baseline `9b4ab37`
 
 The app would benefit most from small, interruptible animations around controls and detail surfaces: a responsive button state, a short entrance for an item preview, and a clear acknowledgement when an explicit operation finishes. Keep map movement direct, saved facts immediate, and bulk filtering free of cascading item animations. These additions can use CSS and the existing browser animation APIs without another runtime dependency.

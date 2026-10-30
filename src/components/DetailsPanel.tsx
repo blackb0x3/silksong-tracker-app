@@ -1,5 +1,6 @@
 import { useLayoutEffect, useId, useRef, type ReactNode } from "react";
 import "../Details.css";
+import { useInteractionAnimation } from "../hooks/useInteractionAnimation";
 
 /** Nonmodal detail surface. It deliberately has no focus trap or modal semantics. */
 export function DetailsPanel({ title, closeLabel, close, children }: {
@@ -19,6 +20,7 @@ export function DetailsPanel({ title, closeLabel, close, children }: {
       if ((opener instanceof HTMLElement || opener instanceof SVGElement) && opener.isConnected) opener.focus({ preventScroll: true });
     };
   }, []);
+  useInteractionAnimation(panel, "open", "preview");
   return <section ref={panel} className="detail-panel instrument-panel" aria-labelledby={titleId} onKeyDown={event => {
     if (event.target instanceof Element && event.target.closest("dialog")) return;
     if (event.key === "Escape") { event.stopPropagation(); close(); }

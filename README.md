@@ -197,6 +197,10 @@ Installation does not need to work entirely offline. Installers may download
 prerequisites such as WebView2, and development/build tools may fetch dependencies.
 No offline WebView2 installer or fixed runtime is added for this requirement.
 
+### Interaction motion
+
+Controls, opened detail surfaces and inspection copy/export outcomes use restrained motion by default, respecting the operating system's reduced-motion preference, including live changes. State updates and keyboard focus remain immediate; saved polling updates and map movement do not trigger decorative animation. See [interaction motion](docs/interaction-motion.md) for scope and verification.
+
 ## Future product direction
 
 Combine the workflows of the
