@@ -1,5 +1,5 @@
 import { catalog } from "./catalog";
-import { markerState, type AtlasMarker } from "./roomAtlas";
+import { markerCompletedViaAlternative, markerState, type AtlasMarker } from "./roomAtlas";
 import type { SavedProgress } from "./ipc";
 
 export type PlacedMarker = { marker: AtlasMarker; point: { x: number; y: number } };
@@ -16,6 +16,7 @@ export function markerChoiceLabel(marker: AtlasMarker) {
 }
 
 export function markerStatusLabel(marker: AtlasMarker, progress: SavedProgress | null) {
+  if (markerCompletedViaAlternative(marker, progress)) return "Completed via alternative";
   const state = markerState(marker, progress);
   return state === "yes" ? "Completed" : state === "no" ? "Missing" : "Unknown";
 }

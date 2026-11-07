@@ -1,5 +1,5 @@
 import { useUiPreferences } from "../hooks/useUiPreferences";
-import { roomAtlas } from "../lib/roomAtlas";
+import { markerCompletedViaAlternative, roomAtlas } from "../lib/roomAtlas";
 import { sceneDisplayName } from "../lib/sceneMap";
 import { guidanceForItem, guidanceForLocation } from "../lib/acquisitionGuidance";
 import { AcquisitionGuidance } from "./AcquisitionGuidance";
@@ -28,11 +28,13 @@ export function ItemDetailsContent({ entry, progress, spoilers, showLocation, pr
   const compact = presentation === "compact";
   const locations = roomAtlas.locations.filter(location => location.itemId === entry.id);
   const firstLocation = locations[0];
+  const completedViaAlternative = !!firstLocation && markerCompletedViaAlternative(firstLocation, progress);
   const guide = (acquisitionMarkerId ? guidanceForLocation(acquisitionMarkerId, entry.id) : undefined) ?? guidanceForItem(entry.id);
   const brief = guide?.blocks.find(block => block.kind === "summary" || block.kind === "location")?.text;
   return <div className={`detail-content detail-content-${presentation}`}>
     <p className="eyebrow">{catalog.categories.find(category => category.id === entry.categoryId)?.label}</p>
-    <p className={`item-state state-${item?.acquired ?? "unknown"}`}>{statusLabels[item?.acquired ?? "unknown"]}</p>
+    <p className={`item-state state-${completedViaAlternative ? "yes" : item?.acquired ?? "unknown"}`}>{completedViaAlternative ? "Completed via alternative" : statusLabels[item?.acquired ?? "unknown"]}</p>
+    {completedViaAlternative && <p>Another mutually exclusive variant is acquired. This location is cleared; this specific variant was not recorded as acquired.</p>}
     {entry.section && <p>{entry.section}</p>}
     {spoilers ? (compact ? (brief ? <p className="detail-guidance">{brief}</p> : <p className="muted">Detailed acquisition requirements have not been verified for this record.</p>) : <AcquisitionGuidance itemId={entry.id} markerId={acquisitionMarkerId} progress={progress} />) : <p className="muted">Enable uncollected-name visibility to read acquisition guidance and related upgrade names.</p>}
     {!compact && entry.missable && <p>This entry may be missable. The save does not establish whether its opportunity has permanently passed.</p>}
@@ -48,7 +50,7 @@ export function ItemDetailsContent({ entry, progress, spoilers, showLocation, pr
     </dl>}
     {!compact && spoilers && entry.completedBy && <p>Related progression: {entry.completedBy}</p>}
     {!compact && spoilers && entry.completes.length > 0 && <p>Also affects: {entry.completes.join(", ")}</p>}
-    {!compact && item?.acquired !== "yes" && <p className="muted">Unknown means the saved data does not establish completion. Current inventory quantities can decrease after spending or turning in items.</p>}
+    {!compact && !completedViaAlternative && item?.acquired !== "yes" && <p className="muted">Unknown means the saved data does not establish completion. Current inventory quantities can decrease after spending or turning in items.</p>}
     {compact ? (spoilers && firstLocation && showLocation && <button onClick={() => showLocation(firstLocation.sceneId, entry.id)}>View on map</button>) : <>
       {spoilers && <><h3>Known locations</h3>
       {locations.length ? <ul>{locations.map(location => <li key={location.id}>{sceneDisplayName(location.sceneId)}{location.precision === "scene" && <span className="muted"> — scene-level position, not an exact object coordinate</span>}{showLocation && <button onClick={() => showLocation(location.sceneId, entry.id)}>Show on room atlas</button>}</li>)}</ul> : <p className="muted">No verified map coordinate is available for this entry.</p>}</>}

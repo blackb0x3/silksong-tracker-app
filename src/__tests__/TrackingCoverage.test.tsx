@@ -7,6 +7,9 @@ import { roomAtlas, markerState, visibleMarker } from "../lib/roomAtlas";
 import { savedProgressSchema } from "../lib/ipc";
 import { catalog } from "../lib/catalog";
 import { guidanceForItem } from "../lib/acquisitionGuidance";
+import { markerStatusLabel } from "../lib/atlasMarkerGroups";
+import { AtlasLocationSummary } from "../components/AtlasLocationSummary";
+import { LocationDetailsContent } from "../components/LocationDetails";
 
 const identities = [
   ["Song_Enclave|Ward Key", "item.keys.white-key"],
@@ -96,9 +99,43 @@ it.each([
   expect(visible.map(entry => entry.id).sort()).toEqual(["item.tools.silkshot", `item.tools.silkshot-${variant}`].sort());
   for (const marker of markers) {
     const owned = marker.id === ownedMarkerId;
-    expect(markerState(marker, progress)).toBe(owned ? "yes" : "unknown");
-    expect(visibleMarker(marker, progress, { acts: ["1", "2", "3"], status: "yes", query: "", spoilers: false })).toBe(owned);
-    const button = screen.getByRole("button", { name: `${marker.label}: ${owned ? "yes" : "unknown"}` });
-    expect(button.querySelector(".atlas-marker-completed") !== null).toBe(owned);
+    expect(markerState(marker, progress)).toBe("yes");
+    expect(markerStatusLabel(marker, progress)).toBe(owned ? "Completed" : "Completed via alternative");
+    expect(visibleMarker(marker, progress, { acts: ["1", "2", "3"], status: "yes", query: "", spoilers: false })).toBe(true);
+    expect(visibleMarker(marker, progress, { acts: ["1", "2", "3"], status: "all", query: "", spoilers: true, showCollected: false })).toBe(false);
+    const button = screen.getByRole("button", { name: `${marker.label}: yes` });
+    expect(button.querySelector(".atlas-marker-completed")).not.toBeNull();
+    expect(progress.items.find(item => item.id === marker.itemId)?.acquired).toBe(owned ? "yes" : "unknown");
   }
+});
+
+it("explains a cleared alternative in both the map preview and full details", () => {
+  const marker = roomAtlas.locations.find(marker => marker.itemId === "item.tools.silkshot-forge");
+  if (!marker) throw new Error("Missing Forge marker");
+  const progress = savedProgressSchema.parse({
+    gameVersion: "1.0.30000",
+    summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: null },
+    visitedScenesKnown: false, visitedSceneIds: [], rooms: [],
+    items: [{ id: "item.tools.silkshot-weaver", acquired: "yes", quantity: null }],
+  });
+  render(<><AtlasLocationSummary marker={marker} progress={progress} /><LocationDetailsContent marker={marker} progress={progress} /></>);
+  expect(screen.getAllByText("Completed via alternative")).toHaveLength(2);
+  expect(screen.getByText(/this specific variant was not recorded as acquired/)).toBeInTheDocument();
+  const rollback = { ...progress, items: progress.items.map(item => ({ ...item, acquired: "unknown" as const })) };
+  expect(markerState(marker, rollback)).toBe("unknown");
+  expect(markerState(marker, null)).toBe("unknown");
+  expect(markerState(marker, { ...progress, items: [{ ...progress.items[0]!, id: "item.tools.silkshot" }] })).toBe("unknown");
+});
+
+it("clears exclusive quills but not upgrade variants from a shared parent", () => {
+  const template = roomAtlas.locations[0]!;
+  const progress = savedProgressSchema.parse({
+    gameVersion: "1.0.30000",
+    summary: { completionPercentage: null, playTime: null, rosaries: null, shellShards: null, permadeathMode: null },
+    visitedScenesKnown: false, visitedSceneIds: [], rooms: [],
+    items: ["item.mapping-supplies.quill-white", "item.tools.curveclaw", "item.tools.curveclaw-curvesickle"].map(id => ({ id, acquired: "yes", quantity: null })),
+  });
+  expect(markerState({ ...template, itemId: "item.mapping-supplies.quill-red" }, progress)).toBe("yes");
+  expect(markerState({ ...template, itemId: "item.tools.curvesickle" }, progress)).toBe("unknown");
+  expect(markerState({ ...template, itemId: null }, progress)).toBe("unknown");
 });

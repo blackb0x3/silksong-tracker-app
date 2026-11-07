@@ -28,6 +28,14 @@ export const roomAtlas = roomAtlasSchema.parse({ ...source, locations: [
 export type AtlasRoom = typeof roomAtlas.rooms[number];
 export type AtlasMarker = typeof roomAtlas.locations[number];
 const entries = new Map(catalog.entries.map(entry => [entry.id, entry]));
+const exclusiveGroups = new Map<string, string[]>();
+for (const entry of catalog.entries) {
+  if (entry.exclusiveGroup) {
+    const group = exclusiveGroups.get(entry.exclusiveGroup) ?? [];
+    group.push(entry.id);
+    exclusiveGroups.set(entry.exclusiveGroup, group);
+  }
+}
 export function inBounds(marker: AtlasMarker, room: AtlasRoom) {
   return marker.localPosition !== false && marker.sceneId === room.id && Number.isFinite(marker.x) && Number.isFinite(marker.y) && marker.x >= 0 && marker.y >= 0 && marker.x <= room.width && marker.y <= room.height;
 }
@@ -50,7 +58,17 @@ function savedItem(progress: SavedProgress | null, id: string) {
   return index.get(id);
 }
 export function markerState(marker: AtlasMarker, progress: SavedProgress | null) {
+  if (markerCompletedViaAlternative(marker, progress)) return "yes";
   return marker.itemId ? savedItem(progress, marker.itemId)?.acquired ?? "unknown" : "unknown";
+}
+/** Clear an unavailable choice without claiming that its repair/pickup happened.
+ * A shared parent alone is insufficient: upgrades and repeatable pickups differ. */
+export function markerCompletedViaAlternative(marker: AtlasMarker, progress: SavedProgress | null) {
+  if (!marker.itemId || savedItem(progress, marker.itemId)?.acquired === "yes") return false;
+  const group = entries.get(marker.itemId)?.exclusiveGroup;
+  return !!group && (exclusiveGroups.get(group) ?? []).some(id =>
+    id !== marker.itemId && savedItem(progress, id)?.acquired === "yes",
+  );
 }
 export type AtlasFilters = ProgressFilters & { showCollected?: boolean };
 export function visibleMarker(marker: AtlasMarker, progress: SavedProgress | null, filters: AtlasFilters) {
@@ -63,7 +81,9 @@ export function visibleMarker(marker: AtlasMarker, progress: SavedProgress | nul
   if (!entry) return (filters.status === "all" || filters.status === "unknown") && (!filters.query.trim() || marker.label.toLowerCase().includes(filters.query.trim().toLowerCase()));
   const mode = gameMode(progress?.summary.permadeathMode);
   if (mode !== "unknown" && entry.mode !== "all" && entry.mode !== mode) return false;
-  return matchesFilters(marker.acts ? { ...entry, acts: marker.acts } : entry, savedItem(progress, entry.id), { ...filters, query: "" });
+  return matchesFilters(marker.acts ? { ...entry, acts: marker.acts } : entry,
+    { id: entry.id, acquired: state, quantity: savedItem(progress, entry.id)?.quantity ?? null },
+    { ...filters, query: "" });
 }
 export type Viewport = { x: number; y: number; width: number; height: number };
 export function fitRoom(room: AtlasRoom): Viewport {

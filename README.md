@@ -28,6 +28,9 @@ locally for personal builds and is not distributed by this repository.
 - Browse 27 categories with multi-act/status filters, spoiler-safe search,
   alternative/upgrade relationships and offline acquisition hints. Catalog goal
   counts are separate from the game’s completion percentage.
+- Atlas locations for mutually exclusive choices clear when another variant is
+  acquired, with a "Completed via alternative" label. This does not claim the
+  unchosen repair or pickup occurred; ordinary upgrades remain separate.
 - Explore attributed map locations in searchable scene and geographic atlas views.
   Pan/zoom, category visibility, saved-map coverage and display preferences persist
   locally. Unknown or room-level placements remain distinct from exact points;
