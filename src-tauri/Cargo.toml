@@ -22,9 +22,9 @@ log = "0.4"
 keyring = { version = "4.2", default-features = false, features = ["v1"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-aes = "0.8.4"
-ecb = "0.1.2"
-base64 = "0.22.1"
+aes = "0.9.3"
+ecb = "0.2.1"
+base64 = "0.23.1"
 
 [lints.rust]
 unsafe_code = "forbid"
